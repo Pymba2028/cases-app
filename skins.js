@@ -327,4 +327,27 @@ function pk(a) {
 }
 
 rnd();
+function swTab(t) {
+  document.getElementById("tabCases").style.display = t == 0 ? "block" : "none";
+  document.getElementById("tabMines").style.display = t == 1 ? "block" : "none";
+  document.getElementById("tabUpg").style.display = t == 2 ? "block" : "none";
+  document.getElementById("tabProf").style.display = t == 3 ? "block" : "none";
+  document.getElementById("nc").className = "nbtn" + (t == 0 ? " act" : "");
+  document.getElementById("nm").className = "nbtn" + (t == 1 ? " act" : "");
+  document.getElementById("nu").className = "nbtn" + (t == 2 ? " act" : "");
+  if (t == 2) drawUpg();
+}
+
+function openProf() {
+  swTab(3);
+  let worth = iv.reduce((s, x) => s + x.p, 0);
+  document.getElementById("pGold").textContent = g + " G";
+  document.getElementById("pCases").textContent = oc;
+  document.getElementById("pSkins").textContent = iv.length;
+  document.getElementById("pWorth").textContent = worth + " G";
+  document.getElementById("pInv").innerHTML = iv.length
+    ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + x.n + '<button class="sbtn" onclick="sell(' + k + ');openProf()">Продать ' + x.p + ' G</button></div>').join("")
+    : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:20px">Инвентарь пуст</div>';
+}
+
 
