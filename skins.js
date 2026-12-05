@@ -47,7 +47,7 @@ const C = [
     ]
   },
 
-    ,{
+    {
     n: "Furious Case", p: 1500, e: "🔥", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"P90 Fissure",r:"r0",p:16.50,c:"💥"},{n:"AKR Tiger",r:"r0",p:11.80,c:"🔫"},{n:"G22 Pattern",r:"r0",p:8.00,c:"🔫"},{n:"SM1014 Northern Camouflage",r:"r0",p:6.64,c:"💥"},
