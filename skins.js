@@ -854,51 +854,168 @@ spin = function() {
 
 rnd();
 let bgmOn = false, bgmTimer = null, bgmStep = 0;
-const JINGLE = [
-  [659.25,1],[659.25,1],[659.25,2],
-  [659.25,1],[659.25,1],[659.25,2],
-  [659.25,1],[783.99,1],[523.25,1.5],[587.33,0.5],[659.25,4],
-  [698.46,1],[698.46,1],[698.46,1.5],[698.46,0.5],
-  [698.46,1],[659.25,1],[659.25,1],[659.25,0.5],[659.25,0.5],
-  [659.25,1],[587.33,1],[587.33,1],[659.25,1],[587.33,2],[783.99,2],
-  [659.25,1],[659.25,1],[659.25,2],
-  [659.25,1],[659.25,1],[659.25,2],
-  [659.25,1],[783.99,1],[523.25,1.5],[587.33,0.5],[659.25,4],
-  [698.46,1],[698.46,1],[698.46,1.5],[698.46,0.5],
-  [698.46,1],[659.25,1],[659.25,1],[659.25,0.5],[659.25,0.5],
-  [783.99,1],[783.99,1],[698.46,1],[587.33,1],[523.25,4]
+
+const LIVE_TRACK = [
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:2},
+
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:2},
+
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:783.99, b:164.81, ch:null,                           hat:1, d:1},
+  {m:523.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:1.5},
+  {m:587.33, b:0,      ch:null,                           hat:0, d:0.5},
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:4},
+
+  {m:698.46, b:174.61, ch:[261.63,349.23,440.00,523.25], hat:1, d:1},
+  {m:698.46, b:0,      ch:null,                           hat:1, d:1},
+  {m:698.46, b:130.81, ch:[261.63,349.23,440.00],        hat:1, d:1.5},
+  {m:698.46, b:0,      ch:null,                           hat:0, d:0.5},
+
+  {m:698.46, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:0.5},
+  {m:659.25, b:0,      ch:null,                           hat:0, d:0.5},
+
+  {m:659.25, b:146.83, ch:[293.66,349.23,440.00,523.25], hat:1, d:1},
+  {m:587.33, b:0,      ch:null,                           hat:1, d:1},
+  {m:587.33, b:220.00, ch:null,                           hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:587.33, b:196.00, ch:[246.94,293.66,392.00,493.88], hat:1, d:2},
+  {m:783.99, b:146.83, ch:null,                           hat:1, d:2},
+
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:2},
+
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:2},
+
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:783.99, b:164.81, ch:null,                           hat:1, d:1},
+  {m:523.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:1.5},
+  {m:587.33, b:0,      ch:null,                           hat:0, d:0.5},
+  {m:659.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:4},
+
+  {m:698.46, b:174.61, ch:[261.63,349.23,440.00,523.25], hat:1, d:1},
+  {m:698.46, b:0,      ch:null,                           hat:1, d:1},
+  {m:698.46, b:130.81, ch:[261.63,349.23,440.00],        hat:1, d:1.5},
+  {m:698.46, b:0,      ch:null,                           hat:0, d:0.5},
+
+  {m:698.46, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:1},
+  {m:659.25, b:196.00, ch:[261.63,329.63,392.00],        hat:1, d:1},
+  {m:659.25, b:0,      ch:null,                           hat:1, d:0.5},
+  {m:659.25, b:0,      ch:null,                           hat:0, d:0.5},
+
+  {m:783.99, b:196.00, ch:[246.94,349.23,392.00,493.88], hat:1, d:1},
+  {m:783.99, b:0,      ch:null,                           hat:1, d:1},
+  {m:698.46, b:146.83, ch:null,                           hat:1, d:1},
+  {m:587.33, b:196.00, ch:null,                           hat:1, d:1},
+  {m:523.25, b:130.81, ch:[261.63,329.63,392.00,493.88], hat:1, d:4}
 ];
 
-function playBell(freq, dur) {
-  try {
-    const ctx = window.ac || (window.ac = new (window.AudioContext || window.webkitAudioContext)());
-    if (ctx.state === "suspended") ctx.resume();
-    const now = ctx.currentTime;
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), gNode = ctx.createGain();
-    o1.type = "sine";
-    o2.type = "triangle";
-    o1.frequency.value = freq;
-    o2.frequency.value = freq * 2;
-    gNode.gain.setValueAtTime(0.0001, now);
-    gNode.gain.exponentialRampToValueAtTime(0.032, now + 0.03);
-    gNode.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.95);
-    o1.connect(gNode);
-    o2.connect(gNode);
-    gNode.connect(ctx.destination);
-    o1.start(now);
-    o2.start(now);
-    o1.stop(now + dur);
-    o2.stop(now + dur);
-  } catch (e) {}
+function getCtx() {
+  const ctx = window.ac || (window.ac = new (window.AudioContext || window.webkitAudioContext)());
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
 }
 
-function stepJingle() {
+function playPiano(freq, dur) {
+  const ctx = getCtx(), now = ctx.currentTime;
+  const flt = ctx.createBiquadFilter();
+  flt.type = "lowpass";
+  flt.frequency.setValueAtTime(2200, now);
+  flt.frequency.exponentialRampToValueAtTime(550, now + dur);
+
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.045, now + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+  [1, 2, 3].forEach((h, idx) => {
+    const o = ctx.createOscillator();
+    const hg = ctx.createGain();
+    o.type = idx === 0 ? "triangle" : "sine";
+    o.frequency.value = freq * h;
+    hg.gain.value = idx === 0 ? 1 : idx === 1 ? 0.35 : 0.12;
+    o.connect(hg);
+    hg.connect(flt);
+    o.start(now);
+    o.stop(now + dur + 0.05);
+  });
+
+  flt.connect(g);
+  g.connect(ctx.destination);
+}
+
+function playBass(freq, dur) {
+  const ctx = getCtx(), now = ctx.currentTime;
+  const o = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(freq, now);
+  flt.type = "lowpass";
+  flt.frequency.setValueAtTime(340, now);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.11, now + 0.025);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(flt);
+  flt.connect(g);
+  g.connect(ctx.destination);
+  o.start(now);
+  o.stop(now + dur + 0.05);
+}
+
+function playChord(notes, dur) {
+  const ctx = getCtx(), now = ctx.currentTime;
+  notes.forEach(f => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.014, now + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(now);
+    o.stop(now + dur + 0.05);
+  });
+}
+
+function playBrush() {
+  const ctx = getCtx(), now = ctx.currentTime;
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let k = 0; k < data.length; k++) data[k] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+  src.buffer = buf;
+  flt.type = "highpass";
+  flt.frequency.value = 6500;
+  g.gain.setValueAtTime(0.012, now);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+  src.connect(flt);
+  flt.connect(g);
+  g.connect(ctx.destination);
+  src.start(now);
+}
+
+function stepLive() {
   if (!bgmOn) return;
-  const [freq, beats] = JINGLE[bgmStep % JINGLE.length];
+  const step = LIVE_TRACK[bgmStep % LIVE_TRACK.length];
   bgmStep++;
-  const ms = beats * 280;
-  if (freq > 0) playBell(freq, ms / 1000 + 0.25);
-  bgmTimer = setTimeout(stepJingle, ms);
+  const ms = step.d * 310;
+  try {
+    if (step.m > 0) playPiano(step.m, ms / 1000 + 0.45);
+    if (step.b > 0) playBass(step.b, 0.58);
+    if (step.ch) playChord(step.ch, 0.95);
+    if (step.hat) playBrush();
+  } catch (e) {}
+  bgmTimer = setTimeout(stepLive, ms);
 }
 
 function toggleMusic() {
@@ -908,7 +1025,7 @@ function toggleMusic() {
   clearTimeout(bgmTimer);
   if (bgmOn) {
     bgmStep = 0;
-    stepJingle();
+    stepLive();
   }
 }
 
@@ -916,3 +1033,4 @@ document.addEventListener("pointerdown", function autoStartMusic() {
   if (!bgmOn) toggleMusic();
   document.removeEventListener("pointerdown", autoStartMusic);
 }, { once: true });
+
