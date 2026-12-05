@@ -136,6 +136,16 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
       <span></span><span id="nextCaseName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px"></span><span>›</span>
     </button>
   </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px">
+    <div style="display:flex;flex:1;background:#161b26;border:1px solid #2a3142;border-radius:10px;padding:3px;gap:3px">
+      <button class="mbtn act" id="mx1" onclick="setMult(1)" style="flex:1;border:none;border-radius:8px;padding:8px 0;font-size:11px;font-weight:900;background:#2a3142;color:#fff">X1</button>
+      <button class="mbtn" id="mx2" onclick="setMult(2)" style="flex:1;border:none;border-radius:8px;padding:8px 0;font-size:11px;font-weight:900;background:transparent;color:#94a3b8">X2</button>
+      <button class="mbtn" id="mx3" onclick="setMult(3)" style="flex:1;border:none;border-radius:8px;padding:8px 0;font-size:11px;font-weight:900;background:transparent;color:#94a3b8">X3</button>
+      <button class="mbtn" id="mx4" onclick="setMult(4)" style="flex:1;border:none;border-radius:8px;padding:8px 0;font-size:11px;font-weight:900;background:transparent;color:#94a3b8">X4</button>
+      <button class="mbtn" id="mx5" onclick="setMult(5)" style="flex:1;border:none;border-radius:8px;padding:8px 0;font-size:11px;font-weight:900;background:transparent;color:#94a3b8">X5</button>
+    </div>
+    <button id="fastBtn" onclick="toggleFast()" style="background:#161b26;border:1px solid #2a3142;color:#94a3b8;padding:0 12px;border-radius:10px;font-size:11px;font-weight:900;display:flex;align-items:center;gap:5px">⚡ БЫСТРО</button>
+  </div>
 
   <button class="btn" id="ob" onclick="spin()" style="background:linear-gradient(90deg,#f59e0b,#fb923c);color:#0f172a;font-size:15px;padding:14px;border-radius:12px;box-shadow:0 4px 15px rgba(245,158,11,0.3)"></button>
 
@@ -233,7 +243,7 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
 </div>
 
     
-<script src="skins.js?v=31"></script>
+<script src="skins.js?v=32"></script>
 
 
 </body>
