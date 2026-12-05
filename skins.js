@@ -854,44 +854,62 @@ spin = function() {
 
 rnd();
 let bgmOn = false, bgmTimer = null, bgmStep = 0;
-const MELODY = [
-  523.25, 659.25, 783.99, 987.77,
-  880.00, 783.99, 659.25, 587.33,
-  523.25, 659.25, 783.99, 659.25,
-  587.33, 493.88, 523.25, 0
+let bgmOn = false, bgmTimer = null, bgmStep = 0;
+const JINGLE = [
+  [659.25,1],[659.25,1],[659.25,2],
+  [659.25,1],[659.25,1],[659.25,2],
+  [659.25,1],[783.99,1],[523.25,1.5],[587.33,0.5],[659.25,4],
+  [698.46,1],[698.46,1],[698.46,1.5],[698.46,0.5],
+  [698.46,1],[659.25,1],[659.25,1],[659.25,0.5],[659.25,0.5],
+  [659.25,1],[587.33,1],[587.33,1],[659.25,1],[587.33,2],[783.99,2],
+  [659.25,1],[659.25,1],[659.25,2],
+  [659.25,1],[659.25,1],[659.25,2],
+  [659.25,1],[783.99,1],[523.25,1.5],[587.33,0.5],[659.25,4],
+  [698.46,1],[698.46,1],[698.46,1.5],[698.46,0.5],
+  [698.46,1],[659.25,1],[659.25,1],[659.25,0.5],[659.25,0.5],
+  [783.99,1],[783.99,1],[698.46,1],[587.33,1],[523.25,4]
 ];
 
-function playBgNote() {
+function playBell(freq, dur) {
+  try {
+    const ctx = window.ac || (window.ac = new (window.AudioContext || window.webkitAudioContext)());
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), gNode = ctx.createGain();
+    o1.type = "sine";
+    o2.type = "triangle";
+    o1.frequency.value = freq;
+    o2.frequency.value = freq * 2;
+    gNode.gain.setValueAtTime(0.0001, now);
+    gNode.gain.exponentialRampToValueAtTime(0.032, now + 0.03);
+    gNode.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.95);
+    o1.connect(gNode);
+    o2.connect(gNode);
+    gNode.connect(ctx.destination);
+    o1.start(now);
+    o2.start(now);
+    o1.stop(now + dur);
+    o2.stop(now + dur);
+  } catch (e) {}
+}
+
+function stepJingle() {
   if (!bgmOn) return;
-  let freq = MELODY[bgmStep % MELODY.length];
+  const [freq, beats] = JINGLE[bgmStep % JINGLE.length];
   bgmStep++;
-  if (freq > 0) {
-    try {
-      const ctx = window.ac || (window.ac = new (window.AudioContext || window.webkitAudioContext)());
-      if (ctx.state === "suspended") ctx.resume();
-      const o = ctx.createOscillator(), gNode = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = freq;
-      gNode.gain.setValueAtTime(0.001, ctx.currentTime);
-      gNode.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.08);
-      gNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
-      o.connect(gNode);
-      gNode.connect(ctx.destination);
-      o.start();
-      o.stop(ctx.currentTime + 1.15);
-    } catch (e) {}
-  }
+  const ms = beats * 280;
+  if (freq > 0) playBell(freq, ms / 1000 + 0.25);
+  bgmTimer = setTimeout(stepJingle, ms);
 }
 
 function toggleMusic() {
   bgmOn = !bgmOn;
   const btn = document.getElementById("mBtn");
-  if (btn) btn.textContent = bgmOn ? "🎵" : "🔇";
+  if (btn) btn.textContent = bgmOn ? "🎄" : "🔇";
+  clearTimeout(bgmTimer);
   if (bgmOn) {
-    playBgNote();
-    bgmTimer = setInterval(playBgNote, 650);
-  } else {
-    clearInterval(bgmTimer);
+    bgmStep = 0;
+    stepJingle();
   }
 }
 
@@ -899,6 +917,3 @@ document.addEventListener("pointerdown", function autoStartMusic() {
   if (!bgmOn) toggleMusic();
   document.removeEventListener("pointerdown", autoStartMusic);
 }, { once: true });
-
-
-
