@@ -131,36 +131,6 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
 </div>
 </div>
 
-<script>
-const C = [
-{n:"Origin Case",p:100,e:"📦",i:[{n:"Deagle Predator",r:"r2",p:12,c:"🔫"},{n:"P350 Neon",r:"r3",p:45,c:"🔫"},{n:"M4 Necromancer",r:"r4",p:280,c:"🔥"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"}]},
-{n:"Fable Case",p:100,e:"📘",i:[{n:"TEC-9 Fable",r:"r2",p:11,c:"🔫"},{n:"G22 Starfall",r:"r3",p:50,c:"🔫"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"}]},
-{n:"Rival Case",p:100,e:"🧰",i:[{n:"P350 Forest",r:"r2",p:12,c:"🔫"},{n:"AKR Carbon",r:"r3",p:68,c:"💥"},{n:"Deagle Red Dragon",r:"r4",p:320,c:"🔥"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}]},
-{n:"Empire Case",p:100,e:"👑",i:[{n:"MAC10 Argo",r:"r2",p:12,c:"🔫"},{n:"AKR12 Roar",r:"r3",p:58,c:"💥"},{n:"AWM Boom",r:"r4",p:350,c:"🎯"},{n:"Tanto Dojo",r:"r5",p:2600,c:"🗡️"}]}
-];
-
-let g = +(localStorage.getItem("sb_g") ?? 500);
-let iv = JSON.parse(localStorage.getItem("sb_iv") || "[]");
-let oc = +(localStorage.getItem("sb_oc") || 0);
-let sc = 0, sp = 0, wi = null;
-
-function sv() {
-localStorage.setItem("sb_g", g);
-localStorage.setItem("sb_iv", JSON.stringify(iv));
-localStorage.setItem("sb_oc", oc);
-document.getElementById("g").textContent = g;
-}
-
-function addG() { g += 500; sv(); }
-
-function openProf() {
-document.getElementById("pGold").textContent = g + " G";
-document.getElementById("pCases").textContent = oc;
-document.getElementById("pSkins").textContent = iv.length;
-document.getElementById("pInv").innerHTML = iv.length
-? iv.map((x, k) => <div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k});openProf()"&gt;Продать ${x.p} G&lt;/button&gt;&lt;/div>).join("")
-: "<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пока пусто</div>";
-document.getElementById("profMod").style.display = "flex";
-}
-
-function rnd() {
+<script src="skins.js"></script>
+</body>
+</html>
