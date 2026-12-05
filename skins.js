@@ -854,7 +854,6 @@ spin = function() {
 
 rnd();
 let bgmOn = false, bgmTimer = null, bgmStep = 0;
-let bgmOn = false, bgmTimer = null, bgmStep = 0;
 const JINGLE = [
   [659.25,1],[659.25,1],[659.25,2],
   [659.25,1],[659.25,1],[659.25,2],
