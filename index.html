@@ -70,20 +70,44 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
   <div class="sec">ВЫБЕРИТЕ КЕЙС</div>
   <div class="grid" id="homeGrid"></div>
 </div>
-<div id="tabCases">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <button onclick="swTab(4)" style="background:#1f2636;border:1px solid #334155;color:#fbbf24;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800">← ВСЕ КЕЙСЫ</button>
-    <span id="curCaseTitle" style="font-size:12px;font-weight:800;color:#fff"></span>
+<div id="tabCases" style="display:none">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <button onclick="swTab(4)" style="background:#1f2636;border:1px solid #334155;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;font-weight:900">←</button>
+    <div id="curCaseTitle" style="font-size:18px;font-weight:900;color:#fff"></div>
   </div>
 
-<div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
-<div class="grid" id="cs"></div>
-<button class="btn" id="ob" onclick="spin()">ОТКРЫТЬ ЗА 100 G</button>
-<div class="sec">ШАНСЫ НА ВЫПАДЕНИЕ</div>
-<div class="inv" id="ch"></div>
-<div class="sec">ИНВЕНТАРЬ (<span id="cnt">0</span>)</div>
-<div class="inv" id="iv"></div>
+  <div style="background:linear-gradient(180deg,#1f2636 0%,#131720 100%);border:1px solid #2a3142;border-radius:14px;padding:12px;margin-bottom:10px;text-align:center">
+    <div id="caseHero" style="padding:10px 0">
+      <div id="heroEmoji" style="font-size:64px;filter:drop-shadow(0 6px 14px rgba(245,158,11,0.35))"></div>
+      <div id="heroName" style="font-size:15px;font-weight:900;color:#fff;margin-top:4px"></div>
+    </div>
+    <div class="box" id="rouletteBox" style="display:none;margin:4px 0">
+      <div class="line"></div>
+      <div class="track" id="tr"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <button onclick="navCase(-1)" style="flex:1;background:#161b26;border:1px solid #2a3142;color:#cbd5e1;padding:10px 8px;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:space-between">
+      <span>‹</span><span id="prevCaseName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px"></span><span></span>
+    </button>
+    <button onclick="navCase(1)" style="flex:1;background:#161b26;border:1px solid #2a3142;color:#cbd5e1;padding:10px 8px;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:space-between">
+      <span></span><span id="nextCaseName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px"></span><span>›</span>
+    </button>
+  </div>
+
+  <button class="btn" id="ob" onclick="spin()" style="background:linear-gradient(90deg,#f59e0b,#fb923c);color:#0f172a;font-size:15px;padding:14px;border-radius:12px;box-shadow:0 4px 15px rgba(245,158,11,0.3)"></button>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px">
+    <span style="font-size:13px;font-weight:900;color:#fff;letter-spacing:.5px">СОДЕРЖИМОЕ КЕЙСА</span>
+    <button onclick="toggleChances()" style="background:#1f2636;border:1px solid #334155;color:#fbbf24;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800">📊 ШАНСЫ</button>
+  </div>
+  <div id="chBox" style="display:none;margin-bottom:10px"></div>
+  <div class="grid" id="ch"></div>
+  <div id="cnt" style="display:none"></div>
+  <div id="iv" style="display:none"></div>
 </div>
+
 
 <div id="tabMines" style="display:none">
 <div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142">
@@ -168,7 +192,7 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
 </div>
 </div>
 
-<script src="skins.js?v=21"></script>
+<script src="skins.js?v=22"></script>
 
 </body>
 </html>
