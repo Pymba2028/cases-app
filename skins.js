@@ -1231,25 +1231,29 @@ spin = function() {
     showMultiModal();
   }, dur + 200);
 };
-
 function showMultiModal() {
   const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
-  let m = document.getElementById("m");
-  if (!m) return;
+  let m = document.getElementById("sbMultiModal");
+  if (!m) {
+    m = document.createElement("div");
+    m.id = "sbMultiModal";
+    m.style.cssText = "position:fixed;inset:0;background:rgba(9,13,22,0.85);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px";
+    document.body.appendChild(m);
+  }
   const itemsHtml = multiWins.map(x =>
-    '<div class="item ' + x.r + '" style="padding:8px;text-align:center;min-width:95px;flex:1">' +
-      '<div style="font-size:26px">' + x.c + '</div>' +
-      '<div style="font-size:10px;font-weight:800;margin-top:3px">' + x.n + '</div>' +
-      '<div style="font-size:10px;color:#4ade80;font-weight:900">' + x.p + ' G</div>' +
+    '<div class="item ' + x.r + '" style="padding:10px 6px;text-align:center;min-width:95px;flex:1;background:#1f2636;border-radius:10px">' +
+      '<div style="font-size:28px">' + x.c + '</div>' +
+      '<div style="font-size:10px;font-weight:800;color:#fff;margin-top:4px">' + x.n + '</div>' +
+      '<div style="font-size:11px;color:#4ade80;font-weight:900;margin-top:2px">' + x.p + ' G</div>' +
     '</div>'
   ).join("");
 
-  m.innerHTML = '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:92%;max-width:360px;text-align:center">' +
-    '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:10px">' + (multiWins.length > 1 ? 'ВАШ ДРОП (' + multiWins.length + ' ШТ.)' : 'ВАШ ДРОП') + '</div>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:240px;overflow-y:auto;margin-bottom:12px">' + itemsHtml + '</div>' +
+  m.innerHTML = '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:94%;max-width:360px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,0.6)">' +
+    '<div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:12px">' + (multiWins.length > 1 ? 'ВАШ ДРОП (' + multiWins.length + ' ШТ.)' : 'ВАШ ДРОП') + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:260px;overflow-y:auto;margin-bottom:14px">' + itemsHtml + '</div>' +
     '<div style="display:flex;gap:8px">' +
-      '<button onclick="finishMulti(true)" style="flex:1;background:#ef4444;border:none;color:#fff;padding:11px;border-radius:10px;font-size:12px;font-weight:900">ПРОДАТЬ ЗА ' + sum + ' G</button>' +
-      '<button onclick="finishMulti(false)" style="flex:1;background:#22c55e;border:none;color:#0f172a;padding:11px;border-radius:10px;font-size:12px;font-weight:900">ЗАБРАТЬ</button>' +
+      '<button onclick="finishMulti(true)" style="flex:1;background:#ef4444;border:none;color:#fff;padding:12px 8px;border-radius:10px;font-size:12px;font-weight:900">ПРОДАТЬ ЗА ' + sum + ' G</button>' +
+      '<button onclick="finishMulti(false)" style="flex:1;background:#22c55e;border:none;color:#0f172a;padding:12px 8px;border-radius:10px;font-size:12px;font-weight:900">ЗАБРАТЬ</button>' +
     '</div>' +
   '</div>';
   m.style.display = "flex";
@@ -1260,12 +1264,16 @@ function finishMulti(sell) {
     const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
     g = +(g + sum).toFixed(2);
     localStorage.setItem("g", g);
-    document.getElementById("g").textContent = g;
+    const gEl = document.getElementById("g");
+    if (gEl) gEl.textContent = g;
   } else {
-    multiWins.forEach(w => inv.push(w));
-    localStorage.setItem("inv", JSON.stringify(inv));
+    let curInv = JSON.parse(localStorage.getItem("inv") || "[]");
+    multiWins.forEach(w => curInv.push(w));
+    if (typeof inv !== "undefined") inv = curInv;
+    localStorage.setItem("inv", JSON.stringify(curInv));
   }
-  document.getElementById("m").style.display = "none";
+  const m = document.getElementById("sbMultiModal");
+  if (m) m.style.display = "none";
   updOpenBtn();
 }
 
