@@ -559,7 +559,6 @@ function rnd() {
   }).join("");
 }
 
-rnd();
 function rnd() {
   document.getElementById("cs").innerHTML = C.map((x, k) => '<div class="card ' + (k == sc ? "act" : "") + '" onclick="sel(' + k + ')"><div style="font-size:26px">' + x.e + '</div>' + x.n + '<div style="color:#fbbf24;margin-top:2px">' + x.p + ' G</div></div>').join("");
   document.getElementById("ob").textContent = "ОТКРЫТЬ ЗА " + C[sc].p + " G";
@@ -600,7 +599,6 @@ function rnd() {
   }).join("");
 }
 
-rnd();
 function makeST(base) {
   let item = {...base};
   let isWeapon = !["🗡️","🔪","🧤","🕵️","👮"].includes(item.c);
