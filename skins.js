@@ -1033,4 +1033,62 @@ document.addEventListener("pointerdown", function autoStartMusic() {
   if (!bgmOn) toggleMusic();
   document.removeEventListener("pointerdown", autoStartMusic);
 }, { once: true });
+let userMuted = false;
+
+function isHomeOpen() {
+  const h = document.getElementById("tabHome");
+  return h && h.style.display !== "none";
+}
+
+toggleMusic = function() {
+  if (bgmOn) {
+    bgmOn = false;
+    userMuted = true;
+    clearTimeout(bgmTimer);
+  } else {
+    userMuted = false;
+    if (isHomeOpen()) {
+      bgmOn = true;
+      bgmStep = 0;
+      stepLive();
+    }
+  }
+  const btn = document.getElementById("mBtn");
+  if (btn) btn.textContent = bgmOn ? "🎄" : "🔇";
+};
+
+const baseSwTab = swTab;
+swTab = function(t) {
+  baseSwTab(t);
+  const btn = document.getElementById("mBtn");
+  if (t == 4) {
+    if (!userMuted && !bgmOn) {
+      bgmOn = true;
+      stepLive();
+    }
+  } else {
+    bgmOn = false;
+    clearTimeout(bgmTimer);
+  }
+  if (btn) btn.textContent = bgmOn ? "🎄" : "🔇";
+};
+
+stepLive = function() {
+  if (!bgmOn || !isHomeOpen()) {
+    bgmOn = false;
+    clearTimeout(bgmTimer);
+    return;
+  }
+  const step = LIVE_TRACK[bgmStep % LIVE_TRACK.length];
+  bgmStep++;
+  const ms = step.d * 310;
+  try {
+    if (step.m > 0) playPiano(step.m, ms / 1000 + 0.45);
+    if (step.b > 0) playBass(step.b, 0.58);
+    if (step.ch) playChord(step.ch, 0.95);
+    if (step.hat) playBrush();
+  } catch (e) {}
+  bgmTimer = setTimeout(stepLive, ms);
+};
+
 
