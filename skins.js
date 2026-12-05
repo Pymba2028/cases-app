@@ -1262,17 +1262,26 @@ function showMultiModal() {
 }
 
 function finishMulti(sell) {
-  oc += openMult;
+  if (!multiWins || !multiWins.length) return;
+  const won = multiWins.slice();
+  multiWins = [];
+  const m = document.getElementById("sbMultiModal");
+  if (m) {
+    m.style.display = "none";
+    m.innerHTML = "";
+  }
+  oc += won.length;
   if (sell) {
-    const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
+    const sum = +(won.reduce((s, x) => s + x.p, 0)).toFixed(2);
     g = +(g + sum).toFixed(2);
   } else {
-    multiWins.forEach(w => iv.push(w));
+    won.forEach(w => iv.push(w));
   }
   sv();
-  if (typeof openProf === "function" && document.getElementById("profMod").style.display === "flex") openProf();
-  if (typeof drawUpg === "function") drawUpg();
-  const m = document.getElementById("sbMultiModal");
-  if (m) m.style.display = "none";
   updOpenBtn();
+  try {
+    const pm = document.getElementById("profMod");
+    if (typeof openProf === "function" && pm && pm.style.display === "flex") openProf();
+    if (typeof drawUpg === "function") drawUpg();
+  } catch (e) {}
 }
