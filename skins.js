@@ -1170,7 +1170,7 @@ spin = function() {
       let it = (j === winIdx) ? winItem : (typeof makeST === "function" ? makeST(pick(c)) : pick(c));
       cards += '<div class="card ' + it.r + '" style="min-width:86px;width:86px;height:78px;margin:0 2px;padding:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;flex-shrink:0">' +
         '<div style="font-size:22px">' + it.c + '</div>' +
-        '<div style="font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">' + fmtName(it) + '</div>' +
+        '<div style="font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">' + it.n + '</div>' +
       '</div>';
     }
     html += '<div style="position:relative;height:82px;overflow:hidden;border-bottom:' + (row < openMult - 1 ? '1px solid #2a3142' : 'none') + ';display:flex;align-items:center">' +
@@ -1186,7 +1186,7 @@ spin = function() {
   const targetX = -(winIdx * cardW + cardW / 2 - boxW / 2);
 
   let tickTimer = setInterval(() => {
-    try { snd(650, 0.03); } catch (e) {}
+    try { if (typeof snd === "function") snd(650, 0.03); } catch (e) {}
   }, fastMode ? 85 : 140);
 
   requestAnimationFrame(() => {
@@ -1206,7 +1206,7 @@ spin = function() {
     let opened = +(localStorage.getItem("sb_opened") || 0) + openMult;
     localStorage.setItem("sb_opened", opened);
     multiWins.forEach(w => {
-      if (typeof pushFeed === "function") pushFeed(tgUser, w);
+      try { if (typeof pushFeed === "function") pushFeed("Игрок", w); } catch (e) {}
     });
     showMultiModal();
   }, dur + 200);
@@ -1219,7 +1219,7 @@ function showMultiModal() {
   const itemsHtml = multiWins.map(x =>
     '<div class="item ' + x.r + '" style="padding:8px;text-align:center;min-width:95px;flex:1">' +
       '<div style="font-size:26px">' + x.c + '</div>' +
-      '<div style="font-size:10px;font-weight:800;margin-top:3px">' + fmtName(x) + '</div>' +
+      '<div style="font-size:10px;font-weight:800;margin-top:3px">' + x.n + '</div>' +
       '<div style="font-size:10px;color:#4ade80;font-weight:900">' + x.p + ' G</div>' +
     '</div>'
   ).join("");
@@ -1248,6 +1248,3 @@ function finishMulti(sell) {
   document.getElementById("m").style.display = "none";
   updOpenBtn();
 }
-
-
-
