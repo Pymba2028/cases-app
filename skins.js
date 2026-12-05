@@ -99,14 +99,17 @@ const C = [
     ]
   },
   {
-    n: "Division Case", p: 100, e: "🛡️", ch: [68.5, 25, 5, 1.5],
+    n: "Division Case", p: 100, e: "🛡️", ch: [30, 25, 22, 16, 5.5, 1.5],
     i: [
-      {n:"UMP45 Professional",r:"r2",p:10,c:"🔫"},{n:"FAMAS Protocol",r:"r2",p:11,c:"🔫"},{n:"M4 Catalyst",r:"r2",p:14,c:"🔫"},{n:"SPAS Hammer",r:"r2",p:12,c:"🔫"},
-      {n:"G22 Adam",r:"r3",p:52,c:"🔫"},{n:"USP Warden",r:"r3",p:58,c:"🔫"},{n:"SM1014 Signal",r:"r3",p:46,c:"💥"},
-      {n:"Berettas Marco",r:"r4",p:340,c:"🔥"},{n:"MP5 Phantom Form",r:"r4",p:380,c:"🔥"},{n:"M4A1 Renegade",r:"r4",p:420,c:"🔥"},
-      {n:"AKR Twilight",r:"r5",p:1850,c:"👑"},{n:"AWM Venom",r:"r5",p:2300,c:"🎯"},{n:"Agent T Adam",r:"r5",p:2900,c:"🕵️"},{n:"Agent T Marco",r:"r5",p:2700,c:"🕵️"},{n:"Agent CT Warden",r:"r5",p:3100,c:"👮"},{n:"Agent CT Hammer",r:"r5",p:2850,c:"👮"}
+      {n:"M4A1 Contour",r:"r0",p:0.07,c:"🔫"},{n:"Mallard Frontline",r:"r0",p:0.04,c:"🎯"},{n:"M60 Shale",r:"r0",p:0.04,c:"🔫"},{n:"Akimbo Uzi Desert Camo",r:"r0",p:0.04,c:"🔫"},
+      {n:"VAL Krait",r:"r1",p:0.20,c:"🔫"},{n:"AKR12 Cold Core",r:"r1",p:0.16,c:"🔫"},{n:"MP7 Frequency",r:"r1",p:0.15,c:"🔫"},{n:"P90 Exit Strategy",r:"r1",p:0.11,c:"💥"},
+      {n:"UMP45 Professional",r:"r2",p:1.50,c:"🔫"},{n:"M4 Catalyst",r:"r2",p:0.69,c:"🔫"},{n:"FAMAS Protocol",r:"r2",p:0.67,c:"🔫"},{n:"SPAS Hammer",r:"r2",p:0.57,c:"🔫"},
+      {n:"G22 Adam",r:"r3",p:7.08,c:"🔫"},{n:"USP Warden",r:"r3",p:6.00,c:"🔫"},{n:"SM1014 Signal Loss",r:"r3",p:5.00,c:"💥"},
+      {n:"M4A1 Renegade",r:"r4",p:108,c:"🔥"},{n:"MP5 Phantom Form",r:"r4",p:39.98,c:"🔥"},{n:"Berettas Marco",r:"r4",p:36.00,c:"🔥"},
+      {n:"AKR Twilight",r:"r5",p:492.99,c:"👑"},{n:"AWM Venom",r:"r5",p:280,c:"🎯"},{n:"Agent CT Warden",r:"r5",p:4400,c:"👮"},{n:"Agent T Adam",r:"r5",p:2170,c:"🕵️"},{n:"Agent CT Hammer",r:"r5",p:1700,c:"👮"},{n:"Agent T Marco",r:"r5",p:1500,c:"🕵️"}
     ]
   }
+
 
 ];
 
@@ -349,5 +352,50 @@ function openProf() {
     ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + x.n + '<button class="sbtn" onclick="sell(' + k + ');openProf()">Продать ' + x.p + ' G</button></div>').join("")
     : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:20px">Инвентарь пуст</div>';
 }
+function sv() {
+  g = +g.toFixed(2);
+  localStorage.setItem("sb_g", g);
+  localStorage.setItem("sb_iv", JSON.stringify(iv));
+  localStorage.setItem("sb_oc", oc);
+  document.getElementById("g").textContent = g;
+}
+
+function getRates(c) {
+  if (c.ch && c.ch.length == 6) return {r0:c.ch[0], r1:c.ch[1], r2:c.ch[2], r3:c.ch[3], r4:c.ch[4], r5:c.ch[5]};
+  let r = c.ch || Array(53, 30, 15, 2);
+  return {r0:0, r1:0, r2:r[0], r3:r[1], r4:r[2], r5:r[3]};
+}
+
+function rnd() {
+  document.getElementById("cs").innerHTML = C.map((x, k) => '<div class="card ' + (k == sc ? "act" : "") + '" onclick="sel(' + k + ')"><div style="font-size:26px">' + x.e + '</div>' + x.n + '<div style="color:#fbbf24;margin-top:2px">' + x.p + ' G</div></div>').join("");
+  document.getElementById("ob").textContent = "ОТКРЫТЬ ЗА " + C[sc].p + " G";
+  let rates = getRates(C[sc]);
+  document.getElementById("ch").innerHTML = C[sc].i.map(x => {
+    let cnt = C[sc].i.filter(z => z.r == x.r).length;
+    let pr = (rates[x.r] / cnt).toFixed(2);
+    return '<div class="item ' + x.r + '" style="display:flex;justify-content:space-between;padding:8px"><span>' + x.c + ' ' + x.n + '</span><span style="color:#fbbf24">' + pr + '%</span></div>';
+  }).join("");
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  t.innerHTML = Array.from({length: 12}, (_, k) => {
+    let it = C[sc].i[k % C[sc].i.length];
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div>' + it.n + '</div>';
+  }).join("");
+}
+
+function pk(a) {
+  let rates = getRates(C[sc]);
+  let r = Math.random() * 100, acc = 0, rar = "r2";
+  for (let k of ["r0", "r1", "r2", "r3", "r4", "r5"]) {
+    acc += rates[k];
+    if (r < acc && rates[k] > 0) { rar = k; break; }
+  }
+  let pool = a.filter(x => x.r == rar);
+  if (!pool.length) pool = a;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+sv(); rnd();
 
 
