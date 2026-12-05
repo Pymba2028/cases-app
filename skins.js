@@ -853,6 +853,52 @@ spin = function() {
 };
 
 rnd();
+let bgmOn = false, bgmTimer = null, bgmStep = 0;
+const MELODY = [
+  523.25, 659.25, 783.99, 987.77,
+  880.00, 783.99, 659.25, 587.33,
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 493.88, 523.25, 0
+];
+
+function playBgNote() {
+  if (!bgmOn) return;
+  let freq = MELODY[bgmStep % MELODY.length];
+  bgmStep++;
+  if (freq > 0) {
+    try {
+      const ctx = window.ac || (window.ac = new (window.AudioContext || window.webkitAudioContext)());
+      if (ctx.state === "suspended") ctx.resume();
+      const o = ctx.createOscillator(), gNode = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      gNode.gain.setValueAtTime(0.001, ctx.currentTime);
+      gNode.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.08);
+      gNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+      o.connect(gNode);
+      gNode.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + 1.15);
+    } catch (e) {}
+  }
+}
+
+function toggleMusic() {
+  bgmOn = !bgmOn;
+  const btn = document.getElementById("mBtn");
+  if (btn) btn.textContent = bgmOn ? "🎵" : "🔇";
+  if (bgmOn) {
+    playBgNote();
+    bgmTimer = setInterval(playBgNote, 650);
+  } else {
+    clearInterval(bgmTimer);
+  }
+}
+
+document.addEventListener("pointerdown", function autoStartMusic() {
+  if (!bgmOn) toggleMusic();
+  document.removeEventListener("pointerdown", autoStartMusic);
+}, { once: true });
 
 
 
