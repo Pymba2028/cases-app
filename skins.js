@@ -70,34 +70,43 @@ const C = [
       {n:"M16 Triumphant",r:"r4",p:310,c:"🔥"},{n:"AWM Gear",r:"r4",p:350,c:"🎯"},{n:"AKR12 Railgun",r:"r4",p:380,c:"🔥"},
       {n:"M4 Demon",r:"r5",p:1800,c:"👑"},{n:"G22 Nest",r:"r5",p:1650,c:"👑"},{n:"Kunai Bone",r:"r5",p:3150,c:"🔪"},{n:"Kunai Luxury",r:"r5",p:3400,c:"🔪"},{n:"Kunai Poison",r:"r5",p:2950,c:"🔪"},{n:"Kunai Reaper",r:"r5",p:3600,c:"🔪"}
     ]
-  }
-  ,{
-      n: "Chameleon Case", p: 100, e: "🦎", ch:[53, 30, 15, 2],
+  },
+    {
+    n: "Chameleon Case", p: 100, e: "🦎", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
-      {n:"G22 Flock",r:"r2",p:12,c:"🔫"},{n:"Deagle Violet",r:"r2",p:14,c:"🔫"},{n:"VAL Joker",r:"r2",p:11,c:"🔫"},{n:"M4A1 Stainless",r:"r2",p:15,c:"🔫"},
-      {n:"USP Ghosts",r:"r3",p:55,c:"🔫"},{n:"M4 Flock",r:"r3",p:60,c:"💥"},{n:"M40 Disguise",r:"r3",p:48,c:"🎯"},
-      {n:"TEC-9 Disguise",r:"r4",p:260,c:"🔥"},{n:"MP7 Fright",r:"r4",p:290,c:"🔥"},{n:"AKR12 Mimicry",r:"r4",p:340,c:"🔥"},
-      {n:"VAL Gilded Gale",r:"r5",p:1450,c:"👑"},{n:"AWM Hohei Taisho",r:"r5",p:1750,c:"🎯"},{n:"Gloves Stream",r:"r5",p:3200,c:"🧤"},{n:"Gloves Artificer",r:"r5",p:3500,c:"🧤"},{n:"Gloves Dragon Glass",r:"r5",p:4800,c:"🧤"},{n:"Gloves Mimicry",r:"r5",p:3900,c:"🧤"}
+      {n:"FabM Vein",r:"r0",p:0.04,c:"💥"},{n:"FAMAS Battle Steel",r:"r0",p:0.04,c:"🔫"},{n:"P350 Vitrum",r:"r0",p:0.04,c:"🔫"},{n:"Berettas Artifacts",r:"r0",p:0.03,c:"🔫"},
+      {n:"P90 Cold Lead",r:"r1",p:0.09,c:"💥"},{n:"UMP45 VHS",r:"r1",p:0.09,c:"🔫"},{n:"F/S Corrosion",r:"r1",p:0.08,c:"🔫"},{n:"MP5 Silver-Plated",r:"r1",p:0.07,c:"🔫"},
+      {n:"G22 Flock",r:"r2",p:1.28,stp:17.95,c:"🔫"},{n:"M4A1 Stainless",r:"r2",p:0.61,stp:23.72,c:"🔫"},{n:"VAL Joker",r:"r2",p:0.60,stp:14.69,c:"🔫"},{n:"Desert Eagle Violet Flame",r:"r2",p:0.55,stp:17.80,c:"🔫"},
+      {n:"M4 Flock",r:"r3",p:3.58,stp:32.70,c:"🔫"},{n:"USP Ghosts",r:"r3",p:3.55,stp:46.00,c:"🔫"},{n:"M40 Disguise",r:"r3",p:3.48,stp:21.00,c:"🎯"},
+      {n:"AKR12 Mimicry",r:"r4",p:21.70,stp:112.86,c:"🔥"},{n:"MP7 Fright",r:"r4",p:21.00,stp:115.00,c:"🔥"},{n:"TEC-9 Disguise",r:"r4",p:17.00,stp:98.79,c:"🔥"},
+      {n:"AWM Hohei Taisho",r:"r5",p:130.00,stp:631.95,c:"🎯"},{n:"VAL Gilded Gale",r:"r5",p:100.00,stp:501.00,c:"👑"},{n:"Gloves Dragon Glass",r:"r5",p:1937.35,c:"🧤"},{n:"Gloves Mimicry",r:"r5",p:1099.00,c:"🧤"},{n:"Gloves Stream",r:"r5",p:945.00,c:"🧤"},{n:"Gloves Artificer",r:"r5",p:899.00,c:"🧤"}
     ]
   },
-  {
-    n: "Dynasty Case", p: 100, e: "🐉", ch: [57.88, 33, 7, 2.12],
+
+    {
+    n: "Dynasty Case", p: 100, e: "🐉", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
-      {n:"Uzi Skull",r:"r2",p:10,c:"🔫"},{n:"FN FAL PRO",r:"r2",p:12,c:"🔫"},{n:"M16 Mayhem",r:"r2",p:13,c:"🔫"},{n:"SM1014 Wasp",r:"r2",p:11,c:"🔫"},
-      {n:"G22 Briar",r:"r3",p:45,c:"🔫"},{n:"P350 Ooze",r:"r3",p:48,c:"🔫"},{n:"AWM Sylvan",r:"r3",p:65,c:"🎯"},
-      {n:"Deagle Eclipse",r:"r4",p:380,c:"🔥"},{n:"P90 Noir",r:"r4",p:320,c:"🔥"},{n:"M4A1 Overdrive",r:"r4",p:410,c:"🔥"},
-      {n:"Uzi Overdrive",r:"r5",p:1350,c:"👑"},{n:"AKR Genesis",r:"r5",p:2100,c:"👑"},{n:"Mantis Eclipse",r:"r5",p:2800,c:"🗡️"},{n:"Mantis Citrine",r:"r5",p:2600,c:"🗡️"},{n:"Mantis Nest",r:"r5",p:2950,c:"🗡️"},{n:"Mantis Genesis",r:"r5",p:3400,c:"🗡️"}
+      {n:"F/S Aquamarine",r:"r0",p:0.06,c:"🔫"},{n:"M40 Smolder",r:"r0",p:0.05,c:"🎯"},{n:"MP5 Iron",r:"r0",p:0.04,c:"🔫"},{n:"MAC10 Pixel Camouflage",r:"r0",p:0.04,c:"🔫"},
+      {n:"M60 Copper",r:"r1",p:0.16,c:"🔫"},{n:"Berettas Verdict",r:"r1",p:0.16,c:"🔫"},{n:"FabM Mayhem",r:"r1",p:0.14,c:"💥"},{n:"TEC-9 Ultimatum",r:"r1",p:0.14,c:"🔫"},
+      {n:"FN FAL PRO",r:"r2",p:0.64,stp:9.90,c:"🔫"},{n:"M16 Mayhem",r:"r2",p:0.60,stp:7.00,c:"🔫"},{n:"Akimbo Uzi Skull",r:"r2",p:0.60,stp:6.00,c:"🔫"},{n:"SM1014 Wasp",r:"r2",p:0.56,stp:5.00,c:"💥"},
+      {n:"P350 Ooze",r:"r3",p:4.00,stp:27.30,c:"🔫"},{n:"G22 Briar",r:"r3",p:4.00,stp:22.38,c:"🔫"},{n:"AWM Sylvan",r:"r3",p:3.99,stp:30.60,c:"🎯"},
+      {n:"Akimbo Uzi Overdrive Red",r:"r4",p:73.69,stp:199.00,c:"🔥"},{n:"Desert Eagle Eclipse",r:"r4",p:33.80,stp:192.40,c:"🔥"},{n:"P90 Noir",r:"r4",p:25.00,stp:102.86,c:"💥"},
+      {n:"M4A1 Overdrive",r:"r5",p:32.99,stp:207.00,c:"👑"},{n:"AKR Genesis",r:"r5",p:320.00,stp:1484.99,c:"👑"},{n:"Mantis Genesis",r:"r5",p:2039.00,c:"🗡️"},{n:"Mantis Nest",r:"r5",p:1800.00,c:"🗡️"},{n:"Mantis Eclipse",r:"r5",p:1687.99,c:"🗡️"},{n:"Mantis Citrine",r:"r5",p:1460.00,c:"🗡️"}
     ]
   },
-  {
-    n: "Valor Case", p: 100, e: "🦅", ch: [81.2, 15, 3, 0.8],
+
+    {
+    n: "Valor Case", p: 100, e: "🦅", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
-      {n:"F/S Flashing Flame",r:"r2",p:8,c:"🔫"},{n:"MP7 Magma Trail",r:"r2",p:9,c:"🔫"},{n:"P90 Horizon",r:"r2",p:10,c:"🔫"},{n:"VAL Vertex",r:"r2",p:11,c:"🔫"},
-      {n:"Uzi Zenith",r:"r3",p:55,c:"🔫"},{n:"M4 Retro Film",r:"r3",p:68,c:"💥"},{n:"M16 Accuracy",r:"r3",p:62,c:"💥"},
-      {n:"P350 Emberbird",r:"r4",p:450,c:"🔥"},{n:"AKR Sketch",r:"r4",p:580,c:"🔥"},{n:"Mallard Snake Scale",r:"r4",p:490,c:"🎯"},
-      {n:"G22 Twilight",r:"r5",p:1900,c:"👑"},{n:"M4A1 Treasure Hunter",r:"r5",p:3200,c:"👑"},{n:"M9 Sketch",r:"r5",p:6800,c:"🗡️"},{n:"M9 Citrine",r:"r5",p:6200,c:"🗡️"},{n:"M9 Poison",r:"r5",p:7100,c:"🗡️"},{n:"M9 Twilight",r:"r5",p:7900,c:"🗡️"}
+      {n:"AWM Dark Camo",r:"r0",p:0.11,c:"🎯"},{n:"TEC-9 Smoldering Coal",r:"r0",p:0.05,c:"🔫"},{n:"SPAS Umbra",r:"r0",p:0.04,c:"💥"},{n:"M16 Bastion",r:"r0",p:0.04,c:"🔫"},
+      {n:"Mallard Paint Scrawl",r:"r1",p:0.15,c:"🎯"},{n:"FN FAL Suppressor",r:"r1",p:0.15,c:"🔫"},{n:"MAC10 Cardboard",r:"r1",p:0.15,c:"🔫"},{n:"MP5 Outrider",r:"r1",p:0.11,c:"🔫"},
+      {n:"VAL Vertex",r:"r2",p:0.60,stp:8.50,c:"🔫"},{n:"P90 Horizon",r:"r2",p:0.60,stp:4.98,c:"💥"},{n:"MP7 Magma Trail",r:"r2",p:0.60,stp:10.80,c:"🔫"},{n:"F/S Flashing Flame",r:"r2",p:0.56,stp:7.28,c:"🔫"},
+      {n:"M4 Retro Film",r:"r3",p:5.98,stp:29.50,c:"💥"},{n:"Akimbo Uzi Zenith",r:"r3",p:5.50,stp:28.44,c:"🔫"},{n:"M16 Accuracy",r:"r3",p:5.00,stp:30.70,c:"🔫"},
+      {n:"AKR Sketch",r:"r4",p:95.00,stp:501.67,c:"🔥"},{n:"P350 Emberbird",r:"r4",p:38.28,stp:207.60,c:"🔥"},{n:"Mallard Snake Scales",r:"r4",p:29.00,stp:107.78,c:"🎯"},
+      {n:"M4A1 Treasure Hunter",r:"r5",p:400.00,stp:1596.00,c:"👑"},{n:"G22 Twilight",r:"r5",p:117.00,stp:427.90,c:"👑"},{n:"M9 Poison",r:"r5",p:4899.99,c:"🗡️"},{n:"M9 Twilight",r:"r5",p:4830.00,c:"🗡️"},{n:"M9 Sketch",r:"r5",p:4399.98,c:"🗡️"},{n:"M9 Citrine",r:"r5",p:3600.00,c:"🗡️"}
     ]
   },
+
   {
     n: "Division Case", p: 100, e: "🛡️", ch: [30, 25, 22, 16, 5.5, 1.5],
     i: [
@@ -730,6 +739,17 @@ cls = function(s) {
 renderFeed();
 drawHome();
 swTab(4);
+function makeST(base) {
+  let item = {...base};
+  let isWeapon = !["🗡️","🔪","🧤","🕵️","👮"].includes(item.c);
+  if (isWeapon && ["r2","r3","r4","r5"].includes(item.r) && Math.random() < 0.091) {
+    let mult = item.r == "r5" ? 2.5 : item.r == "r4" ? 3.5 : 4;
+    item.n = "ST " + item.n;
+    item.p = item.stp ? item.stp : +(item.p * mult).toFixed(2);
+    item.st = 1;
+  }
+  return item;
+}
 
 
 
