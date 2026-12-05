@@ -1,6 +1,6 @@
 const C = [
   {
-    n: "Origin Case", p: 100, e: "📦", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Origin Case", p: 15000, e: "📦", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"Desert Eagle Blood",r:"r0",p:28.92,c:"🔫"},{n:"SM1014 Facet",r:"r0",p:28.80,c:"💥"},{n:"P90 Radiation",r:"r0",p:25.14,c:"💥"},{n:"M16 Camouflage",r:"r0",p:24.90,c:"🔫"},
       {n:"P350 Savannah",r:"r1",p:12.90,c:"🔫"},{n:"M4 Tiger",r:"r1",p:12.65,c:"🔫"},{n:"G22 Pixel Camouflage",r:"r1",p:11.97,c:"🔫"},{n:"UMP45 Pixel",r:"r1",p:9.90,c:"🔫"},
@@ -12,7 +12,7 @@ const C = [
   },
 
   {
-    n: "Fable Case", p: 100, e: "📘", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Fable Case", p: 150, e: "📘", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"P90 Jungle",r:"r0",p:0.14,c:"💥"},{n:"MP7 Thorn",r:"r0",p:0.14,c:"🔫"},{n:"SM1014 Blaster",r:"r0",p:0.12,c:"💥"},{n:"FN FAL Acid Carbon",r:"r0",p:0.10,c:"🔫"},
       {n:"AKR Worm",r:"r1",p:0.59,c:"🔫"},{n:"USP Fiend",r:"r1",p:0.33,c:"🔫"},{n:"TEC-9 Aurora",r:"r1",p:0.28,c:"🔫"},{n:"UMP45 Pixel V2",r:"r1",p:0.27,c:"🔫"},
@@ -24,7 +24,7 @@ const C = [
   },
 
     {
-    n: "Rival Case", p: 100, e: "🧰", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Rival Case", p: 700, e: "🧰", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"Desert Eagle Thunder",r:"r0",p:9.98,c:"🔫"},{n:"P90 Pilot",r:"r0",p:7.90,c:"💥"},{n:"UMP45 Iron",r:"r0",p:6.50,c:"🔫"},{n:"SM1014 Branches",r:"r0",p:6.28,c:"💥"},
       {n:"SM1014 Quake",r:"r1",p:14.75,c:"💥"},{n:"P350 Skull",r:"r1",p:13.80,c:"🔫"},{n:"AKR12 Aurora",r:"r1",p:12.99,c:"🔫"},{n:"G22 Inferno",r:"r1",p:12.50,c:"🔫"},
@@ -36,7 +36,7 @@ const C = [
   },
 
     {
-    n: "Empire Case", p: 100, e: "👑", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Empire Case", p: 150, e: "👑", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"UMP45 Peaceful Dream",r:"r0",p:0.41,c:"🔫"},{n:"SM1014 Tropic",r:"r0",p:0.39,c:"💥"},{n:"M40 Cursed Fire",r:"r0",p:0.33,c:"🎯"},{n:"FabM Cursed Fire",r:"r0",p:0.25,c:"💥"},
       {n:"AWM Elevation",r:"r1",p:1.10,c:"🎯"},{n:"AKR Scale",r:"r1",p:0.99,c:"🔫"},{n:"G22 Scale",r:"r1",p:0.54,c:"🔫"},{n:"AKR12 Roar",r:"r1",p:0.45,c:"🔫"},
@@ -48,7 +48,7 @@ const C = [
   },
 
     ,{
-    n: "Furious Case", p: 100, e: "🔥", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Furious Case", p: 1500, e: "🔥", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"P90 Fissure",r:"r0",p:16.50,c:"💥"},{n:"AKR Tiger",r:"r0",p:11.80,c:"🔫"},{n:"G22 Pattern",r:"r0",p:8.00,c:"🔫"},{n:"SM1014 Northern Camouflage",r:"r0",p:6.64,c:"💥"},
       {n:"Desert Eagle Winner",r:"r1",p:12.00,c:"🔫"},{n:"AKR12 Mechanic",r:"r1",p:9.80,c:"🔫"},{n:"M16 Facet",r:"r1",p:9.50,c:"🔫"},{n:"M40 PRO",r:"r1",p:9.48,c:"🎯"},
@@ -60,7 +60,7 @@ const C = [
   },
  
     {
-    n: "Scorpion Case", p: 100, e: "🦂", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Scorpion Case", p: 230, e: "🦂", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"USP Line",r:"r0",p:2.29,c:"🔫"},{n:"FabM Waste",r:"r0",p:2.12,c:"💥"},{n:"TEC-9 Dalmatian",r:"r0",p:1.98,c:"🔫"},{n:"FN FAL Aquamarine",r:"r0",p:1.94,c:"🔫"},
       {n:"AKR12 Spring",r:"r1",p:4.70,c:"🔫"},{n:"USP Ray",r:"r1",p:4.59,c:"🔫"},{n:"P350 Nano",r:"r1",p:4.44,c:"🔫"},{n:"G22 Yellow Line",r:"r1",p:4.30,c:"🔫"},
@@ -72,7 +72,7 @@ const C = [
   },
 
     {
-    n: "Sharp Case", p: 100, e: "⚔️", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Sharp Case", p: 150, e: "⚔️", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"Desert Eagle Glory",r:"r0",p:0.99,c:"🔫"},{n:"F/S Zap",r:"r0",p:0.64,c:"🔫"},{n:"M60 Turret",r:"r0",p:0.43,c:"🔫"},{n:"SM1014 Bolt",r:"r0",p:0.41,c:"💥"},
       {n:"FAMAS Gunsmoke",r:"r1",p:1.94,c:"🔫"},{n:"MP7 Dawn",r:"r1",p:0.91,c:"🔫"},{n:"MP5 Dusk",r:"r1",p:0.90,c:"🔫"},{n:"M110 Pursuit",r:"r1",p:0.88,c:"🎯"},
@@ -84,7 +84,7 @@ const C = [
   },
 
   {
-    n: "Revenge Case", p: 100, e: "💀", ch: [36.2, 27, 21, 12, 3, 0.8],
+    n: "Revenge Case", p: 150, e: "💀", ch: [36.2, 27, 21, 12, 3, 0.8],
     i: [
       {n:"MP7 Precision",r:"r0",p:0.18,c:"🔫"},{n:"FN FAL Red-Hot",r:"r0",p:0.17,c:"🔫"},{n:"M110 Tech Shard",r:"r0",p:0.16,c:"🎯"},{n:"M40 Impale",r:"r0",p:0.14,c:"🎯"},
       {n:"M4 Powergame",r:"r1",p:0.48,c:"🔫"},{n:"MP5 Vector",r:"r1",p:0.46,c:"🔫"},{n:"P350 Rhino",r:"r1",p:0.45,c:"🔫"},{n:"SPAS Vesper Haze",r:"r1",p:0.40,c:"💥"},
