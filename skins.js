@@ -774,6 +774,85 @@ function makeST(base) {
   }
   return item;
 }
+function navCase(dir) {
+  if (sp) return;
+  sc = (sc + dir + C.length) % C.length;
+  rnd();
+}
+
+function toggleChances() {
+  const b = document.getElementById("chBox");
+  if (b) b.style.display = b.style.display === "none" ? "block" : "none";
+}
+
+rnd = function() {
+  let c = C[sc];
+  let prev = C[(sc - 1 + C.length) % C.length];
+  let next = C[(sc + 1) % C.length];
+  document.getElementById("curCaseTitle").textContent = c.n;
+  document.getElementById("heroEmoji").textContent = c.e;
+  document.getElementById("heroName").textContent = c.n;
+  document.getElementById("prevCaseName").textContent = prev.e + " " + prev.n;
+  document.getElementById("nextCaseName").textContent = next.e + " " + next.n;
+  document.getElementById("ob").textContent = "ОТКРЫТЬ ЗА " + c.p + " G";
+  document.getElementById("caseHero").style.display = "block";
+  document.getElementById("rouletteBox").style.display = "none";
+
+  let rates = getRates(c);
+  const rMeta = [
+    {k:"r0", n:"Common", c:"#94a3b8"},
+    {k:"r1", n:"Uncommon", c:"#60a5fa"},
+    {k:"r2", n:"Rare", c:"#3b82f6"},
+    {k:"r3", n:"Epic", c:"#a855f7"},
+    {k:"r4", n:"Legendary", c:"#ec4899"},
+    {k:"r5", n:"Arcane", c:"#ef4444"}
+  ];
+  let rows = rMeta.filter(m => rates[m.k] > 0).map(m => {
+    let val = rates[m.k];
+    let hasST = (m.k !== "r0" && m.k !== "r1");
+    let stText = hasST ? (val * 0.091).toFixed(2) + " %" : "—";
+    let stColor = hasST ? "#fbbf24" : "#64748b";
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #2a3142;font-size:12px">' +
+      '<span style="color:' + m.c + ';font-weight:800;border-left:3px solid ' + m.c + ';padding-left:7px;width:44%">' + m.n + '</span>' +
+      '<span style="color:#e2e8f0;font-weight:700;width:28%;text-align:right">' + val.toFixed(2) + ' %</span>' +
+      '<span style="color:' + stColor + ';font-weight:700;width:28%;text-align:right">' + stText + '</span>' +
+    '</div>';
+  }).join("");
+
+  document.getElementById("chBox").innerHTML = '<div style="background:#161b26;border:1px solid #2a3142;border-radius:10px;overflow:hidden">' +
+    '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#1f2636;font-size:11px;font-weight:800">' +
+      '<span style="color:#fff;width:44%">ШАНСЫ</span>' +
+      '<span style="color:#94a3b8;width:28%;text-align:right">Всего</span>' +
+      '<span style="color:#f59e0b;width:28%;text-align:right">StatTrack</span>' +
+    '</div>' + rows + '</div>';
+
+  document.getElementById("ch").innerHTML = c.i.map(x => {
+    let cnt = c.i.filter(z => z.r == x.r).length;
+    let pr = (rates[x.r] / cnt).toFixed(2);
+    return '<div class="item ' + x.r + '" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;min-height:84px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+        '<span style="font-size:24px">' + x.c + '</span>' +
+        '<span style="font-size:9px;color:#94a3b8;text-align:right">ШАНС<br><b style="color:#fff">' + pr + '%</b></span>' +
+      '</div>' +
+      '<div style="margin-top:6px">' +
+        '<div style="font-size:11px;font-weight:800;color:#fff">' + x.n + '</div>' +
+        '<div style="font-size:11px;font-weight:900;color:#4ade80;margin-top:2px">' + x.p + ' G</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+};
+
+const baseSpin = spin;
+spin = function() {
+  if (sp) return;
+  if (g >= C[sc].p) {
+    document.getElementById("caseHero").style.display = "none";
+    document.getElementById("rouletteBox").style.display = "block";
+  }
+  baseSpin();
+};
+
+rnd();
 
 
 
