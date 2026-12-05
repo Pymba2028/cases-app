@@ -1,9 +1,79 @@
 const C = [
-  {n:"Origin Case",p:100,e:"📦",i:[{n:"Deagle Predator",r:"r2",p:12,c:"🔫"},{n:"P350 Neon",r:"r3",p:45,c:"🔫"},{n:"M4 Necromancer",r:"r4",p:280,c:"🔥"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"}]},
-  {n:"Fable Case",p:100,e:"📘",i:[{n:"TEC-9 Fable",r:"r2",p:11,c:"🔫"},{n:"G22 Starfall",r:"r3",p:50,c:"🔫"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"}]},
-  {n:"Rival Case",p:100,e:"🧰",i:[{n:"P350 Forest",r:"r2",p:12,c:"🔫"},{n:"AKR Carbon",r:"r3",p:68,c:"💥"},{n:"Deagle Red Dragon",r:"r4",p:320,c:"🔥"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}]},
-  {n:"Empire Case",p:100,e:"👑",i:[{n:"MAC10 Argo",r:"r2",p:12,c:"🔫"},{n:"AKR12 Roar",r:"r3",p:58,c:"💥"},{n:"AWM Boom",r:"r4",p:350,c:"🎯"},{n:"Tanto Dojo",r:"r5",p:2600,c:"🗡️"}]}
+  {
+    n: "Origin Case", p: 100, e: "📦",
+    i: [
+      {n:"Deagle Predator",r:"r2",p:14,c:"🔫"},{n:"SM1014 Pathfinder",r:"r2",p:11,c:"🔫"},{n:"AKR12 Pixel",r:"r2",p:16,c:"🔫"},{n:"AWM Phoenix",r:"r2",p:22,c:"🎯"},
+      {n:"P350 Neon",r:"r3",p:65,c:"🔫"},{n:"UMP45 Cyberpunk",r:"r3",p:75,c:"💥"},{n:"P90 Ghoul",r:"r3",p:85,c:"💥"},
+      {n:"M4 Necromancer",r:"r4",p:340,c:"🔥"},{n:"AKR12 Railgun",r:"r4",p:380,c:"🔥"},{n:"M16 Winged",r:"r4",p:290,c:"🔥"},
+      {n:"G22 Nest",r:"r5",p:1650,c:"👑"},{n:"AKR Treasure Hunter",r:"r5",p:4800,c:"👑"},{n:"M9 Ancient",r:"r5",p:7200,c:"🗡️"},{n:"M9 Dragon Glass",r:"r5",p:9800,c:"🗡️"},{n:"M9 Scratch",r:"r5",p:6400,c:"🗡️"},{n:"M9 Universe",r:"r5",p:8100,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Fable Case", p: 100, e: "📘",
+    i: [
+      {n:"TEC-9 Fable",r:"r2",p:10,c:"🔫"},{n:"FS Venom",r:"r2",p:12,c:"🔫"},{n:"MP7 Lich",r:"r2",p:13,c:"🔫"},{n:"M110 Cyber",r:"r2",p:15,c:"🎯"},
+      {n:"G22 Starfall",r:"r3",p:48,c:"🔫"},{n:"UMP45 Cerberus",r:"r3",p:45,c:"💥"},{n:"Deagle Dragon Glass",r:"r3",p:70,c:"💥"},
+      {n:"M4 Lizard",r:"r4",p:310,c:"🔥"},{n:"P90 Samurai",r:"r4",p:260,c:"🔥"},{n:"FN FAL Tactical",r:"r4",p:240,c:"🔥"},
+      {n:"AWM Genesis",r:"r5",p:1550,c:"🎯"},{n:"AKR Worm",r:"r5",p:1250,c:"👑"},{n:"Butterfly Legacy",r:"r5",p:2350,c:"🗡️"},{n:"Butterfly Dragon Glass",r:"r5",p:3900,c:"🗡️"},{n:"Butterfly Black Widow",r:"r5",p:2850,c:"🗡️"},{n:"Butterfly Starfall",r:"r5",p:3150,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Rival Case", p: 100, e: "🧰",
+    i: [
+      {n:"P350 Forest Spirit",r:"r2",p:11,c:"🔫"},{n:"UMP45 Beast",r:"r2",p:13,c:"🔫"},{n:"MP7 Offroad",r:"r2",p:10,c:"🔫"},{n:"M40 Beagle",r:"r2",p:14,c:"🎯"},
+      {n:"G22 Inferno",r:"r3",p:55,c:"🔫"},{n:"AKR Carbon",r:"r3",p:68,c:"💥"},{n:"FAMAS Fury",r:"r3",p:44,c:"💥"},
+      {n:"Deagle Red Dragon",r:"r4",p:330,c:"🔥"},{n:"AWM Gear",r:"r4",p:350,c:"🎯"},{n:"M16 Facet",r:"r4",p:275,c:"🔥"},
+      {n:"AKR12 Armored",r:"r5",p:1450,c:"👑"},{n:"M4 Grand Prix",r:"r5",p:1650,c:"👑"},{n:"Karambit Claw",r:"r5",p:4600,c:"🔪"},{n:"Karambit Gold",r:"r5",p:9900,c:"🔪"},{n:"Karambit Dragon Glass",r:"r5",p:5400,c:"🔪"},{n:"Karambit Scratch",r:"r5",p:4200,c:"🔪"},{n:"Karambit Universe",r:"r5",p:5900,c:"🔪"}
+    ]
+  },
+  {
+    n: "Empire Case", p: 100, e: "👑",
+    i: [
+      {n:"Berettas Soul Devourer",r:"r2",p:9,c:"🔫"},{n:"MAC10 Argo",r:"r2",p:11,c:"🔫"},{n:"M60 Turret",r:"r2",p:10,c:"🔫"},{n:"SPAS Griffin",r:"r2",p:13,c:"🔫"},
+      {n:"TEC-9 Tie Dye",r:"r3",p:42,c:"🔫"},{n:"M4A1 Kingv703",r:"r3",p:62,c:"💥"},{n:"AKR12 Roar",r:"r3",p:54,c:"💥"},
+      {n:"Deagle Orochi",r:"r4",p:370,c:"🔥"},{n:"M16 Triumphant",r:"r4",p:310,c:"🔥"},{n:"AWM Boom",r:"r4",p:340,c:"🎯"},
+      {n:"FN FAL Leather",r:"r5",p:1400,c:"👑"},{n:"M4 Demon",r:"r5",p:1800,c:"👑"},{n:"Tanto Dojo",r:"r5",p:2550,c:"🗡️"},{n:"Tanto Yakuza",r:"r5",p:2850,c:"🗡️"},{n:"Tanto Malachite",r:"r5",p:2350,c:"🗡️"},{n:"Tanto Pearl Abyss",r:"r5",p:2700,c:"🗡️"},{n:"Tanto Transistor",r:"r5",p:2250,c:"🗡️"},{n:"Tanto Flow",r:"r5",p:3050,c:"🗡️"}
+    ]
+  }
+    ,{
+    n: "Furious Case", p: 100, e: "🔥",
+    i: [
+      {n:"P350 Cyber",r:"r2",p:12,c:"🔫"},{n:"MP7 Offroad",r:"r2",p:10,c:"🔫"},{n:"M40 Pro",r:"r2",p:15,c:"🎯"},{n:"SM1014 Necromancer",r:"r2",p:13,c:"🔫"},
+      {n:"G22 Frost Wyrm",r:"r3",p:55,c:"🔫"},{n:"UMP45 Winged",r:"r3",p:48,c:"💥"},{n:"AKR12 Aurora",r:"r3",p:65,c:"💥"},
+      {n:"Deagle Dragon Glass",r:"r4",p:340,c:"🔥"},{n:"M4 Samurai",r:"r4",p:380,c:"🔥"},{n:"FAMAS Beagle",r:"r4",p:270,c:"🔥"},
+      {n:"AWM Sport V2",r:"r5",p:3600,c:"🎯"},{n:"AKR Necromancer",r:"r5",p:1950,c:"👑"},{n:"Butterfly Fire Storm",r:"r5",p:4200,c:"🗡️"},{n:"Karambit Gold",r:"r5",p:9900,c:"🔪"}
+    ]
+  },
+  {
+    n: "Scorpion Case", p: 100, e: "🦂",
+    i: [
+      {n:"Berettas Venom",r:"r2",p:10,c:"🔫"},{n:"MAC10 Constellation",r:"r2",p:12,c:"🔫"},{n:"MP5 Project Z9",r:"r2",p:11,c:"🔫"},{n:"M60 Mecha",r:"r2",p:14,c:"🔫"},
+      {n:"G22 Scale",r:"r3",p:46,c:"🔫"},{n:"P90 Jungle",r:"r3",p:52,c:"💥"},{n:"M110 Cyber",r:"r3",p:58,c:"🎯"},
+      {n:"M4A1 Bubblegum",r:"r4",p:390,c:"🔥"},{n:"AKR Carbon",r:"r4",p:290,c:"🔥"},{n:"Deagle Yakuza",r:"r4",p:350,c:"🔥"},
+      {n:"AWM Treasure Hunter",r:"r5",p:5100,c:"🎯"},{n:"M16 Winged",r:"r5",p:1500,c:"👑"},{n:"Scorpion Veil",r:"r5",p:1850,c:"🗡️"},{n:"Scorpion Starfall",r:"r5",p:2200,c:"🗡️"},{n:"Scorpion Scratch",r:"r5",p:1950,c:"🗡️"},{n:"Scorpion Sea Eye",r:"r5",p:2100,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Sharp Case", p: 100, e: "⚔️",
+    i: [
+      {n:"USP Piscium",r:"r2",p:11,c:"🔫"},{n:"TEC-9 Tie Dye",r:"r2",p:12,c:"🔫"},{n:"SPAS Griffin",r:"r2",p:10,c:"🔫"},{n:"M40 Monster",r:"r2",p:15,c:"🎯"},
+      {n:"G22 Monster",r:"r3",p:50,c:"🔫"},{n:"UMP45 Gas",r:"r3",p:45,c:"💥"},{n:"AKR12 Transistors",r:"r3",p:60,c:"💥"},
+      {n:"M4 Predator",r:"r4",p:310,c:"🔥"},{n:"Deagle Orochi",r:"r4",p:370,c:"🔥"},{n:"P350 Oni",r:"r4",p:280,c:"🔥"},
+      {n:"AWM Boom",r:"r5",p:1600,c:"🎯"},{n:"FN FAL Leather",r:"r5",p:1400,c:"👑"},{n:"Flip Dragon Glass",r:"r5",p:2150,c:"🗡️"},{n:"Flip Arctic",r:"r5",p:1850,c:"🗡️"},{n:"Flip Stone Cold",r:"r5",p:1950,c:"🗡️"},{n:"Flip Vortex",r:"r5",p:2300,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Revenge Case", p: 100, e: "💀",
+    i: [
+      {n:"Berettas Soul",r:"r2",p:9,c:"🔫"},{n:"MAC10 Argo",r:"r2",p:11,c:"🔫"},{n:"MP7 Lich",r:"r2",p:13,c:"🔫"},{n:"M60 Turret",r:"r2",p:10,c:"🔫"},
+      {n:"FS Venom",r:"r3",p:48,c:"🔫"},{n:"M4A1 Kingv703",r:"r3",p:62,c:"💥"},{n:"FAMAS Fury",r:"r3",p:44,c:"💥"},
+      {n:"M16 Triumphant",r:"r4",p:310,c:"🔥"},{n:"AWM Gear",r:"r4",p:350,c:"🎯"},{n:"AKR12 Railgun",r:"r4",p:380,c:"🔥"},
+      {n:"M4 Demon",r:"r5",p:1800,c:"👑"},{n:"G22 Nest",r:"r5",p:1650,c:"👑"},{n:"Kunai Bone",r:"r5",p:3150,c:"🔪"},{n:"Kunai Luxury",r:"r5",p:3400,c:"🔪"},{n:"Kunai Poison",r:"r5",p:2950,c:"🔪"},{n:"Kunai Reaper",r:"r5",p:3600,c:"🔪"}
+    ]
+  }
+
 ];
+
 
 let g = +(localStorage.getItem("sb_g") ?? 500);
 let iv = JSON.parse(localStorage.getItem("sb_iv") || "[]");
