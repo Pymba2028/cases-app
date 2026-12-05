@@ -1261,37 +1261,17 @@ function showMultiModal() {
   m.style.display = "flex";
 }
 
-function syncAllStorage(newInv) {
-  ["sb_inv", "inv", "skins", "myInv"].forEach(k => {
-    try { localStorage.setItem(k, JSON.stringify(newInv)); } catch (e) {}
-  });
-  ["sb_g", "g", "gold", "bal"].forEach(k => {
-    try { localStorage.setItem(k, g); } catch (e) {}
-  });
-  if (typeof inv !== "undefined") inv = newInv;
-  if (typeof skins !== "undefined") skins = newInv;
-  if (typeof renderProf === "function") renderProf();
-  if (typeof updUpg === "function") updUpg();
-  if (typeof renderUpg === "function") renderUpg();
-}
-
 function finishMulti(sell) {
-  let curInv = [];
-  for (let k of ["sb_inv", "inv", "skins", "myInv"]) {
-    try {
-      let arr = JSON.parse(localStorage.getItem(k) || "[]");
-      if (Array.isArray(arr) && arr.length > curInv.length) curInv = arr;
-    } catch (e) {}
-  }
+  oc += openMult;
   if (sell) {
     const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
     g = +(g + sum).toFixed(2);
-    const gEl = document.getElementById("g");
-    if (gEl) gEl.textContent = g;
   } else {
-    multiWins.forEach(w => curInv.push(w));
+    multiWins.forEach(w => iv.push(w));
   }
-  syncAllStorage(curInv);
+  sv();
+  if (typeof openProf === "function" && document.getElementById("profMod").style.display === "flex") openProf();
+  if (typeof drawUpg === "function") drawUpg();
   const m = document.getElementById("sbMultiModal");
   if (m) m.style.display = "none";
   updOpenBtn();
