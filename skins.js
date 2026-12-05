@@ -652,36 +652,36 @@ function openProf() {
 }
 
 riv();
-const BOTS = ["S1mple_SO2","Killa","Vortex","Ghost777","Niko_Pro","Artem_G","Shadow","Zews","Monesy","Buster","Danya_22","Standoffer"];
-let feedArr = [];
+const tgUser = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user)
+  ? Telegram.WebApp.initDataUnsafe.user.first_name
+  : "Игрок";
 
-function pushFeed(user, item) {
-  feedArr.unshift({u: user, it: item});
-  if (feedArr.length > 6) feedArr.pop();
+let feedArr = JSON.parse(localStorage.getItem("sb_feed") || "[]");
+
+function renderFeed() {
   const el = document.getElementById("liveFeed");
+  const onl = document.getElementById("onlCnt");
+  if (onl) onl.textContent = "1";
   if (!el) return;
+  if (!feedArr.length) {
+    el.innerHTML = '<div style="color:#64748b;font-size:11px;display:flex;align-items:center;padding:0 10px">Открой первый кейс — твой дроп появится в ленте!</div>';
+    return;
+  }
   el.innerHTML = feedArr.map(x =>
     '<div class="item ' + x.it.r + '" style="min-width:86px;padding:5px;text-align:center;flex-shrink:0">' +
       '<div style="font-size:18px">' + x.it.c + '</div>' +
-      '<div style="font-size:9px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + x.it.n + '</div>' +
+      '<div style="font-size:9px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + fmtName(x.it) + '</div>' +
       '<div style="font-size:8px;color:#94a3b8">' + x.u + '</div>' +
     '</div>'
   ).join("");
 }
 
-for (let k = 0; k < 5; k++) {
-  let rc = C[Math.floor(Math.random() * C.length)];
-  let ri = rc.i[Math.floor(Math.random() * rc.i.length)];
-  pushFeed(BOTS[Math.floor(Math.random() * BOTS.length)], ri);
+function pushFeed(user, item) {
+  feedArr.unshift({u: user, it: item});
+  if (feedArr.length > 10) feedArr.pop();
+  localStorage.setItem("sb_feed", JSON.stringify(feedArr));
+  renderFeed();
 }
-
-setInterval(() => {
-  let rc = C[Math.floor(Math.random() * C.length)];
-  let ri = makeST(rc.i[Math.floor(Math.random() * rc.i.length)]);
-  pushFeed(BOTS[Math.floor(Math.random() * BOTS.length)], ri);
-  let onl = document.getElementById("onlCnt");
-  if (onl) onl.textContent = Math.max(810, +onl.textContent + (Math.floor(Math.random() * 11) - 5));
-}, 3800);
 
 function openCasePage(k) {
   sc = k;
@@ -723,10 +723,11 @@ rnd = function() {
 
 const oldCls = cls;
 cls = function(s) {
-  if (wi) pushFeed("Вы", wi);
+  if (wi) pushFeed(tgUser, wi);
   oldCls(s);
 };
 
+renderFeed();
 drawHome();
 swTab(4);
 
