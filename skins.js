@@ -652,6 +652,83 @@ function openProf() {
 }
 
 riv();
+const BOTS = ["S1mple_SO2","Killa","Vortex","Ghost777","Niko_Pro","Artem_G","Shadow","Zews","Monesy","Buster","Danya_22","Standoffer"];
+let feedArr = [];
+
+function pushFeed(user, item) {
+  feedArr.unshift({u: user, it: item});
+  if (feedArr.length > 6) feedArr.pop();
+  const el = document.getElementById("liveFeed");
+  if (!el) return;
+  el.innerHTML = feedArr.map(x =>
+    '<div class="item ' + x.it.r + '" style="min-width:86px;padding:5px;text-align:center;flex-shrink:0">' +
+      '<div style="font-size:18px">' + x.it.c + '</div>' +
+      '<div style="font-size:9px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + x.it.n + '</div>' +
+      '<div style="font-size:8px;color:#94a3b8">' + x.u + '</div>' +
+    '</div>'
+  ).join("");
+}
+
+for (let k = 0; k < 5; k++) {
+  let rc = C[Math.floor(Math.random() * C.length)];
+  let ri = rc.i[Math.floor(Math.random() * rc.i.length)];
+  pushFeed(BOTS[Math.floor(Math.random() * BOTS.length)], ri);
+}
+
+setInterval(() => {
+  let rc = C[Math.floor(Math.random() * C.length)];
+  let ri = makeST(rc.i[Math.floor(Math.random() * rc.i.length)]);
+  pushFeed(BOTS[Math.floor(Math.random() * BOTS.length)], ri);
+  let onl = document.getElementById("onlCnt");
+  if (onl) onl.textContent = Math.max(810, +onl.textContent + (Math.floor(Math.random() * 11) - 5));
+}, 3800);
+
+function openCasePage(k) {
+  sc = k;
+  swTab(0);
+  rnd();
+}
+
+function drawHome() {
+  const hg = document.getElementById("homeGrid");
+  if (!hg) return;
+  hg.innerHTML = C.map((x, k) =>
+    '<div class="card" onclick="openCasePage(' + k + ')" style="padding:14px 8px">' +
+      '<div style="font-size:34px;margin-bottom:4px">' + x.e + '</div>' +
+      '<div style="font-size:12px;font-weight:800">' + x.n + '</div>' +
+      '<div style="color:#fbbf24;font-size:11px;margin-top:4px;font-weight:800">' + x.p + ' G</div>' +
+    '</div>'
+  ).join("");
+}
+
+function swTab(t) {
+  document.getElementById("tabCases").style.display = t == 0 ? "block" : "none";
+  document.getElementById("tabMines").style.display = t == 1 ? "block" : "none";
+  document.getElementById("tabUpg").style.display = t == 2 ? "block" : "none";
+  document.getElementById("tabProf").style.display = t == 3 ? "block" : "none";
+  document.getElementById("tabHome").style.display = t == 4 ? "block" : "none";
+  document.getElementById("nc").className = "nbtn" + (t == 0 || t == 4 ? " act" : "");
+  document.getElementById("nm").className = "nbtn" + (t == 1 ? " act" : "");
+  document.getElementById("nu").className = "nbtn" + (t == 2 ? " act" : "");
+  if (t == 2) drawUpg();
+  if (t == 4) drawHome();
+}
+
+const oldRnd = rnd;
+rnd = function() {
+  oldRnd();
+  let ct = document.getElementById("curCaseTitle");
+  if (ct) ct.textContent = C[sc].e + " " + C[sc].n;
+};
+
+const oldCls = cls;
+cls = function(s) {
+  if (wi) pushFeed("Вы", wi);
+  oldCls(s);
+};
+
+drawHome();
+swTab(4);
 
 
 
