@@ -23,11 +23,14 @@ body{background:#0f1218;color:#fff;padding:15px}
 .sbtn{width:100%;margin-top:8px;padding:6px;background:#262e3f;border:1px solid #3b465e;color:#fbbf24;border-radius:6px;font-size:11px;font-weight:700}
 .mod{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:center;justify-content:center;padding:20px}
 .mbox{background:#1a1f2b;border-radius:16px;padding:20px;text-align:center;width:100%;max-width:280px;border:2px solid #fbbf24}
+  body{padding-bottom:75px}.nav{position:fixed;bottom:0;left:0;right:0;background:#161b26;display:flex;border-top:1px solid #2a3142;z-index:90}.nbtn{flex:1;padding:14px;background:none;border:none;color:#64748b;font-size:14px;font-weight:800}.nbtn.act{color:#fbbf24;background:#1f2636;border-top:2px solid #fbbf24}.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.cell{aspect-ratio:1;background:#1f2636;border:1px solid #2a3142;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}.cell.open{background:#161b26;border-color:#22c55e}.cell.bomb{background:#450a0a;border-color:#ef4444}.row{display:flex;gap:6px;margin-bottom:10px}.chip{flex:1;padding:8px;background:#1a1f2b;border:1px solid #2a3142;border-radius:8px;color:#fff;font-size:12px;font-weight:700;text-align:center}.chip.act{border-color:#fbbf24;color:#fbbf24}
+
 </style>
 </head>
 <body>
-<div class="top"><b>STANDBUY CASES</b><div class="bal"><span id="g">500</span> G <button class="plus" onclick="addG()">+</button></div></div>
-<div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
+  <div class="top"><b>STANDBUY CASES</b><div class="bal"><span id="g">500</span> G <button class="plus" onclick="addG()">+</button></div></div>
+<div id="tabCases">
+  <div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
 <div class="grid" id="cs"></div>
 <button class="btn" id="ob" onclick="spin()">ОТКРЫТЬ ЗА 100 G</button>
 <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;font-weight:700">ШАНСЫ НА ВЫПАДЕНИЕ</div>
@@ -35,7 +38,11 @@ body{background:#0f1218;color:#fff;padding:15px}
 
   <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;font-weight:700">ИНВЕНТАРЬ (<span id="cnt">0</span>)</div>
 <div class="inv" id="iv"></div>
-<div class="mod" id="md"><div class="mbox"><div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div><div id="wi" style="font-size:45px;margin:8px 0"></div><b id="wn"></b><div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button></div></div></div>
+</div>
+<div id="tabMines" style="display:none"><div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142"><div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px"><span>Коэфф: <b id="mult" style="color:#22c55e">1.00x</b></span><span>Выигрыш: <b id="winEst" style="color:#fbbf24">0 G</b></span></div><div class="mgrid" id="mgrid"></div><div style="font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:700">СТАВКА</div><div class="row" id="bets"></div><div style="font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:700">БОМБЫ</div><div class="row" id="bombs"></div><button class="btn" id="mbtn" onclick="mAction()">ИГРАТЬ</button></div></div>
+<div class="nav"><button class="nbtn act" id="nc" onclick="swTab(0)">📦 КЕЙСЫ</button><button class="nbtn" id="nm" onclick="swTab(1)">💣 САПЁР</button></div>
+
+  <div class="mod" id="md"><div class="mbox"><div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div><div id="wi" style="font-size:45px;margin:8px 0"></div><b id="wn"></b><div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button></div></div></div>
 <script>
 let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),sc=0,sp=0,wi=null;
 const C=[
@@ -72,6 +79,13 @@ document.getElementById("cnt").textContent=iv.length;
 document.getElementById("iv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k})">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пусто</div>";
 }
 sv();rnd();riv();
+  function swTab(t){document.getElementById("tabCases").style.display=t?"none":"block";document.getElementById("tabMines").style.display=t?"block":"none";document.getElementById("nc").className="nbtn"+(t?"":" act");document.getElementById("nm").className="nbtn"+(t?" act":"")}
+let bet=50,bCnt=3,mPlay=0,mArr=[],mOpen=[],mCoef=1;
+function drawMUI(){document.getElementById("bets").innerHTML=[10,50,100,250].map(x=>`<div class="chip ${bet==x?"act":""}" onclick="if(!mPlay){bet=${x};drawMUI()}">${x} G</div>`).join("");document.getElementById("bombs").innerHTML=[3,5,10,15].map(x=>`<div class="chip ${bCnt==x?"act":""}" onclick="if(!mPlay){bCnt=${x};drawMUI()}">${x} 💣</div>`).join("");document.getElementById("mult").textContent=mCoef.toFixed(2)+"x";document.getElementById("winEst").textContent=Math.floor(bet*mCoef)+" G";document.getElementById("mbtn").textContent=mPlay?(mOpen.length?"ЗАБРАТЬ "+Math.floor(bet*mCoef)+" G":"ВЫБЕРИ ЯЧЕЙКУ"):"ИГРАТЬ ("+bet+" G)";document.getElementById("mgrid").innerHTML=Array.from({length:25},(_,k)=>{let o=mOpen.includes(k),b=mArr[k]==1;if(!mPlay&&mArr.length)return`<div class="cell ${b?"bomb":o?"open":""}">${b?"💣":o?"💎":""}</div>`;return`<div class="cell ${o?"open":""}" onclick="tapCell(${k})">${o?"💎":""}</div>`}).join("")}
+function mAction(){if(mPlay){if(!mOpen.length)return;g+=Math.floor(bet*mCoef);sv();mPlay=0;drawMUI();return}if(g<bet)return alert("Мало голды! Нажми +");g-=bet;sv();mPlay=1;mOpen=[];mCoef=1;mArr=Array(25).fill(0);let p=0;while(p<bCnt){let r=Math.floor(Math.random()*25);if(!mArr[r]){mArr[r]=1;p++}}drawMUI()}
+function tapCell(k){if(!mPlay||mOpen.includes(k))return;if(mArr[k]==1){mPlay=0;drawMUI();return}mOpen.push(k);let rem=25-mOpen.length+1,safe=rem-bCnt;mCoef*=(rem/safe)*0.96;drawMUI()}
+drawMUI();
+
 </script>
 </body>
 </html>
