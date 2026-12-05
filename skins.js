@@ -1220,17 +1220,19 @@ spin = function() {
     }
   });
 
-  setTimeout(() => {
+    setTimeout(() => {
     clearInterval(tickTimer);
     sp = false;
     let opened = +(localStorage.getItem("sb_opened") || 0) + openMult;
     localStorage.setItem("sb_opened", opened);
+    localStorage.setItem("sb_g", g);
     multiWins.forEach(w => {
       try { if (typeof pushFeed === "function") pushFeed("Игрок", w); } catch (e) {}
     });
     showMultiModal();
   }, dur + 200);
 };
+
 function showMultiModal() {
   const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
   let m = document.getElementById("sbMultiModal");
@@ -1264,16 +1266,18 @@ function finishMulti(sell) {
     const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
     g = +(g + sum).toFixed(2);
     localStorage.setItem("g", g);
+    localStorage.setItem("sb_g", g);
     const gEl = document.getElementById("g");
     if (gEl) gEl.textContent = g;
   } else {
-    let curInv = JSON.parse(localStorage.getItem("inv") || "[]");
+    let curInv = JSON.parse(localStorage.getItem("sb_inv") || localStorage.getItem("inv") || "[]");
     multiWins.forEach(w => curInv.push(w));
     if (typeof inv !== "undefined") inv = curInv;
     localStorage.setItem("inv", JSON.stringify(curInv));
+    localStorage.setItem("sb_inv", JSON.stringify(curInv));
   }
   const m = document.getElementById("sbMultiModal");
   if (m) m.style.display = "none";
+  if (typeof renderProf === "function") renderProf();
   updOpenBtn();
 }
-
