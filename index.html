@@ -47,26 +47,22 @@ body{background:#0f1218;color:#fff;padding:15px}
 
 
   <div class="mod" id="md"><div class="mbox"><div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div><div id="wi" style="font-size:45px;margin:8px 0"></div><b id="wn"></b><div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button></div></div></div>
-<script>
-let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),sc=0,sp=0,wi=null;
-const C=[
-{n:"Fable",p:100,e:"📦",i:[{n:"G22 Starfall",r:"r1",p:15,c:"🔫",w:45},{n:"P350 Forest",r:"r2",p:45,c:"🔫",w:30},{n:"AKR Worm",r:"r3",p:120,c:"💥",w:15},{n:"M4 Lizard",r:"r4",p:350,c:"🔥",w:7},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️",w:3}]},
-{n:"Rival",p:250,e:"🧰",i:[{n:"UMP Cyberpunk",r:"r2",p:60,c:"🔫",w:45},{n:"Deagle Dragon",r:"r3",p:220,c:"💥",w:30},{n:"AWM Genesis",r:"r4",p:750,c:"🎯",w:18},{n:"AKR Treasure",r:"r5",p:4200,c:"👑",w:5},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪",w:2}]},
-{n:"Empire",p:500,e:"👑",i:[{n:"M16 Triumphant",r:"r3",p:320,c:"💥",w:50},{n:"FAL Leather",r:"r4",p:900,c:"🔥",w:30},{n:"AWM Sport V2",r:"r5",p:3500,c:"🎯",w:14},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️",w:6}]}
-  ,{n:"Knife Case",p:20,e:"🔪",i:[{n:"Утешительный бонус",r:"r1",p:5,c:"🪙",w:99.3},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪",w:0.05},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️",w:0.05},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️",w:0.05},{n:"Kunai Bone",r:"r5",p:3100,c:"🔪",w:0.05},{n:"Scorpion Veil",r:"r5",p:1800,c:"🗡️",w:0.05},{n:"jKommando Ancient",r:"r5",p:2100,c:"🔪",w:0.05},{n:"Flip Dragon Glass",r:"r5",p:1950,c:"🗡️",w:0.05},{n:"Tanto Dojo",r:"r5",p:2600,c:"🗡️",w:0.05},{n:"Kukri Ares",r:"r5",p:2300,c:"🔪",w:0.05},{n:"Stiletto Tie Dye",r:"r5",p:2200,c:"🗡️",w:0.05},{n:"Fang Flare",r:"r5",p:2900,c:"🔪",w:0.05},{n:"Sting Mimicry",r:"r5",p:1750,c:"🗡️",w:0.05},{n:"Dual Daggers Harmony",r:"r5",p:2050,c:"⚔️",w:0.05},{n:"Mantis Nest",r:"r5",p:2500,c:"🔪",w:0.05}]}
+<script src="skins.js"></script>
 
-];
+  <script>
+let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),sc=0,sp=0,wi=null;
+
 function sv(){localStorage.setItem("sb_g",g);localStorage.setItem("sb_iv",JSON.stringify(iv));document.getElementById("g").textContent=g}
 function addG(){g+=500;sv()}
 function rnd(){
 document.getElementById("cs").innerHTML=C.map((x,k)=>`<div class="card ${k==sc?"act":""}" onclick="sel(${k})"><div style="font-size:28px">${x.e}</div>${x.n}<div style="color:#fbbf24;margin-top:3px">${x.p} G</div></div>`).join("");
 document.getElementById("ob").textContent="ОТКРЫТЬ ЗА "+C[sc].p+" G";
-document.getElementById("ch").innerHTML=C[sc].i.map(x=>`<div class="item ${x.r}" style="display:flex;justify-content:space-between;padding:8px"><span>${x.c} ${x.n}</span><span style="color:#fbbf24">${x.w}%</span></div>`).join("");
+document.getElementById("ch").innerHTML=C[sc].i.map(x=>{let cnt=C[sc].i.filter(z=>z.r==x.r).length;let pr=({r2:53,r3:30,r4:15,r5:2}[x.r]/cnt).toFixed(2);return`<div class="item ${x.r}" style="display:flex;justify-content:space-between;padding:8px"><span>${x.c} ${x.n}</span><span style="color:#fbbf24">${pr}%</span></div>`}).join("");
 const t=document.getElementById("tr");t.style.transition="none";t.style.transform="translateX(0)";
 t.innerHTML=Array.from({length:12},(_,k)=>{let it=C[sc].i[k%C[sc].i.length];return`<div class="slot ${it.r}"><div style="font-size:24px">${it.c}</div>${it.n}</div>`}).join("");
 }
 function sel(k){if(!sp){sc=k;rnd()}}
-function pk(a){let r=Math.random()*100,s=0;for(let x of a){s+=x.w;if(r<=s)return x}return a[0]}
+function pk(a){let r=Math.random()*100,rar=r<53?"r2":r<83?"r3":r<98?"r4":"r5";let pool=a.filter(x=>x.r==rar);if(!pool.length)pool=a;return pool[Math.floor(Math.random()*pool.length)]}
 function spin(){
 if(sp)return;let c=C[sc];if(g<c.p)return alert("Мало голды! Нажми +");
 g-=c.p;sv();sp=1;document.getElementById("ob").disabled=1;
