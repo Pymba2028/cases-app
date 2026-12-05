@@ -71,6 +71,42 @@ const C = [
       {n:"M4 Demon",r:"r5",p:1800,c:"👑"},{n:"G22 Nest",r:"r5",p:1650,c:"👑"},{n:"Kunai Bone",r:"r5",p:3150,c:"🔪"},{n:"Kunai Luxury",r:"r5",p:3400,c:"🔪"},{n:"Kunai Poison",r:"r5",p:2950,c:"🔪"},{n:"Kunai Reaper",r:"r5",p:3600,c:"🔪"}
     ]
   }
+  ,{
+      n: "Chameleon Case", p: 100, e: "🦎", ch:[53, 30, 15, 2],
+    i: [
+      {n:"G22 Flock",r:"r2",p:12,c:"🔫"},{n:"Deagle Violet",r:"r2",p:14,c:"🔫"},{n:"VAL Joker",r:"r2",p:11,c:"🔫"},{n:"M4A1 Stainless",r:"r2",p:15,c:"🔫"},
+      {n:"USP Ghosts",r:"r3",p:55,c:"🔫"},{n:"M4 Flock",r:"r3",p:60,c:"💥"},{n:"M40 Disguise",r:"r3",p:48,c:"🎯"},
+      {n:"TEC-9 Disguise",r:"r4",p:260,c:"🔥"},{n:"MP7 Fright",r:"r4",p:290,c:"🔥"},{n:"AKR12 Mimicry",r:"r4",p:340,c:"🔥"},
+      {n:"VAL Gilded Gale",r:"r5",p:1450,c:"👑"},{n:"AWM Hohei Taisho",r:"r5",p:1750,c:"🎯"},{n:"Gloves Stream",r:"r5",p:3200,c:"🧤"},{n:"Gloves Artificer",r:"r5",p:3500,c:"🧤"},{n:"Gloves Dragon Glass",r:"r5",p:4800,c:"🧤"},{n:"Gloves Mimicry",r:"r5",p:3900,c:"🧤"}
+    ]
+  },
+  {
+    n: "Dynasty Case", p: 100, e: "🐉", ch: [57.88, 33, 7, 2.12],
+    i: [
+      {n:"Uzi Skull",r:"r2",p:10,c:"🔫"},{n:"FN FAL PRO",r:"r2",p:12,c:"🔫"},{n:"M16 Mayhem",r:"r2",p:13,c:"🔫"},{n:"SM1014 Wasp",r:"r2",p:11,c:"🔫"},
+      {n:"G22 Briar",r:"r3",p:45,c:"🔫"},{n:"P350 Ooze",r:"r3",p:48,c:"🔫"},{n:"AWM Sylvan",r:"r3",p:65,c:"🎯"},
+      {n:"Deagle Eclipse",r:"r4",p:380,c:"🔥"},{n:"P90 Noir",r:"r4",p:320,c:"🔥"},{n:"M4A1 Overdrive",r:"r4",p:410,c:"🔥"},
+      {n:"Uzi Overdrive",r:"r5",p:1350,c:"👑"},{n:"AKR Genesis",r:"r5",p:2100,c:"👑"},{n:"Mantis Eclipse",r:"r5",p:2800,c:"🗡️"},{n:"Mantis Citrine",r:"r5",p:2600,c:"🗡️"},{n:"Mantis Nest",r:"r5",p:2950,c:"🗡️"},{n:"Mantis Genesis",r:"r5",p:3400,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Valor Case", p: 100, e: "🦅", ch: [81.2, 15, 3, 0.8],
+    i: [
+      {n:"F/S Flashing Flame",r:"r2",p:8,c:"🔫"},{n:"MP7 Magma Trail",r:"r2",p:9,c:"🔫"},{n:"P90 Horizon",r:"r2",p:10,c:"🔫"},{n:"VAL Vertex",r:"r2",p:11,c:"🔫"},
+      {n:"Uzi Zenith",r:"r3",p:55,c:"🔫"},{n:"M4 Retro Film",r:"r3",p:68,c:"💥"},{n:"M16 Accuracy",r:"r3",p:62,c:"💥"},
+      {n:"P350 Emberbird",r:"r4",p:450,c:"🔥"},{n:"AKR Sketch",r:"r4",p:580,c:"🔥"},{n:"Mallard Snake Scale",r:"r4",p:490,c:"🎯"},
+      {n:"G22 Twilight",r:"r5",p:1900,c:"👑"},{n:"M4A1 Treasure Hunter",r:"r5",p:3200,c:"👑"},{n:"M9 Sketch",r:"r5",p:6800,c:"🗡️"},{n:"M9 Citrine",r:"r5",p:6200,c:"🗡️"},{n:"M9 Poison",r:"r5",p:7100,c:"🗡️"},{n:"M9 Twilight",r:"r5",p:7900,c:"🗡️"}
+    ]
+  },
+  {
+    n: "Division Case", p: 100, e: "🛡️", ch: [68.5, 25, 5, 1.5],
+    i: [
+      {n:"UMP45 Professional",r:"r2",p:10,c:"🔫"},{n:"FAMAS Protocol",r:"r2",p:11,c:"🔫"},{n:"M4 Catalyst",r:"r2",p:14,c:"🔫"},{n:"SPAS Hammer",r:"r2",p:12,c:"🔫"},
+      {n:"G22 Adam",r:"r3",p:52,c:"🔫"},{n:"USP Warden",r:"r3",p:58,c:"🔫"},{n:"SM1014 Signal",r:"r3",p:46,c:"💥"},
+      {n:"Berettas Marco",r:"r4",p:340,c:"🔥"},{n:"MP5 Phantom Form",r:"r4",p:380,c:"🔥"},{n:"M4A1 Renegade",r:"r4",p:420,c:"🔥"},
+      {n:"AKR Twilight",r:"r5",p:1850,c:"👑"},{n:"AWM Venom",r:"r5",p:2300,c:"🎯"},{n:"Agent T Adam",r:"r5",p:2900,c:"🕵️"},{n:"Agent T Marco",r:"r5",p:2700,c:"🕵️"},{n:"Agent CT Warden",r:"r5",p:3100,c:"👮"},{n:"Agent CT Hammer",r:"r5",p:2850,c:"👮"}
+    ]
+  }
 
 ];
 
@@ -263,3 +299,32 @@ function doUpg() {
 }
 
 sv(); rnd(); riv(); drawMUI();
+        function rnd() {
+  document.getElementById("cs").innerHTML = C.map((x, k) => '<div class="card ' + (k == sc ? "act" : "") + '" onclick="sel(' + k + ')"><div style="font-size:26px">' + x.e + '</div>' + x.n + '<div style="color:#fbbf24;margin-top:2px">' + x.p + ' G</div></div>').join("");
+  document.getElementById("ob").textContent = "ОТКРЫТЬ ЗА " + C[sc].p + " G";
+  let rates = C[sc].ch || Array(53, 30, 15, 2);
+  document.getElementById("ch").innerHTML = C[sc].i.map(x => {
+    let cnt = C[sc].i.filter(z => z.r == x.r).length;
+    let pr = ({r2: rates[0], r3: rates[1], r4: rates[2], r5: rates[3]}[x.r] / cnt).toFixed(2);
+    return '<div class="item ' + x.r + '" style="display:flex;justify-content:space-between;padding:8px"><span>' + x.c + ' ' + x.n + '</span><span style="color:#fbbf24">' + pr + '%</span></div>';
+  }).join("");
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  t.innerHTML = Array.from({length: 12}, (_, k) => {
+    let it = C[sc].i[k % C[sc].i.length];
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div>' + it.n + '</div>';
+  }).join("");
+}
+
+function pk(a) {
+  let rates = C[sc].ch || Array(53, 30, 15, 2);
+  let r = Math.random() * 100;
+  let rar = r < rates[0] ? "r2" : r < (rates[0] + rates[1]) ? "r3" : r < (rates[0] + rates[1] + rates[2]) ? "r4" : "r5";
+  let pool = a.filter(x => x.r == rar);
+  if (!pool.length) pool = a;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+rnd();
+
