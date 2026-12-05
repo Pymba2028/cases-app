@@ -102,21 +102,36 @@ body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
 <button class="nbtn" id="nu" onclick="swTab(2)">⚡ АПГРЕЙД</button>
 </div>
 
-<div class="mod" id="profMod">
-<div class="mbox" style="max-width:340px;max-height:85vh;overflow-y:auto;text-align:left">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<b>👤 ЛИЧНЫЙ ПРОФИЛЬ</b>
-<button onclick="document.getElementById('profMod').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900">✕</button>
+<div id="tabProf" style="display:none">
+  <div style="background:#1a1f2b;padding:15px;border-radius:12px;border:1px solid #2a3142;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <b style="font-size:15px">👤 ЛИЧНЫЙ ПРОФИЛЬ</b>
+      <button onclick="swTab(0)" style="background:#262e3f;border:1px solid #3b465e;color:#fbbf24;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800">← В ИГРУ</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+      <div style="background:#161b26;padding:10px;border-radius:8px;border:1px solid #2a3142">
+        <div style="color:#94a3b8;font-size:10px">БАЛАНС ГОЛДЫ</div>
+        <b style="color:#fbbf24;font-size:15px" id="pGold">0 G</b>
+      </div>
+      <div style="background:#161b26;padding:10px;border-radius:8px;border:1px solid #2a3142">
+        <div style="color:#94a3b8;font-size:10px">ОТКРЫТО КЕЙСОВ</div>
+        <b style="color:#22c55e;font-size:15px" id="pCases">0</b>
+      </div>
+      <div style="background:#161b26;padding:10px;border-radius:8px;border:1px solid #2a3142">
+        <div style="color:#94a3b8;font-size:10px">ВСЕГО СКИНОВ</div>
+        <b style="color:#60a5fa;font-size:15px" id="pSkins">0</b>
+      </div>
+      <div style="background:#161b26;padding:10px;border-radius:8px;border:1px solid #2a3142">
+        <div style="color:#94a3b8;font-size:10px">ЦЕНА ИНВЕНТАРЯ</div>
+        <b style="color:#a855f7;font-size:15px" id="pWorth">0 G</b>
+      </div>
+    </div>
+  </div>
+  <div class="sec">МОЙ ИНВЕНТАРЬ</div>
+  <div class="inv" id="pInv"></div>
 </div>
-<div style="background:#161b26;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.7">
-<div>💰 Баланс голды: <b style="color:#fbbf24" id="pGold">0 G</b></div>
-<div>📦 Открыто кейсов: <b style="color:#22c55e" id="pCases">0</b></div>
-<div>🎒 Скинов в инвентаре: <b style="color:#60a5fa" id="pSkins">0</b></div>
-</div>
-<div class="sec">МОЙ ИНВЕНТАРЬ</div>
-<div class="inv" id="pInv" style="margin-bottom:0"></div>
-</div>
-</div>
+
+
 
 <div class="mod" id="md">
 <div class="mbox">
