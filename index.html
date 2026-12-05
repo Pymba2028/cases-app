@@ -5,104 +5,162 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#0f1218;color:#fff;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;background:#1a1f2b;padding:12px 15px;border-radius:12px;margin-bottom:15px;border:1px solid #2a3142}
-.bal{display:flex;align-items:center;gap:8px;color:#fbbf24;font-weight:800}
+body{background:#0f1218;color:#fff;padding:12px;padding-bottom:75px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#1a1f2b;padding:12px 15px;border-radius:12px;margin-bottom:12px;border:1px solid #2a3142}
+.bal{display:flex;align-items:center;gap:6px;color:#fbbf24;font-weight:800}
 .plus{background:#fbbf24;color:#000;border:none;border-radius:5px;width:24px;height:24px;font-weight:900}
-.box{position:relative;width:100%;height:105px;background:#161b26;border-radius:12px;overflow:hidden;border:2px solid #2a3142;margin-bottom:15px}
+.pbtn{background:#262e3f;border:1px solid #3b465e;border-radius:6px;width:26px;height:26px;font-size:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#161b26;display:flex;border-top:1px solid #2a3142;z-index:90}
+.nbtn{flex:1;padding:14px 4px;background:none;border:none;color:#64748b;font-size:13px;font-weight:800}
+.nbtn.act{color:#fbbf24;background:#1f2636;border-top:2px solid #fbbf24}
+.box{position:relative;width:100%;height:105px;background:#161b26;border-radius:12px;overflow:hidden;border:2px solid #2a3142;margin-bottom:12px}
 .line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fbbf24;z-index:10;transform:translateX(-50%)}
 .track{display:flex;height:100%;align-items:center}
 .slot{min-width:96px;height:86px;margin:0 4px;background:#1f2636;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;text-align:center;border-bottom:4px solid #fff;flex-shrink:0;font-size:10px;font-weight:700}
 .r1{border-color:#60a5fa}.r2{border-color:#3b82f6}.r3{border-color:#a855f7}.r4{border-color:#ec4899}.r5{border-color:#ef4444}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .card{background:#1a1f2b;border:2px solid #2a3142;border-radius:10px;padding:10px 5px;text-align:center;font-size:12px;font-weight:700}
 .card.act{border-color:#fbbf24;background:#232938}
-.btn{width:100%;padding:14px;background:#f59e0b;border:none;border-radius:12px;color:#000;font-size:15px;font-weight:900;margin-bottom:18px}
-.inv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.item{background:#1a1f2b;border-radius:10px;padding:10px;border-left:4px solid #fff;font-size:12px;font-weight:700}
+.btn{width:100%;padding:14px;background:#f59e0b;border:none;border-radius:12px;color:#000;font-size:15px;font-weight:900;margin-bottom:14px}
+.btn:disabled{opacity:0.5}
+.sec{font-size:12px;color:#94a3b8;margin-bottom:8px;font-weight:700}
+.inv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:15px}
+.item{background:#1a1f2b;border-radius:10px;padding:10px;border-left:4px solid #fff;font-size:11px;font-weight:700}
 .sbtn{width:100%;margin-top:8px;padding:6px;background:#262e3f;border:1px solid #3b465e;color:#fbbf24;border-radius:6px;font-size:11px;font-weight:700}
 .mod{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:center;justify-content:center;padding:20px}
-.mbox{background:#1a1f2b;border-radius:16px;padding:20px;text-align:center;width:100%;max-width:280px;border:2px solid #fbbf24}
-  body{padding-bottom:75px}.nav{position:fixed;bottom:0;left:0;right:0;background:#161b26;display:flex;border-top:1px solid #2a3142;z-index:90}.nbtn{flex:1;padding:14px;background:none;border:none;color:#64748b;font-size:14px;font-weight:800}.nbtn.act{color:#fbbf24;background:#1f2636;border-top:2px solid #fbbf24}.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.cell{aspect-ratio:1;background:#1f2636;border:1px solid #2a3142;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}.cell.open{background:#161b26;border-color:#22c55e}.cell.bomb{background:#450a0a;border-color:#ef4444}.row{display:flex;gap:6px;margin-bottom:10px}.chip{flex:1;padding:8px;background:#1a1f2b;border:1px solid #2a3142;border-radius:8px;color:#fff;font-size:12px;font-weight:700;text-align:center}.chip.act{border-color:#fbbf24;color:#fbbf24}
-.upg-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.u-slot{background:#161b26;border:2px dashed #2a3142;border-radius:12px;padding:12px 6px;text-align:center;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700}.wheel-wrap{position:relative;width:160px;height:160px;margin:10px auto 15px;border-radius:50%;background:#1f2636;display:flex;align-items:center;justify-content:center;border:4px solid #2a3142}.wheel-in{width:120px;height:120px;border-radius:50%;background:#0f1218;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;font-weight:900;font-size:20px;color:#22c55e}.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:20px;color:#fbbf24;z-index:5;transform-origin:50% 90px
+.mbox{background:#1a1f2b;border-radius:16px;padding:20px;text-align:center;width:100%;max-width:300px;border:2px solid #fbbf24}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.cell{aspect-ratio:1;background:#1f2636;border:1px solid #2a3142;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.cell.open{background:#161b26;border-color:#22c55e}
+.cell.bomb{background:#450a0a;border-color:#ef4444}
+.row{display:flex;gap:6px;margin-bottom:10px}
+.chip{flex:1;padding:8px;background:#1a1f2b;border:1px solid #2a3142;border-radius:8px;color:#fff;font-size:12px;font-weight:700;text-align:center}
+.chip.act{border-color:#fbbf24;color:#fbbf24}
+.upg-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.u-slot{background:#161b26;border:2px dashed #2a3142;border-radius:12px;padding:12px 6px;text-align:center;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.wheel-wrap{position:relative;width:160px;height:160px;margin:10px auto 15px;border-radius:50%;background:#1f2636;display:flex;align-items:center;justify-content:center;border:4px solid #2a3142}
+.wheel-in{width:120px;height:120px;border-radius:50%;background:#0f1218;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;font-weight:900;font-size:20px;color:#22c55e}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:20px;color:#fbbf24;z-index:5;transform-origin:50% 90px}
 </style>
 </head>
 <body>
-<div class="top"><b>STANDBUY</b><div class="bal"><span id="g">500</span> G <button class="plus" onclick="addG()">+</button><button onclick="openProf()" style="background:#262e3f;border:1px solid #3b465e;border-radius:6px;width:26px;height:26px;font-size:14px;margin-left:4px">👤</button></div></div>
-  <div id="tabCases">
-  <div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
+<div class="top">
+<b>STANDBUY</b>
+<div class="bal">
+<span id="g">500</span> G
+<button class="plus" onclick="addG()">+</button>
+<button class="pbtn" onclick="openProf()">👤</button>
+</div>
+</div>
+
+<div id="tabCases">
+<div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
 <div class="grid" id="cs"></div>
 <button class="btn" id="ob" onclick="spin()">ОТКРЫТЬ ЗА 100 G</button>
-<div style="font-size:12px;color:#94a3b8;margin-bottom:8px;font-weight:700">ШАНСЫ НА ВЫПАДЕНИЕ</div>
-<div id="ch" style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:16px"></div>
-
-  <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;font-weight:700">ИНВЕНТАРЬ (<span id="cnt">0</span>)</div>
+<div class="sec">ШАНСЫ НА ВЫПАДЕНИЕ</div>
+<div class="inv" id="ch"></div>
+<div class="sec">ИНВЕНТАРЬ (<span id="cnt">0</span>)</div>
 <div class="inv" id="iv"></div>
 </div>
-<div id="tabMines" style="display:none"><div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142"><div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px"><span>Коэфф: <b id="mult" style="color:#22c55e">1.00x</b></span><span>Выигрыш: <b id="winEst" style="color:#fbbf24">0 G</b></span></div><div class="mgrid" id="mgrid"></div><div style="font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:700">СТАВКА</div><div class="row" id="bets"></div><div style="font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:700">БОМБЫ</div><div class="row" id="bombs"></div><button class="btn" id="mbtn" onclick="mAction()">ИГРАТЬ</button></div></div>
-  <div id="tabUpg" style="display:none"><div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142;margin-bottom:12px"><div class="upg-box"><div class="u-slot" id="uMy">Выбери свой скин снизу</div><div class="u-slot" id="uTar">Выбери цель снизу</div></div><div class="wheel-wrap" id="uWheel"><div class="ptr" id="uPtr">▼</div><div class="wheel-in"><span id="uCh">0%</span><span style="font-size:10px;color:#94a3b8">ШАНС</span></div></div><button class="btn" id="ubtn" onclick="doUpg()">АПГРЕЙДИТЬ</button></div><div class="sec">1. ТВОЙ ИНВЕНТАРЬ (НАЖМИ ЧТОБЫ ВЫБРАТЬ)</div><div class="inv" id="uInv"></div><div class="sec">2. ЖЕЛАЕМЫЙ СКИН (ЦЕЛЬ)</div><div class="inv" id="uGoals"></div></div>
 
-<div class="nav">
-  <button class="nbtn act" id="nc" onclick="swTab(0)">📦 КЕЙСЫ</button>
-  <button class="nbtn" id="nm" onclick="swTab(1)">💣 САПЁР</button>
-  <button class="nbtn" id="nu" onclick="swTab(2)">⚡ АПГРЕЙД</button>
+<div id="tabMines" style="display:none">
+<div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px">
+<span>Коэфф: <b id="mult" style="color:#22c55e">1.00x</b></span>
+<span>Выигрыш: <b id="winEst" style="color:#fbbf24">0 G</b></span>
+</div>
+<div class="mgrid" id="mgrid"></div>
+<div class="sec">СТАВКА</div>
+<div class="row" id="bets"></div>
+<div class="sec">БОМБЫ</div>
+<div class="row" id="bombs"></div>
+<button class="btn" id="mbtn" onclick="mAction()">ИГРАТЬ</button>
+</div>
 </div>
 
-<div class="mod" id="profMod"><div class="mbox" style="max-width:340px;max-height:85vh;overflow-y:auto;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>👤 ЛИЧНЫЙ ПРОФИЛЬ</b><button onclick="document.getElementById('profMod').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900">✕</button></div><div style="background:#161b26;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.7"><div>💰 Баланс голды: <b style="color:#fbbf24" id="pGold">0 G</b></div><div>📦 Открыто кейсов: <b style="color:#22c55e" id="pCases">0</b></div><div>🎒 Скинов в инвентаре: <b style="color:#60a5fa" id="pSkins">0</b></div></div><div class="sec">МОЙ ИНВЕНТАРЬ</div><div class="inv" id="pInv" style="margin-bottom:0"></div></div></div>
-  <div class="mod" id="md"><div class="mbox"><div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div><div id="wi" style="font-size:45px;margin:8px 0"></div><b id="wn"></b><div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button></div></div></div>
+<div id="tabUpg" style="display:none">
+<div style="background:#1a1f2b;padding:12px;border-radius:12px;border:1px solid #2a3142;margin-bottom:12px">
+<div class="upg-box">
+<div class="u-slot" id="uMy">1. Выбери свой скин</div>
+<div class="u-slot" id="uTar">2. Выбери цель</div>
+</div>
+<div class="wheel-wrap" id="uWheel">
+<div class="ptr" id="uPtr">▼</div>
+<div class="wheel-in"><span id="uCh">0%</span><span style="font-size:10px;color:#94a3b8">ШАНС</span></div>
+</div>
+<button class="btn" id="ubtn" onclick="doUpg()">АПГРЕЙДИТЬ</button>
+</div>
+<div class="sec">1. ТВОЙ ИНВЕНТАРЬ</div>
+<div class="inv" id="uInv"></div>
+<div class="sec">2. ЖЕЛАЕМЫЙ СКИН</div>
+<div class="inv" id="uGoals"></div>
+</div>
+
+<div class="nav">
+<button class="nbtn act" id="nc" onclick="swTab(0)">📦 КЕЙСЫ</button>
+<button class="nbtn" id="nm" onclick="swTab(1)">💣 САПЁР</button>
+<button class="nbtn" id="nu" onclick="swTab(2)">⚡ АПГРЕЙД</button>
+</div>
+
+<div class="mod" id="profMod">
+<div class="mbox" style="max-width:340px;max-height:85vh;overflow-y:auto;text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<b>👤 ЛИЧНЫЙ ПРОФИЛЬ</b>
+<button onclick="document.getElementById('profMod').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900">✕</button>
+</div>
+<div style="background:#161b26;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.7">
+<div>💰 Баланс голды: <b style="color:#fbbf24" id="pGold">0 G</b></div>
+<div>📦 Открыто кейсов: <b style="color:#22c55e" id="pCases">0</b></div>
+<div>🎒 Скинов в инвентаре: <b style="color:#60a5fa" id="pSkins">0</b></div>
+</div>
+<div class="sec">МОЙ ИНВЕНТАРЬ</div>
+<div class="inv" id="pInv" style="margin-bottom:0"></div>
+</div>
+</div>
+
+<div class="mod" id="md">
+<div class="mbox">
+<div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div>
+<div id="wi" style="font-size:45px;margin:8px 0"></div>
+<b id="wn"></b>
+<div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div>
+<div style="display:flex;gap:8px">
+<button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button>
+<button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button>
+</div>
+</div>
+</div>
+
 <script>
-const C=[
-  {n:"Origin Case",p:100,e:"📦",i:[{n:"Deagle Predator",r:"r2",p:12,c:"🔫"},{n:"P350 Neon",r:"r3",p:45,c:"🔫"},{n:"M4 Necromancer",r:"r4",p:280,c:"🔥"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"}]},
-  {n:"Fable Case",p:100,e:"📘",i:[{n:"TEC-9 Fable",r:"r2",p:11,c:"🔫"},{n:"G22 Starfall",r:"r3",p:50,c:"🔫"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"}]},
-  {n:"Rival Case",p:100,e:"🧰",i:[{n:"P350 Forest",r:"r2",p:12,c:"🔫"},{n:"AKR Carbon",r:"r3",p:68,c:"💥"},{n:"Deagle Red Dragon",r:"r4",p:320,c:"🔥"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}]},
-  {n:"Empire Case",p:100,e:"👑",i:[{n:"MAC10 Argo",r:"r2",p:12,c:"🔫"},{n:"AKR12 Roar",r:"r3",p:58,c:"💥"},{n:"AWM Boom",r:"r4",p:350,c:"🎯"},{n:"Tanto Dojo",r:"r5",p:2600,c:"🗡️"}]}
+const C = [
+{n:"Origin Case",p:100,e:"📦",i:[{n:"Deagle Predator",r:"r2",p:12,c:"🔫"},{n:"P350 Neon",r:"r3",p:45,c:"🔫"},{n:"M4 Necromancer",r:"r4",p:280,c:"🔥"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"}]},
+{n:"Fable Case",p:100,e:"📘",i:[{n:"TEC-9 Fable",r:"r2",p:11,c:"🔫"},{n:"G22 Starfall",r:"r3",p:50,c:"🔫"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"}]},
+{n:"Rival Case",p:100,e:"🧰",i:[{n:"P350 Forest",r:"r2",p:12,c:"🔫"},{n:"AKR Carbon",r:"r3",p:68,c:"💥"},{n:"Deagle Red Dragon",r:"r4",p:320,c:"🔥"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}]},
+{n:"Empire Case",p:100,e:"👑",i:[{n:"MAC10 Argo",r:"r2",p:12,c:"🔫"},{n:"AKR12 Roar",r:"r3",p:58,c:"💥"},{n:"AWM Boom",r:"r4",p:350,c:"🎯"},{n:"Tanto Dojo",r:"r5",p:2600,c:"🗡️"}]}
 ];
-</script>
 
-<script>
-let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),oc=+(localStorage.getItem("sb_oc")||0),sc=0,sp=0,wi=null;
+let g = +(localStorage.getItem("sb_g") ?? 500);
+let iv = JSON.parse(localStorage.getItem("sb_iv") || "[]");
+let oc = +(localStorage.getItem("sb_oc") || 0);
+let sc = 0, sp = 0, wi = null;
 
-function sv(){localStorage.setItem("sb_g",g);localStorage.setItem("sb_iv",JSON.stringify(iv));localStorage.setItem("sb_oc",oc);document.getElementById("g").textContent=g}
-function addG(){g+=500;sv()}
-function rnd(){
-document.getElementById("cs").innerHTML=C.map((x,k)=>`<div class="card ${k==sc?"act":""}" onclick="sel(${k})"><div style="font-size:28px">${x.e}</div>${x.n}<div style="color:#fbbf24;margin-top:3px">${x.p} G</div></div>`).join("");
-document.getElementById("ob").textContent="ОТКРЫТЬ ЗА "+C[sc].p+" G";
-document.getElementById("ch").innerHTML=C[sc].i.map(x=>{let cnt=C[sc].i.filter(z=>z.r==x.r).length;let pr=({r2:53,r3:30,r4:15,r5:2}[x.r]/cnt).toFixed(2);return`<div class="item ${x.r}" style="display:flex;justify-content:space-between;padding:8px"><span>${x.c} ${x.n}</span><span style="color:#fbbf24">${pr}%</span></div>`}).join("");
-const t=document.getElementById("tr");t.style.transition="none";t.style.transform="translateX(0)";
-t.innerHTML=Array.from({length:12},(_,k)=>{let it=C[sc].i[k%C[sc].i.length];return`<div class="slot ${it.r}"><div style="font-size:24px">${it.c}</div>${it.n}</div>`}).join("");
+function sv() {
+localStorage.setItem("sb_g", g);
+localStorage.setItem("sb_iv", JSON.stringify(iv));
+localStorage.setItem("sb_oc", oc);
+document.getElementById("g").textContent = g;
 }
-function sel(k){if(!sp){sc=k;rnd()}}
-function pk(a){let r=Math.random()*100,rar=r<53?"r2":r<83?"r3":r<98?"r4":"r5";let pool=a.filter(x=>x.r==rar);if(!pool.length)pool=a;return pool[Math.floor(Math.random()*pool.length)]}
-function spin(){
-if(sp)return;let c=C[sc];if(g<c.p)return alert("Мало голды! Нажми +");
-g-=c.p;oc++sv();sp=1;document.getElementById("ob").disabled=1;
-const t=document.getElementById("tr");t.style.transition="none";t.style.transform="translateX(0)";
-wi=pk(c.i);
-t.innerHTML=Array.from({length:36},(_,k)=>{let it=k==28?wi:pk(c.i);return`<div class="slot ${it.r}"><div style="font-size:24px">${it.c}</div>${it.n}</div>`}).join("");
-setTimeout(()=>{let pos=28*104+52-document.querySelector(".box").offsetWidth/2+(Math.random()*40-20);t.style.transition="transform 3.5s cubic-bezier(.1,.8,.15,1)";t.style.transform=`translateX(-${pos}px)`},50);
-setTimeout(()=>{sp=0;document.getElementById("ob").disabled=0;document.getElementById("wi").textContent=wi.c;document.getElementById("wn").textContent=wi.n;document.getElementById("wp").textContent=wi.p+" G";document.getElementById("md").style.display="flex"},3700);
-}
-function cls(s){document.getElementById("md").style.display="none";if(s)g+=wi.p;else iv.unshift(wi);sv();riv()}
-function sell(k){g+=iv[k].p;iv.splice(k,1);sv();riv()}
-function riv(){
-document.getElementById("cnt").textContent=iv.length;
-document.getElementById("iv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k})">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пусто</div>";
-}
-sv();rnd();riv();
-  function swTab(t){document.getElementById("tabCases").style.display=t==0?"block":"none";document.getElementById("tabMines").style.display=t==1?"block":"none";document.getElementById("tabUpg").style.display=t==2?"block":"none";document.getElementById("nc").className="nbtn"+(t==0?" act":"");document.getElementById("nm").className="nbtn"+(t==1?" act":"");document.getElementById("nu").className="nbtn"+(t==2?" act":"");if(t==2)drawUpg()}
 
-  let bet=50,bCnt=3,mPlay=0,mArr=[],mOpen=[],mCoef=1;
-function drawMUI(){document.getElementById("bets").innerHTML=[10,50,100,250].map(x=>`<div class="chip ${bet==x?"act":""}" onclick="if(!mPlay){bet=${x};drawMUI()}">${x} G</div>`).join("");document.getElementById("bombs").innerHTML=[3,5,10,15].map(x=>`<div class="chip ${bCnt==x?"act":""}" onclick="if(!mPlay){bCnt=${x};drawMUI()}">${x} 💣</div>`).join("");document.getElementById("mult").textContent=mCoef.toFixed(2)+"x";document.getElementById("winEst").textContent=Math.floor(bet*mCoef)+" G";document.getElementById("mbtn").textContent=mPlay?(mOpen.length?"ЗАБРАТЬ "+Math.floor(bet*mCoef)+" G":"ВЫБЕРИ ЯЧЕЙКУ"):"ИГРАТЬ ("+bet+" G)";document.getElementById("mgrid").innerHTML=Array.from({length:25},(_,k)=>{let o=mOpen.includes(k),b=mArr[k]==1;if(!mPlay&&mArr.length)return`<div class="cell ${b?"bomb":o?"open":""}">${b?"💣":o?"💎":""}</div>`;return`<div class="cell ${o?"open":""}" onclick="tapCell(${k})">${o?"💎":""}</div>`}).join("")}
-function mAction(){if(mPlay){if(!mOpen.length)return;g+=Math.floor(bet*mCoef);sv();mPlay=0;drawMUI();return}if(g<bet)return alert("Мало голды! Нажми +");g-=bet;sv();mPlay=1;mOpen=[];mCoef=1;mArr=Array(25).fill(0);let p=0;while(p<bCnt){let r=Math.floor(Math.random()*25);if(!mArr[r]){mArr[r]=1;p++}}drawMUI()}
-function tapCell(k){if(!mPlay||mOpen.includes(k))return;if(mArr[k]==1){mPlay=0;drawMUI();return}mOpen.push(k);let rem=25-mOpen.length+1,safe=rem-bCnt;mCoef*=(rem/safe)*0.96;drawMUI()}
-drawMUI();
-let uMyIdx=-1,uTarObj=null,uSpin=0;
-const GOALS=[{n:"AKR Worm",r:"r3",p:120,c:"💥"},{n:"Deagle Dragon",r:"r3",p:220,c:"💥"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"AWM Genesis",r:"r4",p:750,c:"🎯"},{n:"Scorpion Veil",r:"r5",p:1800,c:"🗡️"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"},{n:"AWM Sport V2",r:"r5",p:3500,c:"🎯"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}];
-function drawUpg(){let my=uMyIdx>=0?iv[uMyIdx]:null;document.getElementById("uMy").innerHTML=my?`<div style="font-size:26px">${my.c}</div>${my.n}<div style="color:#fbbf24">${my.p} G</div>`:"1. Выбери свой скин";document.getElementById("uTar").innerHTML=uTarObj?`<div style="font-size:26px">${uTarObj.c}</div>${uTarObj.n}<div style="color:#fbbf24">${uTarObj.p} G</div>`:"2. Выбери цель";let ch=(my&&uTarObj&&uTarObj.p>my.p)?Math.min(80,Math.max(1,+(my.p/uTarObj.p*90).toFixed(1))):0;document.getElementById("uCh").textContent=ch+"%";document.getElementById("uWheel").style.background=ch?`conic-gradient(#22c55e 0% ${ch}%, #ef4444 ${ch}% 100%)`:"#1f2636";document.getElementById("uInv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}" style="border:${k==uMyIdx?"2px solid #fbbf24":""}" onclick="if(!uSpin){uMyIdx=${k};drawUpg()}">${x.c} ${x.n} (${x.p} G)</div>`).join(""):"<div style='grid-column:span 2;color:#64748b;text-align:center'>Инвентарь пуст</div>";document.getElementById("uGoals").innerHTML=GOALS.map((x,k)=>`<div class="item ${x.r}" style="border:${uTarObj&&uTarObj.n==x.n?"2px solid #22c55e":""}" onclick="if(!uSpin){uTarObj=GOALS[${k}];drawUpg()}">${x.c} ${x.n} (${x.p} G)</div>`).join("")}
-function doUpg(){if(uSpin||uMyIdx<0||!uTarObj)return;let my=iv[uMyIdx];if(uTarObj.p<=my.p)return alert("Цель должна быть дороже твоего скина!");let ch=Math.min(80,Math.max(1,+(my.p/uTarObj.p*90).toFixed(1)));uSpin=1;document.getElementById("ubtn").disabled=1;let win=Math.random()*100<=ch;let deg=1440+(win?Math.random()*(ch*3.6-4)+2:(ch*3.6)+Math.random()*((100-ch)*3.6-4)+2);let ptr=document.getElementById("uPtr");ptr.style.transition="none";ptr.style.transform="translateX(-50%) rotate(0deg)";setTimeout(()=>{ptr.style.transition="transform 3.5s cubic-bezier(.1,.8,.15,1)";ptr.style.transform=`translateX(-50%) rotate(${deg}deg)`},50);setTimeout(()=>{uSpin=0;document.getElementById("ubtn").disabled=0;iv.splice(uMyIdx,1);if(win){iv.unshift({...uTarObj});alert("УСПЕХ! Ты выбил "+uTarObj.n)}else{alert("Не повезло! Скин сгорел.")}uMyIdx=-1;sv();riv();drawUpg()},3700)}
-function openProf(){document.getElementById("pGold").textContent=g+" G";document.getElementById("pCases").textContent=oc;document.getElementById("pSkins").textContent=iv.length;document.getElementById("pInv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k});openProf()">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пока пусто</div>";document.getElementById("profMod").style.display="flex"}
+function addG() { g += 500; sv(); }
 
-</script>
-  
-</body>
-</html>
+function openProf() {
+document.getElementById("pGold").textContent = g + " G";
+document.getElementById("pCases").textContent = oc;
+document.getElementById("pSkins").textContent = iv.length;
+document.getElementById("pInv").innerHTML = iv.length
+? iv.map((x, k) => <div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k});openProf()"&gt;Продать ${x.p} G&lt;/button&gt;&lt;/div>).join("")
+: "<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пока пусто</div>";
+document.getElementById("profMod").style.display = "flex";
+}
+
+function rnd() {
