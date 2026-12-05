@@ -527,6 +527,47 @@ function rnd() {
 }
 
 rnd();
+function rnd() {
+  document.getElementById("cs").innerHTML = C.map((x, k) => '<div class="card ' + (k == sc ? "act" : "") + '" onclick="sel(' + k + ')"><div style="font-size:26px">' + x.e + '</div>' + x.n + '<div style="color:#fbbf24;margin-top:2px">' + x.p + ' G</div></div>').join("");
+  document.getElementById("ob").textContent = "ОТКРЫТЬ ЗА " + C[sc].p + " G";
+  let rates = getRates(C[sc]);
+  const rMeta = [
+    {k:"r0", n:"Common", c:"#94a3b8"},
+    {k:"r1", n:"Uncommon", c:"#60a5fa"},
+    {k:"r2", n:"Rare", c:"#3b82f6"},
+    {k:"r3", n:"Epic", c:"#a855f7"},
+    {k:"r4", n:"Legendary", c:"#ec4899"},
+    {k:"r5", n:"Arcane", c:"#ef4444"}
+  ];
+  let rows = rMeta.filter(m => rates[m.k] > 0).map(m => {
+    let val = rates[m.k];
+    let hasST = (m.k !== "r0" && m.k !== "r1");
+    let stText = hasST ? (val * 0.091).toFixed(2) + " %" : "—";
+    let stColor = hasST ? "#fbbf24" : "#64748b";
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #2a3142;font-size:12px">' +
+      '<span style="color:' + m.c + ';font-weight:800;border-left:3px solid ' + m.c + ';padding-left:7px;width:44%">' + m.n + '</span>' +
+      '<span style="color:#e2e8f0;font-weight:700;width:28%;text-align:right">' + val.toFixed(2) + ' %</span>' +
+      '<span style="color:' + stColor + ';font-weight:700;width:28%;text-align:right">' + stText + '</span>' +
+    '</div>';
+  }).join("");
+  let tableHtml = '<div style="grid-column:span 2;background:#161b26;border:1px solid #2a3142;border-radius:10px;overflow:hidden;margin-bottom:6px">' +
+    '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#1f2636;font-size:11px;font-weight:800">' +
+      '<span style="color:#fff;width:44%">ШАНСЫ</span>' +
+      '<span style="color:#94a3b8;width:28%;text-align:right">Всего</span>' +
+      '<span style="color:#f59e0b;width:28%;text-align:right">StatTrack</span>' +
+    '</div>' + rows + '</div>';
+  let itemsHtml = C[sc].i.map(x => '<div class="item ' + x.r + '" style="display:flex;justify-content:space-between;align-items:center;padding:8px"><span>' + x.c + ' ' + x.n + '</span><span style="color:#fbbf24">' + x.p + ' G</span></div>').join("");
+  document.getElementById("ch").innerHTML = tableHtml + itemsHtml;
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  t.innerHTML = Array.from({length: 12}, (_, k) => {
+    let it = C[sc].i[k % C[sc].i.length];
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div>' + it.n + '</div>';
+  }).join("");
+}
+
+rnd();
 
 
 
