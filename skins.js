@@ -397,5 +397,35 @@ function pk(a) {
 }
 
 sv(); rnd();
+function spin() {
+  if (sp) return;
+  let c = C[sc];
+  if (g < c.p) return alert("Мало голды! Нажми +");
+  g -= c.p; oc++; sv(); sp = 1;
+  document.getElementById("ob").disabled = 1;
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  wi = pk(c.i);
+  t.innerHTML = Array.from({length: 36}, (_, k) => {
+    let it = k == 28 ? wi : pk(c.i);
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div>' + it.n + '</div>';
+  }).join("");
+  setTimeout(() => {
+    let slot = t.children[28];
+    let pos = slot.offsetLeft + slot.offsetWidth / 2 - document.querySelector(".box").offsetWidth / 2 + (Math.random() * 30 - 15);
+    t.style.transition = "transform 3.5s cubic-bezier(.1,.8,.15,1)";
+    t.style.transform = "translateX(-" + pos + "px)";
+  }, 50);
+  setTimeout(() => {
+    sp = 0;
+    document.getElementById("ob").disabled = 0;
+    document.getElementById("wi").textContent = wi.c;
+    document.getElementById("wn").textContent = wi.n;
+    document.getElementById("wp").textContent = wi.p + " G";
+    document.getElementById("md").style.display = "flex";
+  }, 3700);
+}
+
 
 
