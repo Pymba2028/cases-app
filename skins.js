@@ -1090,5 +1090,164 @@ stepLive = function() {
   } catch (e) {}
   bgmTimer = setTimeout(stepLive, ms);
 };
+let openMult = 1, fastMode = false, multiWins = [];
+
+function updOpenBtn() {
+  const c = C[sc];
+  const ob = document.getElementById("ob");
+  if (!ob || !c) return;
+  const total = c.p * openMult;
+  const label = openMult === 1 ? "ОТКРЫТЬ ЗА " + total + " G" : "ОТКРЫТЬ " + openMult + " ЗА " + total + " G";
+  if (g < total) {
+    ob.textContent = label + " (НЕ ХВАТАЕТ " + (total - g).toFixed(0) + " G)";
+    ob.style.opacity = "0.85";
+  } else {
+    ob.textContent = label;
+    ob.style.opacity = "1";
+  }
+}
+
+function setMult(m) {
+  if (sp) return;
+  openMult = m;
+  for (let k = 1; k <= 5; k++) {
+    const b = document.getElementById("mx" + k);
+    if (b) {
+      b.style.background = (k === m) ? "#2a3142" : "transparent";
+      b.style.color = (k === m) ? "#fff" : "#94a3b8";
+    }
+  }
+  updOpenBtn();
+}
+
+function toggleFast() {
+  fastMode = !fastMode;
+  const fb = document.getElementById("fastBtn");
+  if (fb) {
+    fb.style.background = fastMode ? "rgba(245,158,11,0.18)" : "#161b26";
+    fb.style.borderColor = fastMode ? "#f59e0b" : "#2a3142";
+    fb.style.color = fastMode ? "#fbbf24" : "#94a3b8";
+  }
+}
+
+const prevRnd = rnd;
+rnd = function() {
+  prevRnd();
+  const rb = document.getElementById("rouletteBox");
+  if (rb) {
+    rb.style.height = "";
+    rb.innerHTML = '<div class="line"></div><div class="track" id="tr"></div>';
+  }
+  updOpenBtn();
+};
+
+spin = function() {
+  if (sp) return;
+  const c = C[sc];
+  const totalCost = c.p * openMult;
+  if (g < totalCost) {
+    addG();
+    return;
+  }
+  g = +(g - totalCost).toFixed(2);
+  localStorage.setItem("g", g);
+  document.getElementById("g").textContent = g;
+
+  sp = true;
+  multiWins = [];
+  document.getElementById("caseHero").style.display = "none";
+  const rb = document.getElementById("rouletteBox");
+  rb.style.display = "block";
+  rb.style.height = (openMult * 86) + "px";
+
+  let html = "";
+  const winIdx = 38;
+  for (let row = 0; row < openMult; row++) {
+    let winItem = typeof makeST === "function" ? makeST(pick(c)) : pick(c);
+    multiWins.push(winItem);
+    let cards = "";
+    for (let j = 0; j < 46; j++) {
+      let it = (j === winIdx) ? winItem : (typeof makeST === "function" ? makeST(pick(c)) : pick(c));
+      cards += '<div class="card ' + it.r + '" style="min-width:86px;width:86px;height:78px;margin:0 2px;padding:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;flex-shrink:0">' +
+        '<div style="font-size:22px">' + it.c + '</div>' +
+        '<div style="font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">' + fmtName(it) + '</div>' +
+      '</div>';
+    }
+    html += '<div style="position:relative;height:82px;overflow:hidden;border-bottom:' + (row < openMult - 1 ? '1px solid #2a3142' : 'none') + ';display:flex;align-items:center">' +
+      '<div id="mtr_' + row + '" style="display:flex;will-change:transform">' + cards + '</div>' +
+    '</div>';
+  }
+  html += '<div class="line" style="height:100%;top:0"></div>';
+  rb.innerHTML = html;
+
+  const dur = fastMode ? 1200 : 4200;
+  const boxW = rb.clientWidth || 320;
+  const cardW = 90;
+  const targetX = -(winIdx * cardW + cardW / 2 - boxW / 2);
+
+  let tickTimer = setInterval(() => {
+    try { snd(650, 0.03); } catch (e) {}
+  }, fastMode ? 85 : 140);
+
+  requestAnimationFrame(() => {
+    for (let row = 0; row < openMult; row++) {
+      const tr = document.getElementById("mtr_" + row);
+      if (tr) {
+        const jitter = (Math.random() - 0.5) * 24;
+        tr.style.transition = "transform " + dur + "ms cubic-bezier(0.12, 0.85, 0.22, 1)";
+        tr.style.transform = "translate3d(" + (targetX + jitter) + "px, 0, 0)";
+      }
+    }
+  });
+
+  setTimeout(() => {
+    clearInterval(tickTimer);
+    sp = false;
+    let opened = +(localStorage.getItem("sb_opened") || 0) + openMult;
+    localStorage.setItem("sb_opened", opened);
+    multiWins.forEach(w => {
+      if (typeof pushFeed === "function") pushFeed(tgUser, w);
+    });
+    showMultiModal();
+  }, dur + 200);
+};
+
+function showMultiModal() {
+  const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
+  let m = document.getElementById("m");
+  if (!m) return;
+  const itemsHtml = multiWins.map(x =>
+    '<div class="item ' + x.r + '" style="padding:8px;text-align:center;min-width:95px;flex:1">' +
+      '<div style="font-size:26px">' + x.c + '</div>' +
+      '<div style="font-size:10px;font-weight:800;margin-top:3px">' + fmtName(x) + '</div>' +
+      '<div style="font-size:10px;color:#4ade80;font-weight:900">' + x.p + ' G</div>' +
+    '</div>'
+  ).join("");
+
+  m.innerHTML = '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:92%;max-width:360px;text-align:center">' +
+    '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:10px">' + (multiWins.length > 1 ? 'ВАШ ДРОП (' + multiWins.length + ' ШТ.)' : 'ВАШ ДРОП') + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:240px;overflow-y:auto;margin-bottom:12px">' + itemsHtml + '</div>' +
+    '<div style="display:flex;gap:8px">' +
+      '<button onclick="finishMulti(true)" style="flex:1;background:#ef4444;border:none;color:#fff;padding:11px;border-radius:10px;font-size:12px;font-weight:900">ПРОДАТЬ ЗА ' + sum + ' G</button>' +
+      '<button onclick="finishMulti(false)" style="flex:1;background:#22c55e;border:none;color:#0f172a;padding:11px;border-radius:10px;font-size:12px;font-weight:900">ЗАБРАТЬ</button>' +
+    '</div>' +
+  '</div>';
+  m.style.display = "flex";
+}
+
+function finishMulti(sell) {
+  if (sell) {
+    const sum = +(multiWins.reduce((s, x) => s + x.p, 0)).toFixed(2);
+    g = +(g + sum).toFixed(2);
+    localStorage.setItem("g", g);
+    document.getElementById("g").textContent = g;
+  } else {
+    multiWins.forEach(w => inv.push(w));
+    localStorage.setItem("inv", JSON.stringify(inv));
+  }
+  document.getElementById("m").style.display = "none";
+  updOpenBtn();
+}
+
 
 
