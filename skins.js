@@ -426,6 +426,68 @@ function spin() {
     document.getElementById("md").style.display = "flex";
   }, 3700);
 }
+const AC = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+
+function snd(freq, dur, type, vol) {
+  if (!AC) return;
+  if (!actx) actx = new AC();
+  if (actx.state === "suspended") actx.resume();
+  let o = actx.createOscillator(), gn = actx.createGain();
+  o.type = type || "triangle";
+  o.frequency.value = freq;
+  gn.gain.setValueAtTime(vol || 0.12, actx.currentTime);
+  gn.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  o.connect(gn); gn.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+
+function playTicks() {
+  let d = 0, step = 55;
+  while (d < 3450) {
+    setTimeout(() => snd(520, 0.035, "triangle", 0.1), d);
+    d += step;
+    step = Math.min(340, step * 1.075);
+  }
+}
+
+function playWin() {
+  snd(523.25, 0.15, "sine", 0.15);
+  setTimeout(() => snd(659.25, 0.15, "sine", 0.15), 110);
+  setTimeout(() => snd(783.99, 0.35, "sine", 0.18), 220);
+}
+
+function spin() {
+  if (sp) return;
+  let c = C[sc];
+  if (g < c.p) return alert("Мало голды! Нажми +");
+  g -= c.p; oc++; sv(); sp = 1;
+  document.getElementById("ob").disabled = 1;
+  playTicks();
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  wi = pk(c.i);
+  t.innerHTML = Array.from({length: 36}, (_, k) => {
+    let it = k == 28 ? wi : pk(c.i);
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div>' + it.n + '</div>';
+  }).join("");
+  setTimeout(() => {
+    let slot = t.children[28];
+    let pos = slot.offsetLeft + slot.offsetWidth / 2 - document.querySelector(".box").offsetWidth / 2 + (Math.random() * 30 - 15);
+    t.style.transition = "transform 3.5s cubic-bezier(.1,.8,.15,1)";
+    t.style.transform = "translateX(-" + pos + "px)";
+  }, 50);
+  setTimeout(() => {
+    sp = 0;
+    playWin();
+    document.getElementById("ob").disabled = 0;
+    document.getElementById("wi").textContent = wi.c;
+    document.getElementById("wn").textContent = wi.n;
+    document.getElementById("wp").textContent = wi.p + " G";
+    document.getElementById("md").style.display = "flex";
+  }, 3700);
+}
 
 
 
