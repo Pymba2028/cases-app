@@ -568,6 +568,90 @@ function rnd() {
 }
 
 rnd();
+function makeST(base) {
+  let item = {...base};
+  let isWeapon = !["🗡️","🔪","🧤","🕵️","👮"].includes(item.c);
+  if (isWeapon && ["r2","r3","r4","r5"].includes(item.r) && Math.random() < 0.091) {
+    let mult = item.r == "r5" ? 2.5 : item.r == "r4" ? 3.5 : 4;
+    item.n = "ST " + item.n;
+    item.p = +(item.p * mult).toFixed(2);
+    item.st = 1;
+  }
+  return item;
+}
+
+function pk(a) {
+  let rates = getRates(C[sc]);
+  let r = Math.random() * 100, acc = 0, rar = "r2";
+  for (let k of ["r0", "r1", "r2", "r3", "r4", "r5"]) {
+    acc += rates[k];
+    if (r < acc && rates[k] > 0) { rar = k; break; }
+  }
+  let pool = a.filter(x => x.r == rar);
+  if (!pool.length) pool = a;
+  return makeST(pool[Math.floor(Math.random() * pool.length)]);
+}
+
+function fmtName(x) {
+  if (x.st || x.n.startsWith("ST ")) {
+    let clean = x.n.replace(/^ST\s+/, "");
+    return '<span style="background:#f59e0b;color:#000;font-size:9px;font-weight:900;padding:1px 4px;border-radius:3px;margin-right:3px">ST</span>' + clean;
+  }
+  return x.n;
+}
+
+function spin() {
+  if (sp) return;
+  let c = C[sc];
+  if (g < c.p) return alert("Мало голды! Нажми +");
+  g -= c.p; oc++; sv(); sp = 1;
+  document.getElementById("ob").disabled = 1;
+  playTicks();
+  const t = document.getElementById("tr");
+  t.style.transition = "none";
+  t.style.transform = "translateX(0)";
+  wi = pk(c.i);
+  t.innerHTML = Array.from({length: 36}, (_, k) => {
+    let it = k == 28 ? wi : pk(c.i);
+    return '<div class="slot ' + it.r + '"><div style="font-size:24px">' + it.c + '</div><div>' + fmtName(it) + '</div></div>';
+  }).join("");
+  setTimeout(() => {
+    let slot = t.children[28];
+    let pos = slot.offsetLeft + slot.offsetWidth / 2 - document.querySelector(".box").offsetWidth / 2 + (Math.random() * 30 - 15);
+    t.style.transition = "transform 3.5s cubic-bezier(.1,.8,.15,1)";
+    t.style.transform = "translateX(-" + pos + "px)";
+  }, 50);
+  setTimeout(() => {
+    sp = 0;
+    playWin();
+    document.getElementById("ob").disabled = 0;
+    document.getElementById("wi").textContent = wi.c;
+    document.getElementById("wn").innerHTML = fmtName(wi);
+    document.getElementById("wp").textContent = wi.p + " G";
+    document.getElementById("md").style.display = "flex";
+  }, 3700);
+}
+
+function riv() {
+  document.getElementById("cnt").textContent = iv.length;
+  document.getElementById("iv").innerHTML = iv.length
+    ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + fmtName(x) + '<button class="sbtn" onclick="sell(' + k + ')">Продать ' + x.p + ' G</button></div>').join("")
+    : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:15px">Пусто</div>';
+}
+
+function openProf() {
+  swTab(3);
+  let worth = +iv.reduce((s, x) => s + x.p, 0).toFixed(2);
+  document.getElementById("pGold").textContent = g + " G";
+  document.getElementById("pCases").textContent = oc;
+  document.getElementById("pSkins").textContent = iv.length;
+  document.getElementById("pWorth").textContent = worth + " G";
+  document.getElementById("pInv").innerHTML = iv.length
+    ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + fmtName(x) + '<button class="sbtn" onclick="sell(' + k + ');openProf()">Продать ' + x.p + ' G</button></div>').join("")
+    : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:20px">Инвентарь пуст</div>';
+}
+
+riv();
 
 
 
