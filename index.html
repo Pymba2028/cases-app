@@ -29,7 +29,7 @@ body{background:#0f1218;color:#fff;padding:15px}
 </style>
 </head>
 <body>
-  <div class="top"><b>STANDBUY CASES</b><div class="bal"><span id="g">500</span> G <button class="plus" onclick="addG()">+</button></div></div>
+  <div class="top"><b>STANDBUY CASES</b><div class="bal"><span id="g">500</span> G <button class="plus" onclick="addG()">+</button></div></div><button onclick="openProf()" style="background:#262e3f;border:1px solid #3b465e;border-radius:8px;width:32px;height:32px;font-size:16px">👤</button>
 <div id="tabCases">
   <div class="box"><div class="line"></div><div class="track" id="tr"></div></div>
 <div class="grid" id="cs"></div>
@@ -45,14 +45,14 @@ body{background:#0f1218;color:#fff;padding:15px}
 
 <div class="nav"><button class="nbtn act" id="nc" onclick="swTab(0)">📦 КЕЙСЫ</button><button class="nbtn" id="nm" onclick="swTab(1)">💣 САПЁР</button></div><button class="nbtn" id="nu" onclick="swTab(2)">⚡ АПГРЕЙД</button>
 
-
+<div class="mod" id="profMod"><div class="mbox" style="max-width:340px;max-height:85vh;overflow-y:auto;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>👤 ЛИЧНЫЙ ПРОФИЛЬ</b><button onclick="document.getElementById('profMod').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900">✕</button></div><div style="background:#161b26;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.7"><div>💰 Баланс голды: <b style="color:#fbbf24" id="pGold">0 G</b></div><div>📦 Открыто кейсов: <b style="color:#22c55e" id="pCases">0</b></div><div>🎒 Скинов в инвентаре: <b style="color:#60a5fa" id="pSkins">0</b></div></div><div class="sec">МОЙ ИНВЕНТАРЬ</div><div class="inv" id="pInv" style="margin-bottom:0"></div></div></div>
   <div class="mod" id="md"><div class="mbox"><div style="font-size:12px;color:#94a3b8">ВЫПАЛО:</div><div id="wi" style="font-size:45px;margin:8px 0"></div><b id="wn"></b><div style="color:#fbbf24;margin:8px 0 15px" id="wp"></div><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:800" onclick="cls(0)">Оставить</button><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;font-weight:800" onclick="cls(1)">Продать</button></div></div></div>
 <script src="skins.js"></script>
 
   <script>
-let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),sc=0,sp=0,wi=null;
+let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),sc=0,sp=0,wi=null,oc=+(localStorage.getItem("sb_oc")||0);
 
-function sv(){localStorage.setItem("sb_g",g);localStorage.setItem("sb_iv",JSON.stringify(iv));document.getElementById("g").textContent=g}
+function sv(){localStorage.setItem("sb_g",g);localStorage.setItem("sb_iv",JSON.stringify(iv));document.getElementById("g").textContent=g;localStorage.setItem("sb_oc",oc)}
 function addG(){g+=500;sv()}
 function rnd(){
 document.getElementById("cs").innerHTML=C.map((x,k)=>`<div class="card ${k==sc?"act":""}" onclick="sel(${k})"><div style="font-size:28px">${x.e}</div>${x.n}<div style="color:#fbbf24;margin-top:3px">${x.p} G</div></div>`).join("");
@@ -65,7 +65,7 @@ function sel(k){if(!sp){sc=k;rnd()}}
 function pk(a){let r=Math.random()*100,rar=r<53?"r2":r<83?"r3":r<98?"r4":"r5";let pool=a.filter(x=>x.r==rar);if(!pool.length)pool=a;return pool[Math.floor(Math.random()*pool.length)]}
 function spin(){
 if(sp)return;let c=C[sc];if(g<c.p)return alert("Мало голды! Нажми +");
-g-=c.p;sv();sp=1;document.getElementById("ob").disabled=1;
+g-=c.p;oc++sv();sp=1;document.getElementById("ob").disabled=1;
 const t=document.getElementById("tr");t.style.transition="none";t.style.transform="translateX(0)";
 wi=pk(c.i);
 t.innerHTML=Array.from({length:36},(_,k)=>{let it=k==28?wi:pk(c.i);return`<div class="slot ${it.r}"><div style="font-size:24px">${it.c}</div>${it.n}</div>`}).join("");
@@ -90,6 +90,7 @@ let uMyIdx=-1,uTarObj=null,uSpin=0;
 const GOALS=[{n:"AKR Worm",r:"r3",p:120,c:"💥"},{n:"Deagle Dragon",r:"r3",p:220,c:"💥"},{n:"M4 Lizard",r:"r4",p:350,c:"🔥"},{n:"AWM Genesis",r:"r4",p:750,c:"🎯"},{n:"Scorpion Veil",r:"r5",p:1800,c:"🗡️"},{n:"Butterfly Legacy",r:"r5",p:2400,c:"🗡️"},{n:"AWM Sport V2",r:"r5",p:3500,c:"🎯"},{n:"M9 Dragon Glass",r:"r5",p:8800,c:"🗡️"},{n:"Karambit Gold",r:"r5",p:9500,c:"🔪"}];
 function drawUpg(){let my=uMyIdx>=0?iv[uMyIdx]:null;document.getElementById("uMy").innerHTML=my?`<div style="font-size:26px">${my.c}</div>${my.n}<div style="color:#fbbf24">${my.p} G</div>`:"1. Выбери свой скин";document.getElementById("uTar").innerHTML=uTarObj?`<div style="font-size:26px">${uTarObj.c}</div>${uTarObj.n}<div style="color:#fbbf24">${uTarObj.p} G</div>`:"2. Выбери цель";let ch=(my&&uTarObj&&uTarObj.p>my.p)?Math.min(80,Math.max(1,+(my.p/uTarObj.p*90).toFixed(1))):0;document.getElementById("uCh").textContent=ch+"%";document.getElementById("uWheel").style.background=ch?`conic-gradient(#22c55e 0% ${ch}%, #ef4444 ${ch}% 100%)`:"#1f2636";document.getElementById("uInv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}" style="border:${k==uMyIdx?"2px solid #fbbf24":""}" onclick="if(!uSpin){uMyIdx=${k};drawUpg()}">${x.c} ${x.n} (${x.p} G)</div>`).join(""):"<div style='grid-column:span 2;color:#64748b;text-align:center'>Инвентарь пуст</div>";document.getElementById("uGoals").innerHTML=GOALS.map((x,k)=>`<div class="item ${x.r}" style="border:${uTarObj&&uTarObj.n==x.n?"2px solid #22c55e":""}" onclick="if(!uSpin){uTarObj=GOALS[${k}];drawUpg()}">${x.c} ${x.n} (${x.p} G)</div>`).join("")}
 function doUpg(){if(uSpin||uMyIdx<0||!uTarObj)return;let my=iv[uMyIdx];if(uTarObj.p<=my.p)return alert("Цель должна быть дороже твоего скина!");let ch=Math.min(80,Math.max(1,+(my.p/uTarObj.p*90).toFixed(1)));uSpin=1;document.getElementById("ubtn").disabled=1;let win=Math.random()*100<=ch;let deg=1440+(win?Math.random()*(ch*3.6-4)+2:(ch*3.6)+Math.random()*((100-ch)*3.6-4)+2);let ptr=document.getElementById("uPtr");ptr.style.transition="none";ptr.style.transform="translateX(-50%) rotate(0deg)";setTimeout(()=>{ptr.style.transition="transform 3.5s cubic-bezier(.1,.8,.15,1)";ptr.style.transform=`translateX(-50%) rotate(${deg}deg)`},50);setTimeout(()=>{uSpin=0;document.getElementById("ubtn").disabled=0;iv.splice(uMyIdx,1);if(win){iv.unshift({...uTarObj});alert("УСПЕХ! Ты выбил "+uTarObj.n)}else{alert("Не повезло! Скин сгорел.")}uMyIdx=-1;sv();riv();drawUpg()},3700)}
+function openProf(){document.getElementById("pGold").textContent=g+" G";document.getElementById("pCases").textContent=oc;document.getElementById("pSkins").textContent=iv.length;document.getElementById("pInv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k});openProf()">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пока пусто</div>";document.getElementById("profMod").style.display="flex"}
 
 </script>
 </body>
