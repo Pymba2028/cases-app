@@ -1092,6 +1092,26 @@ stepLive = function() {
 };
 let openMult = 1, fastMode = false, multiWins = [];
 
+function rollDrop(c) {
+  const rates = typeof getRates === "function" ? getRates(c) : {r0:36.2,r1:27,r2:21,r3:12,r4:3,r5:0.8};
+  const keys = ["r0","r1","r2","r3","r4","r5"].filter(k => c.i.some(x => x.r === k));
+  const sum = keys.reduce((s, k) => s + (rates[k] || 0), 0);
+  let rndVal = Math.random() * sum, chosenR = keys[0];
+  for (let k of keys) {
+    rndVal -= (rates[k] || 0);
+    if (rndVal <= 0) { chosenR = k; break; }
+  }
+  const pool = c.i.filter(x => x.r === chosenR);
+  const base = pool[Math.floor(Math.random() * pool.length)];
+  const item = Object.assign({}, base);
+  if (item.stp && Math.random() < 0.091) {
+    item.n = "StatTrak™ " + item.n;
+    item.p = item.stp;
+    item.st = true;
+  }
+  return item;
+}
+
 function updOpenBtn() {
   const c = C[sc];
   const ob = document.getElementById("ob");
@@ -1163,11 +1183,11 @@ spin = function() {
   let html = "";
   const winIdx = 38;
   for (let row = 0; row < openMult; row++) {
-    let winItem = typeof makeST === "function" ? makeST(pick(c)) : pick(c);
+    let winItem = rollDrop(c);
     multiWins.push(winItem);
     let cards = "";
     for (let j = 0; j < 46; j++) {
-      let it = (j === winIdx) ? winItem : (typeof makeST === "function" ? makeST(pick(c)) : pick(c));
+      let it = (j === winIdx) ? winItem : rollDrop(c);
       cards += '<div class="card ' + it.r + '" style="min-width:86px;width:86px;height:78px;margin:0 2px;padding:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;flex-shrink:0">' +
         '<div style="font-size:22px">' + it.c + '</div>' +
         '<div style="font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">' + it.n + '</div>' +
@@ -1248,3 +1268,4 @@ function finishMulti(sell) {
   document.getElementById("m").style.display = "none";
   updOpenBtn();
 }
+
