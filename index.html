@@ -59,8 +59,7 @@ const C=[
 ];
 </script>
 
-
-  <script>
+<script>
 let g=+(localStorage.getItem("sb_g")??500),iv=JSON.parse(localStorage.getItem("sb_iv")||"[]"),oc=+(localStorage.getItem("sb_oc")||0),sc=0,sp=0,wi=null;
 
 function sv(){localStorage.setItem("sb_g",g);localStorage.setItem("sb_iv",JSON.stringify(iv));localStorage.setItem("sb_oc",oc);document.getElementById("g").textContent=g}
@@ -90,7 +89,7 @@ document.getElementById("cnt").textContent=iv.length;
 document.getElementById("iv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k})">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пусто</div>";
 }
 sv();rnd();riv();
-function swTab(t){document.getElementById("tabCases").style.display=t==0?"block":"none";document.getElementById("tabMines").style.display=t==1?"block":"none";document.getElementById("tabUpg").style.display=t==2?"block":"none";document.getElementById("nc").className="nbtn"+(t==0?" act":"");document.getElementById("nm").className="nbtn"+(t==1?" act":"");document.getElementById("nu").className="nbtn"+(t==2?" act":"");if(t==2)drawUpg()}
+  function swTab(t){document.getElementById("tabCases").style.display=t==0?"block":"none";document.getElementById("tabMines").style.display=t==1?"block":"none";document.getElementById("tabUpg").style.display=t==2?"block":"none";document.getElementById("nc").className="nbtn"+(t==0?" act":"");document.getElementById("nm").className="nbtn"+(t==1?" act":"");document.getElementById("nu").className="nbtn"+(t==2?" act":"");if(t==2)drawUpg()}
 
   let bet=50,bCnt=3,mPlay=0,mArr=[],mOpen=[],mCoef=1;
 function drawMUI(){document.getElementById("bets").innerHTML=[10,50,100,250].map(x=>`<div class="chip ${bet==x?"act":""}" onclick="if(!mPlay){bet=${x};drawMUI()}">${x} G</div>`).join("");document.getElementById("bombs").innerHTML=[3,5,10,15].map(x=>`<div class="chip ${bCnt==x?"act":""}" onclick="if(!mPlay){bCnt=${x};drawMUI()}">${x} 💣</div>`).join("");document.getElementById("mult").textContent=mCoef.toFixed(2)+"x";document.getElementById("winEst").textContent=Math.floor(bet*mCoef)+" G";document.getElementById("mbtn").textContent=mPlay?(mOpen.length?"ЗАБРАТЬ "+Math.floor(bet*mCoef)+" G":"ВЫБЕРИ ЯЧЕЙКУ"):"ИГРАТЬ ("+bet+" G)";document.getElementById("mgrid").innerHTML=Array.from({length:25},(_,k)=>{let o=mOpen.includes(k),b=mArr[k]==1;if(!mPlay&&mArr.length)return`<div class="cell ${b?"bomb":o?"open":""}">${b?"💣":o?"💎":""}</div>`;return`<div class="cell ${o?"open":""}" onclick="tapCell(${k})">${o?"💎":""}</div>`}).join("")}
@@ -104,5 +103,6 @@ function doUpg(){if(uSpin||uMyIdx<0||!uTarObj)return;let my=iv[uMyIdx];if(uTarOb
 function openProf(){document.getElementById("pGold").textContent=g+" G";document.getElementById("pCases").textContent=oc;document.getElementById("pSkins").textContent=iv.length;document.getElementById("pInv").innerHTML=iv.length?iv.map((x,k)=>`<div class="item ${x.r}">${x.c} ${x.n}<button class="sbtn" onclick="sell(${k});openProf()">Продать ${x.p} G</button></div>`).join(""):"<div style='grid-column:span 2;text-align:center;color:#64748b;padding:15px'>Пока пусто</div>";document.getElementById("profMod").style.display="flex"}
 
 </script>
+  
 </body>
 </html>
