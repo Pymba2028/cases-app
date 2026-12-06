@@ -1550,6 +1550,49 @@ function buildCaseCategories() {
 }
 
 buildCaseCategories();
+(function addRarityGlow() {
+  const st = document.createElement("style");
+  st.textContent = `
+    .item.r0, .card.r0 {
+      background: linear-gradient(145deg, rgba(148,163,184,0.22), rgba(30,41,59,0.92)) !important;
+      border: 1px solid rgba(148,163,184,0.45) !important;
+      box-shadow: inset 0 0 16px rgba(148,163,184,0.18), 0 0 10px rgba(148,163,184,0.15) !important;
+    }
+    .item.r1, .card.r1 {
+      background: linear-gradient(145deg, rgba(56,189,248,0.26), rgba(15,23,42,0.92)) !important;
+      border: 1px solid rgba(56,189,248,0.55) !important;
+      box-shadow: inset 0 0 18px rgba(56,189,248,0.24), 0 0 12px rgba(56,189,248,0.22) !important;
+    }
+    .item.r2, .card.r2 {
+      background: linear-gradient(145deg, rgba(59,130,246,0.32), rgba(15,23,42,0.92)) !important;
+      border: 1px solid rgba(59,130,246,0.65) !important;
+      box-shadow: inset 0 0 20px rgba(59,130,246,0.30), 0 0 14px rgba(59,130,246,0.28) !important;
+    }
+    .item.r3, .card.r3 {
+      background: linear-gradient(145deg, rgba(168,85,247,0.35), rgba(15,23,42,0.92)) !important;
+      border: 1px solid rgba(168,85,247,0.72) !important;
+      box-shadow: inset 0 0 22px rgba(168,85,247,0.34), 0 0 16px rgba(168,85,247,0.32) !important;
+    }
+    .item.r4, .card.r4 {
+      background: linear-gradient(145deg, rgba(236,72,153,0.38), rgba(15,23,42,0.92)) !important;
+      border: 1px solid rgba(236,72,153,0.78) !important;
+      box-shadow: inset 0 0 24px rgba(236,72,153,0.38), 0 0 18px rgba(236,72,153,0.36) !important;
+    }
+    .item.r5, .card.r5 {
+      background: linear-gradient(145deg, rgba(239,68,68,0.44), rgba(20,12,18,0.94)) !important;
+      border: 1px solid rgba(239,68,68,0.88) !important;
+      box-shadow: inset 0 0 28px rgba(239,68,68,0.45), 0 0 20px rgba(239,68,68,0.45) !important;
+    }
+    .item.r0 div:first-child, .card.r0 div:first-child { filter: drop-shadow(0 0 8px rgba(148,163,184,0.7)); }
+    .item.r1 div:first-child, .card.r1 div:first-child { filter: drop-shadow(0 0 9px rgba(56,189,248,0.85)); }
+    .item.r2 div:first-child, .card.r2 div:first-child { filter: drop-shadow(0 0 10px rgba(59,130,246,0.9)); }
+    .item.r3 div:first-child, .card.r3 div:first-child { filter: drop-shadow(0 0 11px rgba(168,85,247,0.95)); }
+    .item.r4 div:first-child, .card.r4 div:first-child { filter: drop-shadow(0 0 12px rgba(236,72,153,0.95)); }
+    .item.r5 div:first-child, .card.r5 div:first-child { filter: drop-shadow(0 0 14px rgba(239,68,68,1)); }
+  `;
+  document.head.appendChild(st);
+})();
+
 
 
 
