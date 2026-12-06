@@ -1919,5 +1919,72 @@ if (origOpenCaseArt) {
     setTimeout(applyCustomCaseArt, 20);
   };
 }
+(function enableCloudAccountSync() {
+  try {
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      const tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.id) {
+        const realId = String(tgUser.id);
+        window.MY_UID = realId;
+        localStorage.setItem("sb_uid", realId);
+        const idBoxEl = document.getElementById("myIdBox");
+        if (idBoxEl) idBoxEl.textContent = realId;
+      }
+    }
+  } catch (e) {}
+
+  const uid = typeof MY_UID !== "undefined" ? String(MY_UID) : localStorage.getItem("sb_uid");
+  if (!uid || typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) return;
+
+  let cloudLoaded = false;
+
+  async function pullCloudAccount() {
+    try {
+      const res = await fetch(DB_URL + "/accounts/" + uid + ".json");
+      const acc = await res.json();
+      if (acc && typeof acc === "object") {
+        if (typeof acc.g === "number") g = acc.g;
+        if (Array.isArray(acc.iv)) iv = acc.iv;
+        if (typeof acc.oc === "number") oc = acc.oc;
+        localStorage.setItem("sb_g", String(g));
+        localStorage.setItem("sb_iv", JSON.stringify(iv));
+        localStorage.setItem("sb_oc", String(oc));
+        const gEl = document.getElementById("g");
+        if (gEl) gEl.textContent = g.toFixed(2);
+        if (typeof updOpenBtn === "function") updOpenBtn();
+      } else {
+        pushCloudAccount();
+      }
+    } catch (e) {}
+    cloudLoaded = true;
+  }
+
+  function pushCloudAccount() {
+    if (!cloudLoaded) return;
+    try {
+      fetch(DB_URL + "/accounts/" + uid + ".json", {
+        method: "PUT",
+        body: JSON.stringify({
+          uid: uid,
+          g: typeof g === "number" ? g : 0,
+          iv: Array.isArray(iv) ? iv : [],
+          oc: typeof oc === "number" ? oc : 0,
+          updated: Date.now()
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  const origSvCloud = typeof sv === "function" ? sv : null;
+  if (origSvCloud) {
+    sv = function() {
+      origSvCloud();
+      pushCloudAccount();
+    };
+  }
+
+  pullCloudAccount();
+})();
      
   
