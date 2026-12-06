@@ -1285,3 +1285,165 @@ function finishMulti(sell) {
     if (typeof drawUpg === "function") drawUpg();
   } catch (e) {}
 }
+const ADMIN_IDS = [1232160765];
+const DB_URL = "https://standbuy-24694-default-rtdb.europe-west1.firebasedatabase.app/";
+
+
+
+function getUserId() {
+  try {
+    let id = window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
+    if (id) return String(id);
+  } catch (e) {}
+  let locId = localStorage.getItem("sb_uid");
+  if (!locId) {
+    locId = String(Math.floor(100000000 + Math.random() * 899999999));
+    localStorage.setItem("sb_uid", locId);
+  }
+  return locId;
+}
+
+const MY_UID = getUserId();
+const idBox = document.getElementById("myIdBox");
+if (idBox) idBox.textContent = MY_UID;
+
+async function checkDirectTopup() {
+  try {
+    const res = await fetch(DB_URL + "/topups/" + MY_UID + ".json");
+    const addAmt = await res.json();
+    if (addAmt && addAmt > 0) {
+      await fetch(DB_URL + "/topups/" + MY_UID + ".json", { method: "DELETE" });
+      g = +(g + Number(addAmt)).toFixed(2);
+      sv();
+      if (typeof updOpenBtn === "function") updOpenBtn();
+      alert("Вам начислено +" + addAmt + " G от администратора!");
+    }
+  } catch (e) {}
+}
+
+setInterval(checkDirectTopup, 5000);
+checkDirectTopup();
+
+async function usePromoCode(rawCode) {
+  const code = (rawCode || "").trim().toUpperCase();
+  if (!code) return alert("Введите промокод!");
+
+  let used = JSON.parse(localStorage.getItem("sb_used_promos") || "[]");
+  if (used.includes(code)) return alert("Вы уже активировали этот промокод!");
+
+  try {
+    const res = await fetch(DB_URL + "/promos/" + code + ".json");
+    const data = await res.json();
+    if (!data || !data.gold) return alert("Промокод не найден или закончился!");
+    if (data.uses <= 0) return alert("Лимит активаций исчерпан!");
+
+    const left = data.uses - 1;
+    if (left <= 0) {
+      await fetch(DB_URL + "/promos/" + code + ".json", { method: "DELETE" });
+    } else {
+      await fetch(DB_URL + "/promos/" + code + "/uses.json", {
+        method: "PUT",
+        body: JSON.stringify(left)
+      });
+    }
+
+    used.push(code);
+    localStorage.setItem("sb_used_promos", JSON.stringify(used));
+    g = +(g + Number(data.gold)).toFixed(2);
+    sv();
+    if (typeof updOpenBtn === "function") updOpenBtn();
+    const pm = document.getElementById("sbPromoModal");
+    if (pm) pm.style.display = "none";
+    alert("Промокод активирован! Начислено +" + data.gold + " G");
+  } catch (e) {
+    alert("Ошибка сети при проверке промокода");
+  }
+}
+
+function openAdminPanel() {
+  let adm = document.getElementById("sbAdminModal");
+  if (!adm) {
+    adm = document.createElement("div");
+    adm.id = "sbAdminModal";
+    adm.style.cssText = "position:fixed;inset:0;background:rgba(9,13,22,0.92);backdrop-filter:blur(6px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px";
+    document.body.appendChild(adm);
+  }
+  adm.innerHTML = '<div style="background:#161b26;border:1px solid #f59e0b;border-radius:16px;padding:16px;width:94%;max-width:360px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
+      '<span style="font-size:15px;font-weight:900;color:#fbbf24">👑 АДМИН-ПАНЕЛЬ</span>' +
+      '<button onclick="document.getElementById(\'sbAdminModal\').style.display=\'none\'" style="background:#1f2636;border:none;color:#fff;width:28px;height:28px;border-radius:8px;font-weight:900">✕</button>' +
+    '</div>' +
+
+    '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px">1. НАЧИСЛИТЬ ГОЛДУ ИГРОКУ ПО ID:</div>' +
+    '<input id="admTargetId" type="text" placeholder="ID игрока (напр. 1232160765)" style="width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px;margin-bottom:6px">' +
+    '<div style="display:flex;gap:6px;margin-bottom:14px">' +
+      '<input id="admDirectGold" type="number" placeholder="Сумма G" style="flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+      '<button onclick="sendDirectGold()" style="background:#22c55e;border:none;color:#0f172a;padding:0 14px;border-radius:8px;font-size:11px;font-weight:900">ВЫДАТЬ</button>' +
+    '</div>' +
+
+    '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px">2. СОЗДАТЬ ПРОМОКОД:</div>' +
+    '<input id="admPromoName" type="text" placeholder="Название (напр. STAND2026)" style="width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px;margin-bottom:6px">' +
+    '<div style="display:flex;gap:6px;margin-bottom:10px">' +
+      '<input id="admPromoGold" type="number" placeholder="Сумма G" style="flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+      '<input id="admPromoUses" type="number" placeholder="Кол-во активаций" style="flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+    '</div>' +
+    '<button onclick="createPromoAdmin()" style="width:100%;background:linear-gradient(90deg,#f59e0b,#fb923c);border:none;color:#0f172a;padding:11px;border-radius:10px;font-size:12px;font-weight:900">СОЗДАТЬ ПРОМОКОД</button>' +
+  '</div>';
+  adm.style.display = "flex";
+}
+
+async function sendDirectGold() {
+  const uid = (document.getElementById("admTargetId").value || "").trim();
+  const amt = Number(document.getElementById("admDirectGold").value);
+  if (!uid || !amt || amt <= 0) return alert("Укажи ID и сумму!");
+  try {
+    const res = await fetch(DB_URL + "/topups/" + uid + ".json");
+    const cur = (await res.json()) || 0;
+    await fetch(DB_URL + "/topups/" + uid + ".json", {
+      method: "PUT",
+      body: JSON.stringify(cur + amt)
+    });
+    alert("Голда (" + amt + " G) отправлена игроку " + uid + "!");
+  } catch (e) {
+    alert("Ошибка отправки");
+  }
+}
+
+async function createPromoAdmin() {
+  const name = (document.getElementById("admPromoName").value || "").trim().toUpperCase();
+  const gold = Number(document.getElementById("admPromoGold").value);
+  const uses = parseInt(document.getElementById("admPromoUses").value, 10);
+  if (!name || !gold || !uses) return alert("Заполни все поля промокода!");
+  try {
+    await fetch(DB_URL + "/promos/" + name + ".json", {
+      method: "PUT",
+      body: JSON.stringify({ gold: gold, uses: uses })
+    });
+    alert("Промокод " + name + " на " + gold + " G (" + uses + " акт.) создан!");
+  } catch (e) {
+    alert("Ошибка создания промокода");
+  }
+}
+
+addG = function() {
+  let pm = document.getElementById("sbPromoModal");
+  if (!pm) {
+    pm = document.createElement("div");
+    pm.id = "sbPromoModal";
+    pm.style.cssText = "position:fixed;inset:0;background:rgba(9,13,22,0.88);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px";
+    document.body.appendChild(pm);
+  }
+  const isAdm = ADMIN_IDS.includes(Number(MY_UID));
+  pm.innerHTML = '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:92%;max-width:340px;text-align:center">' +
+    '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px">🎁 ПРОМОКОДЫ И ПОПОЛНЕНИЕ</div>' +
+    '<div style="font-size:11px;color:#94a3b8;margin-bottom:10px">Твой ID: <b style="color:#fbbf24;user-select:all">' + MY_UID + '</b></div>' +
+    '<input id="promoInp" type="text" placeholder="Введите промокод..." style="width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:11px;border-radius:10px;font-size:12px;margin-bottom:10px;text-align:center">' +
+    '<div style="display:flex;gap:8px">' +
+      '<button onclick="document.getElementById(\'sbPromoModal\').style.display=\'none\'" style="flex:1;background:#1f2636;border:none;color:#94a3b8;padding:10px;border-radius:10px;font-size:12px;font-weight:800">ЗАКРЫТЬ</button>' +
+      '<button onclick="usePromoCode(document.getElementById(\'promoInp\').value)" style="flex:1;background:#22c55e;border:none;color:#0f172a;padding:10px;border-radius:10px;font-size:12px;font-weight:900">АКТИВИРОВАТЬ</button>' +
+    '</div>' +
+    (isAdm ? '<button onclick="document.getElementById(\'sbPromoModal\').style.display=\'none\';openAdminPanel()" style="width:100%;margin-top:10px;background:rgba(245,158,11,0.15);border:1px solid #f59e0b;color:#fbbf24;padding:9px;border-radius:10px;font-size:11px;font-weight:900">👑 ОТКРЫТЬ АДМИН-ПАНЕЛЬ</button>' : '') +
+  '</div>';
+  pm.style.display = "flex";
+};
+
