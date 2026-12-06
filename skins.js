@@ -2004,7 +2004,8 @@ if (origOpenCaseArt) {
   applyDetectedUid();
   setTimeout(pullCloudAccount, 350);
 })();
-const STARS_API_URL = ""; // Сюда вставишь URL своего Cloudflare Worker для createInvoiceLink
+const STARS_API_URL = "https://white-lake-f833.aomg03537.workers.dev";
+
 
 const GOLD_PACKS = [
   { id: "pack_100", gold: 100, stars: 70, label: "Стартовый" },
