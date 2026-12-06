@@ -1384,8 +1384,9 @@ function openAdminPanel() {
     '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px">2. СОЗДАТЬ ПРОМОКОД:</div>' +
     '<input id="admPromoName" type="text" placeholder="Название (напр. STAND2026)" style="width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px;margin-bottom:6px">' +
     '<div style="display:flex;gap:6px;margin-bottom:10px">' +
-      '<input id="admPromoGold" type="number" placeholder="Сумма G" style="flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
-      '<input id="admPromoUses" type="number" placeholder="Кол-во активаций" style="flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+            '<input id="admPromoGold" type="number" placeholder="Сумма G" style="flex:1;min-width:0;width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+      '<input id="admPromoUses" type="number" placeholder="Кол-во акт." style="flex:1;min-width:0;width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;font-size:12px">' +
+
     '</div>' +
     '<button onclick="createPromoAdmin()" style="width:100%;background:linear-gradient(90deg,#f59e0b,#fb923c);border:none;color:#0f172a;padding:11px;border-radius:10px;font-size:12px;font-weight:900">СОЗДАТЬ ПРОМОКОД</button>' +
   '</div>';
