@@ -1592,16 +1592,12 @@ buildCaseCategories();
   `;
   document.head.appendChild(st);
 })();
-let liveFeedList = JSON.parse(localStorage.getItem("sb_live_feed30") || "[]");
-
-function getRealPlayerId() {
-  return String(MY_UID);
-}
+ let liveFeedList = [];
 
 function saveMyPublicProfile() {
   if (typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) return;
   try {
-    const topSkins = (typeof iv !== "undefined" ? iv : []).slice(-12).reverse().map(x => ({
+    const topSkins = (typeof iv !== "undefined" ? iv : []).slice(-15).reverse().map(x => ({
       n: x.n, c: x.c, p: x.p, r: x.r
     }));
     const payload = {
@@ -1618,28 +1614,43 @@ function saveMyPublicProfile() {
   } catch (e) {}
 }
 
-function initLiveFeed30() {
-  if (!liveFeedList.length && typeof C !== "undefined" && C.length) {
-    for (let k = 0; k < 30; k++) {
-      const cIdx = Math.floor(Math.random() * C.length);
-      const cs = C[cIdx];
-      const it = rollDrop(cs);
-      const fakeUid = String(Math.floor(100000000 + Math.random() * 899999999));
-      liveFeedList.push({
-        n: it.n,
-        c: it.c,
-        p: it.p,
-        r: it.r,
-        uid: fakeUid,
-        caseName: cs.n,
-        caseIdx: cIdx,
-        time: "Недавно"
-      });
+async function syncRealOnlineAndFeed() {
+  if (typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) return;
+  const now = Date.now();
+  try {
+    await fetch(DB_URL + "/online/" + MY_UID + ".json", {
+      method: "PUT",
+      body: JSON.stringify(now)
+    });
+
+    const resOn = await fetch(DB_URL + "/online.json");
+    const onData = (await resOn.json()) || {};
+    let activeCount = 0;
+    for (let uid in onData) {
+      if (now - Number(onData[uid]) < 20000) {
+        activeCount++;
+      } else {
+        fetch(DB_URL + "/online/" + uid + ".json", { method: "DELETE" }).catch(() => {});
+      }
     }
-    localStorage.setItem("sb_live_feed30", JSON.stringify(liveFeedList));
-  }
-  renderLiveFeed30();
-  saveMyPublicProfile();
+    if (activeCount < 1) activeCount = 1;
+
+    const onlineEl = Array.from(document.querySelectorAll("div")).find(el => el.textContent && el.textContent.includes("ОНЛАЙН") && el.children.length >= 1 && el.children.length <= 3);
+    if (onlineEl && onlineEl.firstElementChild) {
+      onlineEl.firstElementChild.textContent = String(activeCount);
+    }
+
+    const resFeed = await fetch(DB_URL + "/globalFeed.json");
+    const feedData = await resFeed.json();
+    if (Array.isArray(feedData)) {
+      liveFeedList = feedData.filter(Boolean).slice(0, 30);
+    } else if (feedData && typeof feedData === "object") {
+      liveFeedList = Object.values(feedData).filter(Boolean).slice(0, 30);
+    } else {
+      liveFeedList = [];
+    }
+    renderLiveFeed30();
+  } catch (e) {}
 }
 
 function renderLiveFeed30() {
@@ -1653,7 +1664,7 @@ function renderLiveFeed30() {
       bar.style.gap = "6px";
       box = document.createElement("div");
       box.id = "sbFeedScroll";
-      box.style.cssText = "display:flex;flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px";
+      box.style.cssText = "display:flex;flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;align-items:center";
       while (bar.firstChild && bar.firstChild !== onlineEl) {
         bar.removeChild(bar.firstChild);
       }
@@ -1662,8 +1673,13 @@ function renderLiveFeed30() {
   }
   if (!box) return;
 
+  if (!liveFeedList.length) {
+    box.innerHTML = '<div style="width:100%;text-align:center;font-size:11px;color:#64748b;font-weight:700;padding:12px 6px">Лента пуста — открой кейс первым!</div>';
+    return;
+  }
+
   box.innerHTML = liveFeedList.map((entry, idx) => {
-    const uidText = entry.uid || (entry.user ? entry.user.replace(/\D/g, "") : "100000001");
+    const uidText = entry.uid || "000000000";
     return '<div onclick="showFeedDetails(' + idx + ')" class="item ' + entry.r + '" style="min-width:88px;width:88px;padding:6px 5px;border-radius:10px;text-align:center;flex-shrink:0;cursor:pointer;transition:transform 0.15s">' +
       '<div style="font-size:18px;line-height:1.1">' + entry.c + '</div>' +
       '<div style="font-size:9px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px">' + entry.n + '</div>' +
@@ -1672,36 +1688,45 @@ function renderLiveFeed30() {
   }).join("");
 }
 
-pushFeed = function(who, item, cIdx) {
+pushFeed = async function(who, item, cIdx) {
   if (!item) return;
   const usedIdx = (typeof cIdx === "number") ? cIdx : (typeof sc === "number" ? sc : 0);
   const cs = (typeof C !== "undefined" && C[usedIdx]) ? C[usedIdx] : { n: "Неизвестный кейс" };
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
-  const playerUid = getRealPlayerId();
 
-  liveFeedList.unshift({
+  const newEntry = {
     n: item.n,
     c: item.c,
     p: item.p,
     r: item.r,
-    uid: playerUid,
+    uid: String(MY_UID),
     caseName: cs.n,
     caseIdx: usedIdx,
     time: hh + ":" + mm
-  });
+  };
+
+  liveFeedList.unshift(newEntry);
   if (liveFeedList.length > 30) liveFeedList = liveFeedList.slice(0, 30);
-  try { localStorage.setItem("sb_live_feed30", JSON.stringify(liveFeedList)); } catch (e) {}
   renderLiveFeed30();
   saveMyPublicProfile();
+
+  if (typeof DB_URL !== "undefined" && DB_URL.startsWith("http")) {
+    try {
+      await fetch(DB_URL + "/globalFeed.json", {
+        method: "PUT",
+        body: JSON.stringify(liveFeedList)
+      });
+    } catch (e) {}
+  }
 };
 
 function showFeedDetails(idx) {
   const entry = liveFeedList[idx];
   if (!entry) return;
   const rNames = { r0: "Common", r1: "Uncommon", r2: "Rare", r3: "Epic", r4: "Legendary", r5: "Arcane" };
-  const targetUid = entry.uid || (entry.user ? entry.user.replace(/\D/g, "") : "100000001");
+  const targetUid = entry.uid || "000000000";
 
   let fm = document.getElementById("sbFeedModal");
   if (!fm) {
@@ -1720,7 +1745,7 @@ function showFeedDetails(idx) {
       '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:12px">Редкость: ' + (rNames[entry.r] || "Rare") + ' • ' + entry.p + ' G</div>' +
 
       '<div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:10px;text-align:left;font-size:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px">' +
-        '<div onclick="openOtherProfile(\'' + targetUid + '\',' + idx + ')" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#161b26;padding:7px 9px;border-radius:8px;border:1px solid #2a3142">' +
+        '<div onclick="openOtherProfile(\'' + targetUid + '\')" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#161b26;padding:7px 9px;border-radius:8px;border:1px solid #2a3142">' +
           '<span style="color:#94a3b8">👤 ID игрока:</span>' +
           '<b style="color:#38bdf8;text-decoration:underline">' + targetUid + ' ↗</b>' +
         '</div>' +
@@ -1736,7 +1761,7 @@ function showFeedDetails(idx) {
   fm.style.display = "flex";
 }
 
-async function openOtherProfile(targetUid, feedIdx) {
+async function openOtherProfile(targetUid) {
   const fm = document.getElementById("sbFeedModal");
   if (fm) fm.style.display = "none";
 
@@ -1755,7 +1780,7 @@ async function openOtherProfile(targetUid, feedIdx) {
       g: typeof g === "number" ? g : 0,
       oc: typeof oc === "number" ? oc : 0,
       invCount: typeof iv !== "undefined" ? iv.length : 0,
-      skins: (typeof iv !== "undefined" ? iv : []).slice(-12).reverse()
+      skins: (typeof iv !== "undefined" ? iv : []).slice(-15).reverse()
     };
   } else if (typeof DB_URL !== "undefined" && DB_URL.startsWith("http")) {
     try {
@@ -1765,22 +1790,7 @@ async function openOtherProfile(targetUid, feedIdx) {
   }
 
   if (!profData) {
-    const seed = parseInt(String(targetUid).slice(-4), 10) || 1234;
-    const dropItem = liveFeedList[feedIdx];
-    const demoSkins = dropItem ? [{ n: dropItem.n, c: dropItem.c, p: dropItem.p, r: dropItem.r }] : [];
-    if (typeof C !== "undefined" && C.length) {
-      for (let i = 0; i < 3; i++) {
-        const it = rollDrop(C[(seed + i) % C.length]);
-        demoSkins.push({ n: it.n, c: it.c, p: it.p, r: it.r });
-      }
-    }
-    profData = {
-      uid: targetUid,
-      g: +((seed % 450) + 12.5).toFixed(2),
-      oc: (seed % 85) + 7,
-      invCount: demoSkins.length,
-      skins: demoSkins
-    };
+    profData = { uid: targetUid, g: 0, oc: 0, invCount: 0, skins: [] };
   }
 
   const skinsHtml = (profData.skins && profData.skins.length)
@@ -1791,15 +1801,15 @@ async function openOtherProfile(targetUid, feedIdx) {
           '<div style="font-size:8px;color:#4ade80;font-weight:900">' + s.p + ' G</div>' +
         '</div>'
       ).join("")
-    : '<div style="grid-column:1/-1;color:#64748b;font-size:11px;padding:12px">Инвентарь скрыт или пуст</div>';
+    : '<div style="grid-column:1/-1;color:#64748b;font-size:11px;padding:12px;text-align:center">Инвентарь игрока пуст</div>';
 
   pm.innerHTML =
     '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:94%;max-width:360px;max-height:85vh;overflow-y:auto">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
-        '<div style="display:flex;align-items:center;gap:8px">' +
+              '<div style="display:flex;align-items:center;gap:8px">' +
           '<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>' +
           '<div>' +
-              '<div style="font-size:13px;font-weight:900;color:#fff">Профиль игрока</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#fff">Профиль игрока</div>' +
             '<div style="font-size:11px;color:#fbbf24;font-weight:800">ID: ' + profData.uid + '</div>' +
           '</div>' +
         '</div>' +
@@ -1821,7 +1831,7 @@ async function openOtherProfile(targetUid, feedIdx) {
         '</div>' +
       '</div>' +
 
-      '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px">ПОСЛЕДНИЕ СКИНЫ ИГРОКА:</div>' +
+      '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px">ИНВЕНТАРЬ ИГРОКА:</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px">' + skinsHtml + '</div>' +
       '<button onclick="document.getElementById(\'sbOtherProfModal\').style.display=\'none\'" style="width:100%;background:#1f2636;border:none;color:#cbd5e1;padding:10px;border-radius:10px;font-size:12px;font-weight:800">ЗАКРЫТЬ ПРОФИЛЬ</button>' +
     '</div>';
@@ -1841,8 +1851,10 @@ function goCaseFromFeed(cIdx) {
 }
 
 localStorage.removeItem("sb_live_feed30");
-liveFeedList = [];
-initLiveFeed30();
-          
+renderLiveFeed30();
+saveMyPublicProfile();
+syncRealOnlineAndFeed();
+setInterval(syncRealOnlineAndFeed, 6000);
 
+     
   
