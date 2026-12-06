@@ -2316,7 +2316,8 @@ openAdminPanel = function() {
       mineStep = 0;
     }
 
-    if (txt.includes("АПГРЕЙД") && el.tagName === "BUTTON") {
+        if (el.id === "ubtn" && typeof uMyIdx !== "undefined" && uMyIdx >= 0 && typeof uTarObj !== "undefined" && uTarObj) {
+
       let count = 0;
       const spinTimer = setInterval(function() {
         count++;
