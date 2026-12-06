@@ -2144,4 +2144,69 @@ document.addEventListener("click", function(e) {
     openStarsShopModal();
   }
 }, true);
+async function loadStarsHistoryIntoAdmin() {
+  const box = document.getElementById("admStarsHistoryBox");
+  if (!box) return;
+  box.innerHTML = '<div style="font-size:11px;color:#94a3b8;padding:6px">Загрузка истории платежей...</div>';
+
+  try {
+    const res = await fetch(DB_URL + "/star_orders.json");
+    const data = await res.json();
+    if (!data) {
+      box.innerHTML = '<div style="font-size:11px;color:#64748b;padding:6px">Покупок за звёзды пока нет.</div>';
+      return;
+    }
+
+    const list = Object.values(data).sort((a, b) => (b.time || 0) - (a.time || 0));
+    let totalStars = 0;
+    let totalGold = 0;
+
+    const rows = list.slice(0, 30).map(item => {
+      totalStars += Number(item.stars || 0);
+      totalGold += Number(item.gold || 0);
+      const d = item.time ? new Date(item.time) : null;
+      const dt = d ? d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
+      return '<div style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:11px">' +
+        '<div style="text-align:left">' +
+          '<div style="color:#fff;font-weight:800">' + (item.name || "Игрок") + ' <span style="color:#64748b;font-weight:600">(' + (item.uid || "") + ')</span></div>' +
+          '<div style="color:#64748b;font-size:10px">' + dt + '</div>' +
+        '</div>' +
+        '<div style="text-align:right">' +
+          '<div style="color:#22c55e;font-weight:900">+' + (item.gold || 0) + ' G</div>' +
+          '<div style="color:#fbbf24;font-weight:800;font-size:10px">' + (item.stars || 0) + ' ⭐️</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:11px">' +
+        '<span style="color:#cbd5e1">Всего звёзд: <b style="color:#fbbf24">' + totalStars + ' ⭐️</b></span>' +
+        '<span style="color:#cbd5e1">Выдано: <b style="color:#22c55e">' + totalGold + ' G</b></span>' +
+      '</div>' +
+      '<div style="max-height:170px;overflow-y:auto">' + rows + '</div>';
+  } catch (e) {
+    box.innerHTML = '<div style="font-size:11px;color:#ef4444;padding:6px">Ошибка загрузки истории.</div>';
+  }
+}
+
+const _origOpenAdminPanel = typeof openAdminPanel === "function" ? openAdminPanel : null;
+openAdminPanel = function() {
+  if (_origOpenAdminPanel) _origOpenAdminPanel();
+  const modal = document.getElementById("sbAdminModal");
+  if (!modal) return;
+  const card = modal.firstElementChild;
+  if (card && !document.getElementById("admStarsHistoryWrap")) {
+    const wrap = document.createElement("div");
+    wrap.id = "admStarsHistoryWrap";
+    wrap.style.cssText = "margin-top:12px;padding-top:10px;border-top:1px solid #334155;text-align:left";
+    wrap.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+        '<span style="font-size:11px;font-weight:900;color:#fbbf24">⭐️ ИСТОРИЯ ПОКУПОК ЗА ЗВЁЗДЫ</span>' +
+        '<button onclick="loadStarsHistoryIntoAdmin()" style="background:#1f2636;border:1px solid #334155;color:#cbd5e1;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800">↻ Обновить</button>' +
+      '</div>' +
+      '<div id="admStarsHistoryBox"></div>';
+    card.appendChild(wrap);
+  }
+  loadStarsHistoryIntoAdmin();
+};
 
