@@ -2349,4 +2349,165 @@ openAdminPanel = function() {
   });
   obs.observe(document.body, { childList: true, subtree: true });
 })();
+(function initMultiUpgrade10() {
+  let uMyList = [];
+
+  window.toggleUpgSkin = function(idx) {
+    if (typeof uSpin !== "undefined" && uSpin) return;
+    if (!Array.isArray(iv) || !iv[idx]) return;
+    const pos = uMyList.indexOf(idx);
+    if (pos !== -1) {
+      uMyList.splice(pos, 1);
+    } else {
+      if (uMyList.length >= 10) {
+        alert("Можно выбрать максимум 10 скинов для апгрейда!");
+        return;
+      }
+      uMyList.push(idx);
+    }
+    uMyIdx = uMyList.length ? uMyList[0] : -1;
+    drawUpg();
+  };
+
+  window.clearUpgSkins = function() {
+    if (typeof uSpin !== "undefined" && uSpin) return;
+    uMyList = [];
+    uMyIdx = -1;
+    drawUpg();
+  };
+
+  drawUpg = function() {
+    if (!Array.isArray(iv)) iv = [];
+    uMyList = uMyList.filter(i => i >= 0 && i < iv.length);
+    uMyIdx = uMyList.length ? uMyList[0] : -1;
+
+    const totalMy = +uMyList.reduce((sum, i) => sum + Number(iv[i].p || 0), 0).toFixed(2);
+    const uMyEl = document.getElementById("uMy");
+    const uTarEl = document.getElementById("uTar");
+    const uChEl = document.getElementById("uCh");
+    const uWheelEl = document.getElementById("uWheel");
+    const uInvEl = document.getElementById("uInv");
+    const uGoalsEl = document.getElementById("uGoals");
+
+    if (uMyEl) {
+      if (!uMyList.length) {
+        uMyEl.innerHTML = '<div style="font-size:11px;color:#94a3b8;line-height:1.3">1. Выбери до 10 скинов<br><span style="font-size:10px;color:#64748b">0 / 10 выбрано</span></div>';
+      } else {
+        const icons = uMyList.slice(0, 5).map(i => iv[i].c || "🔫").join(" ") + (uMyList.length > 5 ? " +" + (uMyList.length - 5) : "");
+        uMyEl.innerHTML =
+          '<div style="font-size:10px;color:#22c55e;font-weight:900">ВЫБРАНО: ' + uMyList.length + ' / 10</div>' +
+          '<div style="font-size:16px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + icons + '</div>' +
+          '<div style="font-size:12px;color:#fbbf24;font-weight:900">' + totalMy + ' G</div>' +
+          '<div onclick="event.stopPropagation();clearUpgSkins()" style="margin-top:3px;font-size:9px;color:#ef4444;text-decoration:underline;cursor:pointer">Очистить</div>';
+      }
+    }
+
+    if (uTarEl) {
+      if (!uTarObj) {
+        uTarEl.innerHTML = '<div style="font-size:11px;color:#94a3b8">2. Выбери желаемый скин</div>';
+      } else {
+        uTarEl.innerHTML =
+          '<div style="font-size:18px">' + (uTarObj.c || "🎯") + '</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">' + uTarObj.n + '</div>' +
+          '<div style="font-size:12px;color:#fbbf24;font-weight:900">' + uTarObj.p + ' G</div>';
+      }
+    }
+
+    let ch = (totalMy > 0 && uTarObj && uTarObj.p > totalMy)
+      ? Math.min(80, Math.max(1, +((totalMy / uTarObj.p) * 80).toFixed(1)))
+      : 0;
+
+    if (uChEl) uChEl.textContent = ch + "%";
+    if (uWheelEl) {
+      const deg = ch * 3.6;
+      uWheelEl.style.background = "conic-gradient(#22c55e 0deg " + deg + "deg, #1e293b " + deg + "deg 360deg)";
+    }
+
+    if (uInvEl) {
+      uInvEl.innerHTML = iv.length
+        ? iv.map((x, k) => {
+            const sel = uMyList.includes(k);
+            return '<div class="item ' + (x.r || "") + '" onclick="toggleUpgSkin(' + k + ')" style="position:relative;' + (sel ? 'border:2px solid #22c55e;box-shadow:0 0 10px rgba(34,197,94,0.35);background:#132a22;' : '') + '">' +
+              (sel ? '<span style="position:absolute;top:4px;right:5px;background:#22c55e;color:#052e16;font-size:9px;font-weight:900;padding:1px 4px;border-radius:5px">✓</span>' : '') +
+              '<div style="font-size:22px">' + (x.c || "🔫") + '</div>' +
+              '<div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + x.n + '</div>' +
+              '<div style="font-size:11px;color:#fbbf24;font-weight:800">' + x.p + ' G</div>' +
+            '</div>';
+          }).join("")
+        : '<div style="grid-column:span 2;color:#64748b;font-size:12px;text-align:center;padding:10px">Инвентарь пуст</div>';
+    }
+
+    if (uGoalsEl && Array.isArray(GOALS)) {
+      uGoalsEl.innerHTML = GOALS.map((gItem, idx) => {
+        const active = uTarObj && uTarObj.n === gItem.n && uTarObj.p === gItem.p;
+        return '<div class="item ' + (gItem.r || "") + '" onclick="uTarObj=GOALS[' + idx + '];drawUpg()" style="' + (active ? 'border:2px solid #fbbf24;box-shadow:0 0 10px rgba(251,191,36,0.35);' : '') + '">' +
+          '<div style="font-size:22px">' + (gItem.c || "🎯") + '</div>' +
+          '<div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + gItem.n + '</div>' +
+          '<div style="font-size:11px;color:#fbbf24;font-weight:800">' + gItem.p + ' G</div>' +
+        '</div>';
+      }).join("");
+    }
+  };
+
+  doUpg = function() {
+    if (uSpin || !uMyList.length || !uTarObj) return;
+    uMyList = uMyList.filter(i => i >= 0 && i < iv.length);
+    if (!uMyList.length) return;
+
+    const totalMy = +uMyList.reduce((sum, i) => sum + Number(iv[i].p || 0), 0).toFixed(2);
+    if (uTarObj.p <= totalMy) {
+      alert("Цель должна быть дороже суммы выбранных скинов (" + totalMy + " G)!");
+      return;
+    }
+
+    const ch = Math.min(80, Math.max(1, +((totalMy / uTarObj.p) * 80).toFixed(1)));
+    uSpin = 1;
+    const ubtn = document.getElementById("ubtn");
+    if (ubtn) ubtn.disabled = true;
+
+    const win = Math.random() * 100 <= ch;
+    const winSector = ch * 3.6;
+    const targetAngle = win
+      ? (2 + Math.random() * Math.max(1, winSector - 4))
+      : (winSector + 4 + Math.random() * Math.max(1, 352 - winSector));
+    const deg = 1440 + targetAngle;
+
+    const ptr = document.getElementById("uPtr");
+    if (ptr) {
+      ptr.style.transition = "none";
+      ptr.style.transform = "translateX(-50%) rotate(0deg)";
+      setTimeout(() => {
+        ptr.style.transition = "transform 3.5s cubic-bezier(0.12, 0.85, 0.2, 1)";
+        ptr.style.transform = "translateX(-50%) rotate(" + deg + "deg)";
+      }, 50);
+    }
+
+    setTimeout(() => {
+      uSpin = 0;
+      if (ubtn) ubtn.disabled = false;
+
+      const sortedDesc = [...uMyList].sort((a, b) => b - a);
+      sortedDesc.forEach(idx => {
+        if (idx >= 0 && idx < iv.length) iv.splice(idx, 1);
+      });
+      uMyList = [];
+      uMyIdx = -1;
+
+      if (win) {
+        iv.unshift({ n: uTarObj.n, r: uTarObj.r, p: uTarObj.p, c: uTarObj.c });
+        if (window.sbSfx && window.sbSfx.upgWin) window.sbSfx.upgWin();
+        sv();
+        if (typeof riv === "function") riv();
+        drawUpg();
+        alert("🎉 УСПЕШНЫЙ АПГРЕЙД! Вы получили: " + uTarObj.n + " (" + uTarObj.p + " G)");
+      } else {
+        if (window.sbSfx && window.sbSfx.upgLose) window.sbSfx.upgLose();
+        sv();
+        if (typeof riv === "function") riv();
+        drawUpg();
+        alert("💥 НЕУДАЧНЫЙ АПГРЕЙД! Выбранные скины сгорели.");
+      }
+    }, 3650);
+  };
+})();
 
