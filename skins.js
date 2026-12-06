@@ -1920,8 +1920,7 @@ if (origOpenCaseArt) {
   };
 }
 (function enableCloudAccountSync() {
-  
-(function enableCloudAccountSync() {
+ (function enableCloudAccountSync() {
   let cloudLoaded = false;
 
   function detectTgUid() {
@@ -1941,8 +1940,7 @@ if (origOpenCaseArt) {
   function applyDetectedUid() {
     const realId = detectTgUid();
     if (!realId) return "";
-    window.MY_UID = realId;
-    try { MY_UID = realId; } catch (e) {}
+    window.SB_REAL_UID = realId;
     localStorage.setItem("sb_uid", realId);
     const idBoxEl = document.getElementById("myIdBox");
     if (idBoxEl) idBoxEl.textContent = realId;
@@ -2007,6 +2005,4 @@ if (origOpenCaseArt) {
   applyDetectedUid();
   setTimeout(pullCloudAccount, 350);
 })();
-
-     
-  
+ 
