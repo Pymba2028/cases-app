@@ -1919,7 +1919,6 @@ if (origOpenCaseArt) {
     setTimeout(applyCustomCaseArt, 20);
   };
 }
-(function enableCloudAccountSync() {
  (function enableCloudAccountSync() {
   let cloudLoaded = false;
 
@@ -2005,4 +2004,4 @@ if (origOpenCaseArt) {
   applyDetectedUid();
   setTimeout(pullCloudAccount, 350);
 })();
-} 
+
