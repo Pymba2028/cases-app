@@ -1858,5 +1858,66 @@ saveMyPublicProfile();
 syncRealOnlineAndFeed();
 setInterval(syncRealOnlineAndFeed, 6000);
 
+const CASE_ART = {
+  division: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gDiv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/><path d="M40 22 L54 28 V40 C54 49 40 57 40 57 C40 57 26 49 26 40 V28 Z" fill="url(#gDiv)" stroke="#fca5a5" stroke-width="1.5"/><path d="M40 26 V52" stroke="#fff" stroke-width="2" opacity="0.7"/></svg>`,
+  valor: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gVal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#1e1b18" stroke="#f59e0b" stroke-width="2.5"/><polygon points="40,21 45,33 58,34 48,42 51,55 40,48 29,55 32,42 22,34 35,33" fill="url(#gVal)" stroke="#fef08a" stroke-width="1.5"/></svg>`,
+  dynasty: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gDyn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#065f46"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#0f2922" stroke="#10b981" stroke-width="2.5"/><path d="M26 48 C26 32, 54 32, 54 24 C54 38, 30 38, 30 52 C38 56, 52 50, 52 44" fill="none" stroke="url(#gDyn)" stroke-width="5" stroke-linecap="round"/><circle cx="51" cy="25" r="3" fill="#fbbf24"/></svg>`,
+  chameleon: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gCha" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#1a162b" stroke="#d946ef" stroke-width="2.5"/><circle cx="40" cy="40" r="15" fill="none" stroke="url(#gCha)" stroke-width="5"/><circle cx="40" cy="40" r="6" fill="#22d3ee"/></svg>`,
+  furious: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gFur" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#dc2626"/><stop offset="60%" stop-color="#f97316"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#261412" stroke="#f97316" stroke-width="2.5"/><path d="M41 21 C49 31, 53 39, 48 49 C45 55, 34 55, 31 48 C28 41, 33 34, 36 31 C35 36, 39 38, 41 34 C42 30, 40 25, 41 21 Z" fill="url(#gFur)"/></svg>`,
+  scorpion: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gSco" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6b21a8"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#1f152b" stroke="#a855f7" stroke-width="2.5"/><path d="M32 48 C26 42, 26 30, 36 26 L42 22 L39 29 C34 32, 34 40, 40 44 L48 44 M44 38 L52 34 M44 49 L52 52" fill="none" stroke="url(#gSco)" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  sharp: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gSha" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#111d2e" stroke="#38bdf8" stroke-width="2.5"/><path d="M26 52 L54 24 M54 52 L26 24" stroke="url(#gSha)" stroke-width="4.5" stroke-linecap="round"/><circle cx="40" cy="38" r="4" fill="#e0f2fe"/></svg>`,
+  revenge: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gRev" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#881337"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#241219" stroke="#f43f5e" stroke-width="2.5"/><path d="M30 38 C30 28, 50 28, 50 38 C50 44, 46 47, 45 52 H35 C34 47, 30 44, 30 38 Z" fill="url(#gRev)"/><circle cx="36" cy="38" r="2.5" fill="#0f172a"/><circle cx="44" cy="38" r="2.5" fill="#0f172a"/></svg>`,
+  origin: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gOri" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#261f12" stroke="#eab308" stroke-width="2.5"/><path d="M24 48 L28 30 L36 38 L40 26 L44 38 L52 30 L56 48 Z" fill="url(#gOri)" stroke="#fef9c3" stroke-width="1.2"/></svg>`,
+  fable: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gFab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#102626" stroke="#14b8a6" stroke-width="2.5"/><polygon points="40,22 52,38 40,56 28,38" fill="url(#gFab)" stroke="#99f6e4" stroke-width="1.5"/></svg>`,
+  rival: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gRiv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3b82f6"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#181828" stroke="url(#gRiv)" stroke-width="2.5"/><path d="M43 22 L30 41 H40 L37 56 L50 37 H40 Z" fill="url(#gRiv)"/></svg>`,
+  empire: `<svg viewBox="0 0 80 80" width="64" height="64"><defs><linearGradient id="gEmp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#9a3412"/></linearGradient></defs><rect x="12" y="16" width="56" height="48" rx="10" fill="#261812" stroke="#fb923c" stroke-width="2.5"/><circle cx="40" cy="40" r="14" fill="none" stroke="url(#gEmp)" stroke-width="3.5"/><polygon points="40,29 47,40 40,51 33,40" fill="#f97316"/></svg>`
+};
+
+function applyCustomCaseArt() {
+  const applyToCard = (el) => {
+    if (!el || !el.textContent) return;
+    const txt = el.textContent.toLowerCase();
+    for (let key in CASE_ART) {
+      if (txt.includes(key)) {
+        const iconBox = el.firstElementChild;
+        if (iconBox && !iconBox.dataset.artDone) {
+          iconBox.innerHTML = CASE_ART[key];
+          iconBox.style.display = "flex";
+          iconBox.style.alignItems = "center";
+          iconBox.style.justifyContent = "center";
+          iconBox.style.margin = "0 auto 4px auto";
+          iconBox.style.filter = "drop-shadow(0 4px 10px rgba(0,0,0,0.45))";
+          iconBox.dataset.artDone = "1";
+        }
+        break;
+      }
+    }
+  };
+
+  document.querySelectorAll("#sbCatWrap .grid > div, #tabHome .grid > div").forEach(applyToCard);
+
+  const cTitle = document.getElementById("cTitle") || document.querySelector("#tabCase h2, #tabCase .title");
+  if (cTitle && cTitle.textContent) {
+    const txt = cTitle.textContent.toLowerCase();
+    for (let key in CASE_ART) {
+      if (txt.includes(key)) {
+        const prev = cTitle.previousElementSibling;
+        if (prev && prev.textContent.trim().length <= 4) {
+          prev.innerHTML = CASE_ART[key];
+        }
+        break;
+      }
+    }
+  }
+}
+
+applyCustomCaseArt();
+const origOpenCaseArt = typeof openCase === "function" ? openCase : null;
+if (origOpenCaseArt) {
+  openCase = function(idx) {
+    origOpenCaseArt(idx);
+    setTimeout(applyCustomCaseArt, 20);
+  };
+}
      
   
