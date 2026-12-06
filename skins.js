@@ -1627,7 +1627,7 @@ async function syncRealOnlineAndFeed() {
     const onData = (await resOn.json()) || {};
     let activeCount = 0;
     for (let uid in onData) {
-      if (now - Number(onData[uid]) < 20000) {
+      if (now - Number(onData[uid]) < 45000) {
         activeCount++;
       } else {
         fetch(DB_URL + "/online/" + uid + ".json", { method: "DELETE" }).catch(() => {});
@@ -1635,9 +1635,10 @@ async function syncRealOnlineAndFeed() {
     }
     if (activeCount < 1) activeCount = 1;
 
-    const onlineEl = Array.from(document.querySelectorAll("div")).find(el => el.textContent && el.textContent.includes("ОНЛАЙН") && el.children.length >= 1 && el.children.length <= 3);
-    if (onlineEl && onlineEl.firstElementChild) {
-      onlineEl.firstElementChild.textContent = String(activeCount);
+    const onlineEl = Array.from(document.querySelectorAll("div")).find(el => el.textContent && el.textContent.includes("ОНЛАЙН") && el.children.length >= 1 && el.children.length <= 4);
+    if (onlineEl) {
+      const numEl = Array.from(onlineEl.querySelectorAll("*")).find(ch => /^\d+$/.test(ch.textContent.trim()));
+      if (numEl) numEl.textContent = String(activeCount);
     }
 
     const resFeed = await fetch(DB_URL + "/globalFeed.json");
@@ -1654,6 +1655,7 @@ async function syncRealOnlineAndFeed() {
 }
 
 function renderLiveFeed30() {
+
   let box = document.getElementById("sbFeedScroll");
   if (!box) {
     const onlineEl = Array.from(document.querySelectorAll("div")).find(el => el.textContent && el.textContent.includes("ОНЛАЙН") && el.parentElement && el.parentElement.children.length >= 2 && el.parentElement.children.length <= 8);
