@@ -2005,4 +2005,4 @@ if (origOpenCaseArt) {
   applyDetectedUid();
   setTimeout(pullCloudAccount, 350);
 })();
- 
+} 
