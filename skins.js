@@ -1592,6 +1592,132 @@ buildCaseCategories();
   `;
   document.head.appendChild(st);
 })();
+let liveFeedList = JSON.parse(localStorage.getItem("sb_live_feed30") || "[]");
+
+function getRealPlayerNick() {
+  try {
+    const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (u) {
+      if (u.first_name) return u.first_name;
+      if (u.username) return "@" + u.username;
+    }
+  } catch (e) {}
+  return "Игрок #" + String(MY_UID).slice(-4);
+}
+
+function initLiveFeed30() {
+  if (!liveFeedList.length && typeof C !== "undefined" && C.length) {
+    for (let k = 0; k < 30; k++) {
+      const cIdx = Math.floor(Math.random() * C.length);
+      const cs = C[cIdx];
+      const it = rollDrop(cs);
+      const fakeId = Math.floor(1000 + Math.random() * 8999);
+      liveFeedList.push({
+        n: it.n,
+        c: it.c,
+        p: it.p,
+        r: it.r,
+        user: "Игрок #" + fakeId,
+        caseName: cs.n,
+        caseIdx: cIdx,
+        time: "Недавно"
+      });
+    }
+    localStorage.setItem("sb_live_feed30", JSON.stringify(liveFeedList));
+  }
+  renderLiveFeed30();
+}
+
+function renderLiveFeed30() {
+  const box = document.getElementById("feed");
+  if (!box) return;
+  box.style.overflowX = "auto";
+  box.style.webkitOverflowScrolling = "touch";
+  box.style.scrollbarWidth = "none";
+  box.style.gap = "6px";
+
+  box.innerHTML = liveFeedList.map((entry, idx) =>
+    '<div onclick="showFeedDetails(' + idx + ')" class="item ' + entry.r + '" style="min-width:86px;width:86px;padding:6px 5px;border-radius:10px;text-align:center;flex-shrink:0;cursor:pointer;transition:transform 0.15s">' +
+      '<div style="font-size:18px;line-height:1.1">' + entry.c + '</div>' +
+      '<div style="font-size:9px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px">' + entry.n + '</div>' +
+      '<div style="font-size:8px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px">' + entry.user + '</div>' +
+    '</div>'
+  ).join("");
+}
+
+pushFeed = function(who, item, cIdx) {
+  if (!item) return;
+  const usedIdx = (typeof cIdx === "number") ? cIdx : (typeof sc === "number" ? sc : 0);
+  const cs = (typeof C !== "undefined" && C[usedIdx]) ? C[usedIdx] : { n: "Неизвестный кейс" };
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const realWho = (!who || who === "Игрок") ? getRealPlayerNick() : who;
+
+  liveFeedList.unshift({
+    n: item.n,
+    c: item.c,
+    p: item.p,
+    r: item.r,
+    user: realWho,
+    caseName: cs.n,
+    caseIdx: usedIdx,
+    time: hh + ":" + mm
+  });
+  if (liveFeedList.length > 30) liveFeedList = liveFeedList.slice(0, 30);
+  try { localStorage.setItem("sb_live_feed30", JSON.stringify(liveFeedList)); } catch (e) {}
+  renderLiveFeed30();
+};
+
+function showFeedDetails(idx) {
+  const entry = liveFeedList[idx];
+  if (!entry) return;
+  const rNames = { r0: "Common", r1: "Uncommon", r2: "Rare", r3: "Epic", r4: "Legendary", r5: "Arcane" };
+
+  let fm = document.getElementById("sbFeedModal");
+  if (!fm) {
+    fm = document.createElement("div");
+    fm.id = "sbFeedModal";
+    fm.style.cssText = "position:fixed;inset:0;background:rgba(9,13,22,0.88);backdrop-filter:blur(6px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px";
+    document.body.appendChild(fm);
+  }
+
+  fm.innerHTML =
+    '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:18px;width:90%;max-width:330px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,0.65)">' +
+      '<div class="item ' + entry.r + '" style="width:110px;height:110px;margin:0 auto 12px auto;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center">' +
+        '<div style="font-size:46px">' + entry.c + '</div>' +
+      '</div>' +
+      '<div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:2px">' + entry.n + '</div>' +
+      '<div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:12px">Редкость: ' + (rNames[entry.r] || "Rare") + ' • ' + entry.p + ' G</div>' +
+
+      '<div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:10px;text-align:left;font-size:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px">' +
+        '<div style="display:flex;justify-content:space-between"><span style="color:#94a3b8">👤 Выбил:</span><b style="color:#fff">' + entry.user + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between"><span style="color:#94a3b8">📦 Кейс:</span><b style="color:#fbbf24">' + entry.caseName + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between"><span style="color:#94a3b8">🕒 Время:</span><b style="color:#cbd5e1">' + entry.time + '</b></div>' +
+      '</div>' +
+
+      '<div style="display:flex;gap:8px">' +
+        '<button onclick="document.getElementById(\'sbFeedModal\').style.display=\'none\'" style="flex:1;background:#1f2636;border:none;color:#94a3b8;padding:11px;border-radius:10px;font-size:12px;font-weight:800">ЗАКРЫТЬ</button>' +
+        '<button onclick="goCaseFromFeed(' + entry.caseIdx + ')" style="flex:1;background:linear-gradient(90deg,#f59e0b,#fb923c);border:none;color:#0f172a;padding:11px;border-radius:10px;font-size:12px;font-weight:900">ОТКРЫТЬ КЕЙС</button>' +
+      '</div>' +
+    '</div>';
+  fm.style.display = "flex";
+}
+
+function goCaseFromFeed(cIdx) {
+  const fm = document.getElementById("sbFeedModal");
+  if (fm) fm.style.display = "none";
+  if (typeof openCase === "function") {
+    openCase(cIdx);
+  } else {
+    sc = cIdx;
+    if (typeof swTab === "function") swTab(0);
+    if (typeof rnd === "function") rnd();
+  }
+}
+
+initLiveFeed30();
+
 
 
 
