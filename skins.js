@@ -1447,4 +1447,37 @@ addG = function() {
   '</div>';
   pm.style.display = "flex";
 };
+function copyMyId(el) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(MY_UID);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = MY_UID;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  } catch (e) {}
+  if (el) {
+    const old = el.innerHTML;
+    el.innerHTML = '<span style="color:#4ade80;font-weight:900">✅ ID ' + MY_UID + ' скопирован!</span>';
+    setTimeout(() => { el.innerHTML = old; }, 1500);
+  }
+}
+
+const origAddG = addG;
+addG = function() {
+  origAddG();
+  const pm = document.getElementById("sbPromoModal");
+  if (!pm) return;
+  const idLine = pm.querySelector("div > div:nth-child(2)");
+  if (idLine) {
+    idLine.style.cursor = "pointer";
+    idLine.setAttribute("onclick", "copyMyId(this)");
+    idLine.innerHTML = 'Твой ID: <b style="color:#fbbf24">' + MY_UID + '</b> <span style="background:#1f2636;border:1px solid #334155;padding:2px 6px;border-radius:6px;font-size:10px;color:#cbd5e1">📋</span>';
+  }
+};
+
 
