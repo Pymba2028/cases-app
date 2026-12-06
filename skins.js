@@ -2033,7 +2033,8 @@ async function processStarsPayment(packId, goldAmt, starsAmt) {
     });
     const data = await res.json();
     if (!data || !data.invoiceUrl) {
-      alert("Не удалось создать счёт на оплату звёздами.");
+            alert("Ответ Telegram: " + (data.tgError || data.error || JSON.stringify(data)));
+
       return;
     }
 
