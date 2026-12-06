@@ -2209,4 +2209,144 @@ openAdminPanel = function() {
   }
   loadStarsHistoryIntoAdmin();
 };
+(function initGameSfx() {
+  let actx = null;
+  function getCtx() {
+    if (!actx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) actx = new Ctx();
+    }
+    if (actx && actx.state === "suspended") actx.resume();
+    return actx;
+  }
+
+  function isMuted() {
+    if (typeof muted !== "undefined" && muted) return true;
+    if (typeof soundOn !== "undefined" && !soundOn) return true;
+    const sndBtn = document.querySelector("[onclick*='snd'], [onclick*='mute'], #sndBtn");
+    if (sndBtn && (sndBtn.textContent.includes("🔇") || sndBtn.classList.contains("muted"))) return true;
+    return false;
+  }
+
+  function tone(freq, type, dur, vol, delay, endFreq) {
+    if (isMuted()) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+    gain.gain.setValueAtTime(vol || 0.12, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur);
+  }
+
+  function noiseBoom(dur) {
+    if (isMuted()) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    const bufSize = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(420, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + dur);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.28, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  }
+
+  window.sbSfx = {
+    gem: function(step) {
+      const base = 520 + Math.min(step || 0, 12) * 38;
+      tone(base, "triangle", 0.14, 0.14, 0, base * 1.25);
+      tone(base * 1.5, "sine", 0.18, 0.08, 0.04);
+    },
+    bomb: function() {
+      noiseBoom(0.55);
+      tone(130, "sawtooth", 0.45, 0.2, 0, 34);
+    },
+    cashout: function() {
+      tone(587, "triangle", 0.14, 0.14, 0);
+      tone(784, "triangle", 0.14, 0.14, 0.08);
+      tone(1046, "sine", 0.28, 0.16, 0.16);
+    },
+    tick: function() {
+      tone(880, "triangle", 0.035, 0.07, 0, 420);
+    },
+    upgWin: function() {
+      tone(523, "triangle", 0.15, 0.15, 0);
+      tone(659, "triangle", 0.15, 0.15, 0.09);
+      tone(784, "triangle", 0.15, 0.15, 0.18);
+      tone(1046, "sine", 0.35, 0.18, 0.27);
+    },
+    upgLose: function() {
+      tone(310, "sawtooth", 0.22, 0.13, 0, 220);
+      tone(220, "sawtooth", 0.32, 0.13, 0.18, 130);
+    }
+  };
+
+  let mineStep = 0;
+  document.addEventListener("click", function(e) {
+    getCtx();
+    const el = e.target.closest("button, div, td");
+    if (!el) return;
+    const txt = (el.textContent || "").trim();
+
+    if (txt.includes("ЗАБРАТЬ") || txt.includes("КЭШАУТ")) {
+      mineStep = 0;
+      window.sbSfx.cashout();
+      return;
+    }
+
+    if (txt.includes("ИГРАТЬ") || txt.includes("СТАРТ") || txt.includes("НОВАЯ ИГРА")) {
+      mineStep = 0;
+    }
+
+    if (txt.includes("АПГРЕЙД") && el.tagName === "BUTTON") {
+      let count = 0;
+      const spinTimer = setInterval(function() {
+        count++;
+        window.sbSfx.tick();
+        if (count > 26) clearInterval(spinTimer);
+      }, 95);
+    }
+  }, true);
+
+  const obs = new MutationObserver(function(muts) {
+    for (const m of muts) {
+      if (m.type === "childList") {
+        m.addedNodes.forEach(function(n) {
+          if (n.nodeType !== 1) return;
+          const t = (n.textContent || "").trim();
+          if (t === "💎" || t === "⭐" || t === "✨") {
+            mineStep++;
+            window.sbSfx.gem(mineStep);
+          } else if (t === "💣" || t === "💥") {
+            mineStep = 0;
+            window.sbSfx.bomb();
+          } else if (t.includes("УСПЕШНЫЙ АПГРЕЙД") || t.includes("ВЫИГРЫШ В АПГРЕЙДЕ")) {
+            window.sbSfx.upgWin();
+          } else if (t.includes("НЕУДАЧНЫЙ АПГРЕЙД") || t.includes("СГОРЕЛ")) {
+            window.sbSfx.upgLose();
+          }
+        });
+      }
+    }
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
 
