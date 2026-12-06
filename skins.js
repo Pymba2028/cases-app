@@ -2004,4 +2004,142 @@ if (origOpenCaseArt) {
   applyDetectedUid();
   setTimeout(pullCloudAccount, 350);
 })();
+const STARS_API_URL = ""; // Сюда вставишь URL своего Cloudflare Worker для createInvoiceLink
+
+const GOLD_PACKS = [
+  { id: "pack_100", gold: 100, stars: 70, label: "Стартовый" },
+  { id: "pack_500", gold: 500, stars: 330, label: "Выгодный" },
+  { id: "pack_1500", gold: 1500, stars: 950, label: "Популярный" },
+  { id: "pack_5000", gold: 5000, stars: 3000, label: "Максимум" }
+];
+
+async function processStarsPayment(packId, goldAmt, starsAmt) {
+  if (!STARS_API_URL) {
+    alert("К оплате: " + goldAmt + " G за " + starsAmt + " ⭐️.\nЧтобы принимать платежи в автоматическом режиме, вставь ссылку Cloudflare Worker в STARS_API_URL.");
+    return;
+  }
+
+  try {
+    const res = await fetch(STARS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        uid: String(window.SB_REAL_UID || MY_UID),
+        packId: packId,
+        gold: Number(goldAmt),
+        stars: Number(starsAmt)
+      })
+    });
+    const data = await res.json();
+    if (!data || !data.invoiceUrl) {
+      alert("Не удалось создать счёт на оплату звёздами.");
+      return;
+    }
+
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openInvoice) {
+      window.Telegram.WebApp.openInvoice(data.invoiceUrl, function(status) {
+        if (status === "paid") {
+          g = +(g + Number(goldAmt)).toFixed(2);
+          sv();
+          if (typeof updOpenBtn === "function") updOpenBtn();
+          const pm = document.getElementById("sbPromoModal");
+          if (pm) pm.style.display = "none";
+          alert("Оплата прошла успешно! Начислено +" + goldAmt + " G");
+        } else if (status === "failed") {
+          alert("Ошибка при оплате звёздами.");
+        }
+      });
+    } else {
+      window.open(data.invoiceUrl, "_blank");
+    }
+  } catch (e) {
+    alert("Ошибка соединения с сервером оплаты.");
+  }
+}
+
+function buyGoldForStars(packIdx) {
+  const pack = GOLD_PACKS[packIdx];
+  if (pack) processStarsPayment(pack.id, pack.gold, pack.stars);
+}
+
+function buyCustomGoldStars() {
+  const inp = document.getElementById("customGoldInp");
+  const goldAmt = Math.floor(Number(inp && inp.value));
+  if (!goldAmt || goldAmt < 10) return alert("Минимальная покупка — 10 G (7 ⭐️)!");
+  const starsAmt = Math.ceil(goldAmt * 0.7);
+  processStarsPayment("custom_" + goldAmt, goldAmt, starsAmt);
+}
+
+function updateCustomStarsPreview() {
+  const inp = document.getElementById("customGoldInp");
+  const btn = document.getElementById("customBuyBtn");
+  if (!inp || !btn) return;
+  const val = Math.floor(Number(inp.value));
+  if (!val || val < 10) {
+    btn.textContent = "КУПИТЬ (от 10 G)";
+  } else {
+    btn.textContent = "КУПИТЬ ЗА " + Math.ceil(val * 0.7) + " ⭐️";
+  }
+}
+
+function openStarsShopModal() {
+  let pm = document.getElementById("sbPromoModal");
+  if (!pm) {
+    pm = document.createElement("div");
+    pm.id = "sbPromoModal";
+    pm.style.cssText = "position:fixed;inset:0;background:rgba(9,13,22,0.90);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px";
+    document.body.appendChild(pm);
+  }
+
+  const curUid = String(window.SB_REAL_UID || MY_UID);
+  const isAdm = typeof ADMIN_IDS !== "undefined" && ADMIN_IDS.includes(Number(curUid));
+
+  const packsHtml = GOLD_PACKS.map((p, i) =>
+    '<div onclick="buyGoldForStars(' + i + ')" style="background:linear-gradient(145deg,#1e293b,#0f172a);border:1px solid #334155;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer">' +
+      '<div style="font-size:10px;color:#94a3b8;font-weight:800">' + p.label + '</div>' +
+      '<div style="font-size:15px;font-weight:900;color:#fbbf24;margin:3px 0">' + p.gold + ' G</div>' +
+      '<div style="background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0f172a;font-size:11px;font-weight:900;padding:4px 6px;border-radius:8px;margin-top:4px">' + p.stars + ' ⭐️</div>' +
+    '</div>'
+  ).join("");
+
+  pm.innerHTML =
+    '<div style="background:#161b26;border:1px solid #334155;border-radius:16px;padding:16px;width:94%;max-width:360px;max-height:88vh;overflow-y:auto;text-align:center">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+        '<span style="font-size:15px;font-weight:900;color:#fff">⭐️ ПОКУПКА ГОЛДЫ</span>' +
+        '<button onclick="document.getElementById(\'sbPromoModal\').style.display=\'none\'" style="background:#1f2636;border:none;color:#fff;width:28px;height:28px;border-radius:8px;font-weight:900">✕</button>' +
+      '</div>' +
+
+      '<div onclick="copyMyId(this)" style="font-size:11px;color:#94a3b8;margin-bottom:10px;cursor:pointer">' +
+        'Твой ID: <b style="color:#fbbf24">' + curUid + '</b> <span style="background:#1f2636;border:1px solid #334155;padding:2px 6px;border-radius:6px;font-size:10px;color:#cbd5e1">📋</span>' +
+      '</div>' +
+
+      '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px">' + packsHtml + '</div>' +
+
+      '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-align:left;margin-bottom:5px">🧮 СВОЯ СУММА (100 G = 70 ⭐️):</div>' +
+      '<div style="display:flex;gap:6px;margin-bottom:12px">' +
+        '<input id="customGoldInp" oninput="updateCustomStarsPreview()" type="number" min="10" placeholder="Кол-во G..." style="flex:1;min-width:0;background:#0f172a;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;font-size:12px">' +
+        '<button id="customBuyBtn" onclick="buyCustomGoldStars()" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);border:none;color:#0f172a;padding:0 12px;border-radius:10px;font-size:11px;font-weight:900;white-space:nowrap">КУПИТЬ (от 10 G)</button>' +
+      '</div>' +
+
+      '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-align:left;margin-bottom:5px">🎁 ПРОМОКОД:</div>' +
+      '<div style="display:flex;gap:6px;margin-bottom:8px">' +
+        '<input id="promoInp" type="text" placeholder="Введите промокод..." style="flex:1;min-width:0;background:#0f172a;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;font-size:12px">' +
+        '<button onclick="usePromoCode(document.getElementById(\'promoInp\').value)" style="background:#22c55e;border:none;color:#0f172a;padding:0 14px;border-radius:10px;font-size:12px;font-weight:900">ОК</button>' +
+      '</div>' +
+
+      (isAdm ? '<button onclick="document.getElementById(\'sbPromoModal\').style.display=\'none\';openAdminPanel()" style="width:100%;margin-top:6px;background:rgba(245,158,11,0.15);border:1px solid #f59e0b;color:#fbbf24;padding:9px;border-radius:10px;font-size:11px;font-weight:900">👑 ОТКРЫТЬ АДМИН-ПАНЕЛЬ</button>' : '') +
+    '</div>';
+  pm.style.display = "flex";
+}
+
+addG = openStarsShopModal;
+
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("button, div, span");
+  if (btn && btn.textContent.trim() === "+") {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openStarsShopModal();
+  }
+}, true);
 
