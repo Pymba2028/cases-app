@@ -1479,5 +1479,77 @@ addG = function() {
     idLine.innerHTML = 'Твой ID: <b style="color:#fbbf24">' + MY_UID + '</b> <span style="background:#1f2636;border:1px solid #334155;padding:2px 6px;border-radius:6px;font-size:10px;color:#cbd5e1">📋</span>';
   }
 };
+const CASE_GROUPS = [
+  { title: "Магазинные кейсы", icon: "🛒", keys: ["division", "valor", "dynasty", "chameleon"] },
+  { title: "Классические сборки", icon: "⚡", keys: ["furious", "scorpion", "sharp", "revenge"] },
+  { title: "Легендарные коллекции", icon: "🔥", keys: ["origin", "fable", "rival", "empire"] }
+];
+
+function toggleCat(idx) {
+  const grid = document.getElementById("catGrid_" + idx);
+  const arr = document.getElementById("catArr_" + idx);
+  if (!grid) return;
+  const hidden = grid.style.display === "none";
+  grid.style.display = hidden ? "grid" : "none";
+  if (arr) arr.textContent = hidden ? "▲" : "▼";
+}
+
+function buildCaseCategories() {
+  const home = document.getElementById("tabHome");
+  if (!home || typeof C === "undefined") return;
+  const oldGrid = home.querySelector(".grid");
+  if (!oldGrid) return;
+
+  const cards = Array.from(oldGrid.children);
+  if (!cards.length) return;
+
+  const used = new Set();
+  const wrap = document.createElement("div");
+  wrap.id = "sbCatWrap";
+
+  CASE_GROUPS.forEach((grp, idx) => {
+    const slice = [];
+    grp.keys.forEach(k => {
+      const foundIdx = cards.findIndex((el, i) => !used.has(i) && el.textContent.toLowerCase().includes(k));
+      if (foundIdx !== -1) {
+        used.add(foundIdx);
+        slice.push(cards[foundIdx]);
+      }
+    });
+    if (!slice.length) return;
+
+    const header = document.createElement("div");
+    header.setAttribute("onclick", "toggleCat(" + idx + ")");
+    header.style.cssText = "display:flex;align-items:center;justify-content:space-between;background:#161b26;border:1px solid #262e40;border-radius:14px;padding:11px 14px;margin:" + (idx === 0 ? "4px" : "14px") + " 0 10px 0;cursor:pointer;user-select:none";
+    header.innerHTML =
+      '<div style="display:flex;align-items:center;gap:9px">' +
+        '<span style="font-size:18px;filter:drop-shadow(0 0 6px rgba(251,191,36,0.4))">' + grp.icon + '</span>' +
+        '<span style="font-size:14px;font-weight:900;color:#fff;letter-spacing:0.2px">' + grp.title + '</span>' +
+      '</div>' +
+      '<div id="catArr_' + idx + '" style="width:26px;height:26px;border-radius:50%;border:1px solid #334155;background:#1f2636;display:flex;align-items:center;justify-content:center;font-size:10px;color:#cbd5e1">▲</div>';
+
+    const subGrid = document.createElement("div");
+    subGrid.id = "catGrid_" + idx;
+    subGrid.className = "grid";
+    slice.forEach(card => subGrid.appendChild(card));
+
+    wrap.appendChild(header);
+    wrap.appendChild(subGrid);
+  });
+
+  const rest = cards.filter((_, i) => !used.has(i));
+  if (rest.length) {
+    const restGrid = document.createElement("div");
+    restGrid.className = "grid";
+    restGrid.style.marginTop = "12px";
+    rest.forEach(card => restGrid.appendChild(card));
+    wrap.appendChild(restGrid);
+  }
+
+  oldGrid.replaceWith(wrap);
+}
+
+buildCaseCategories();
+
 
 
