@@ -1629,12 +1629,24 @@ function initLiveFeed30() {
 }
 
 function renderLiveFeed30() {
-  const box = document.getElementById("feed");
+  let box = document.getElementById("sbFeedScroll");
+  if (!box) {
+    const onlineEl = Array.from(document.querySelectorAll("div")).find(el => el.textContent && el.textContent.includes("ОНЛАЙН") && el.parentElement && el.parentElement.children.length >= 2 && el.parentElement.children.length <= 8);
+    if (onlineEl) {
+      const bar = onlineEl.parentElement;
+      bar.style.display = "flex";
+      bar.style.alignItems = "stretch";
+      bar.style.gap = "6px";
+      box = document.createElement("div");
+      box.id = "sbFeedScroll";
+      box.style.cssText = "display:flex;flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px";
+      while (bar.firstChild && bar.firstChild !== onlineEl) {
+        bar.removeChild(bar.firstChild);
+      }
+      bar.insertBefore(box, onlineEl);
+    }
+  }
   if (!box) return;
-  box.style.overflowX = "auto";
-  box.style.webkitOverflowScrolling = "touch";
-  box.style.scrollbarWidth = "none";
-  box.style.gap = "6px";
 
   box.innerHTML = liveFeedList.map((entry, idx) =>
     '<div onclick="showFeedDetails(' + idx + ')" class="item ' + entry.r + '" style="min-width:86px;width:86px;padding:6px 5px;border-radius:10px;text-align:center;flex-shrink:0;cursor:pointer;transition:transform 0.15s">' +
@@ -1644,6 +1656,7 @@ function renderLiveFeed30() {
     '</div>'
   ).join("");
 }
+
 
 pushFeed = function(who, item, cIdx) {
   if (!item) return;
