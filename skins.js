@@ -1920,30 +1920,45 @@ if (origOpenCaseArt) {
   };
 }
 (function enableCloudAccountSync() {
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      const tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      if (tgUser && tgUser.id) {
-        const realId = String(tgUser.id);
-        window.MY_UID = realId;
-        localStorage.setItem("sb_uid", realId);
-        const idBoxEl = document.getElementById("myIdBox");
-        if (idBoxEl) idBoxEl.textContent = realId;
-      }
-    }
-  } catch (e) {}
-
-  const uid = typeof MY_UID !== "undefined" ? String(MY_UID) : localStorage.getItem("sb_uid");
-  if (!uid || typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) return;
-
+  
+(function enableCloudAccountSync() {
   let cloudLoaded = false;
 
+  function detectTgUid() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        const u = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+        if (u && u.id) return String(u.id);
+      }
+      const hash = window.location.hash || window.location.search || "";
+      const m = hash.match(/user=%7B%22id%22%3A(\d+)/i) || hash.match(/"id":(\d+)/);
+      if (m && m[1]) return String(m[1]);
+    } catch (e) {}
+    return String(typeof MY_UID !== "undefined" ? MY_UID : (localStorage.getItem("sb_uid") || ""));
+  }
+
+  function applyDetectedUid() {
+    const realId = detectTgUid();
+    if (!realId) return "";
+    window.MY_UID = realId;
+    try { MY_UID = realId; } catch (e) {}
+    localStorage.setItem("sb_uid", realId);
+    const idBoxEl = document.getElementById("myIdBox");
+    if (idBoxEl) idBoxEl.textContent = realId;
+    return realId;
+  }
+
   async function pullCloudAccount() {
+    const uid = applyDetectedUid();
+    if (!uid || typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) {
+      cloudLoaded = true;
+      return;
+    }
     try {
       const res = await fetch(DB_URL + "/accounts/" + uid + ".json");
       const acc = await res.json();
-      if (acc && typeof acc === "object") {
+      if (acc && typeof acc === "object" && (typeof acc.g === "number" || Array.isArray(acc.iv))) {
         if (typeof acc.g === "number") g = acc.g;
         if (Array.isArray(acc.iv)) iv = acc.iv;
         if (typeof acc.oc === "number") oc = acc.oc;
@@ -1953,15 +1968,20 @@ if (origOpenCaseArt) {
         const gEl = document.getElementById("g");
         if (gEl) gEl.textContent = g.toFixed(2);
         if (typeof updOpenBtn === "function") updOpenBtn();
+        cloudLoaded = true;
       } else {
+        cloudLoaded = true;
         pushCloudAccount();
       }
-    } catch (e) {}
-    cloudLoaded = true;
+    } catch (e) {
+      cloudLoaded = true;
+    }
   }
 
   function pushCloudAccount() {
     if (!cloudLoaded) return;
+    const uid = applyDetectedUid();
+    if (!uid || typeof DB_URL === "undefined" || !DB_URL.startsWith("http")) return;
     try {
       fetch(DB_URL + "/accounts/" + uid + ".json", {
         method: "PUT",
@@ -1984,7 +2004,9 @@ if (origOpenCaseArt) {
     };
   }
 
-  pullCloudAccount();
+  applyDetectedUid();
+  setTimeout(pullCloudAccount, 350);
 })();
+
      
   
