@@ -1285,8 +1285,8 @@ function finishMulti(sell) {
     if (typeof drawUpg === "function") drawUpg();
   } catch (e) {}
 }
-const ADMIN_IDS = [1232160765];
-const DB_URL = "https://standbuy-24694-default-rtdb.europe-west1.firebasedatabase.app/";
+const ADMIN_IDS = [1232160765, 678334461];
+const DB_URL = "https://standbuy-24694-default-rtdb.europe-west1.firebasedatabase.app";
 
 
 
