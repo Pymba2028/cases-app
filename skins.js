@@ -2117,7 +2117,7 @@ function openStarsShopModal() {
 
       '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px">' + packsHtml + '</div>' +
 
-      '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-align:left;margin-bottom:5px">🧮 СВОЯ СУММА (100 G = 70 ⭐️):</div>' +
+      '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-align:left;margin-bottom:5px">🧮 СВОЯ СУММА (100 G = 100 ⭐️):</div>' +
       '<div style="display:flex;gap:6px;margin-bottom:12px">' +
         '<input id="customGoldInp" oninput="updateCustomStarsPreview()" type="number" min="10" placeholder="Кол-во G..." style="flex:1;min-width:0;background:#0f172a;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;font-size:12px">' +
         '<button id="customBuyBtn" onclick="buyCustomGoldStars()" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);border:none;color:#0f172a;padding:0 12px;border-radius:10px;font-size:11px;font-weight:900;white-space:nowrap">КУПИТЬ (от 10 G)</button>' +
