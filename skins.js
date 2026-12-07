@@ -2511,4 +2511,155 @@ openAdminPanel = function() {
     }, 3650);
   };
 })();
+(function initInAppReferral() {
+  function getMyUid() {
+    if (window.SB_REAL_UID) return String(window.SB_REAL_UID);
+    const saved = localStorage.getItem("sb_uid");
+    if (saved) return String(saved);
+    return typeof MY_UID !== "undefined" ? String(MY_UID) : "";
+  }
+
+  function getInviterFromUrl() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const r = sp.get("ref");
+      if (r && /^\d+$/.test(r)) return r;
+      const startParam = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param;
+      if (startParam && String(startParam).startsWith("ref_")) return String(startParam).replace("ref_", "");
+    } catch (e) {}
+    return "";
+  }
+
+  async function processReferralJoin() {
+    const uid = getMyUid();
+    const inviter = getInviterFromUrl();
+    if (!uid || !inviter || uid === inviter || typeof DB_URL === "undefined") return;
+    if (localStorage.getItem("sb_ref_claimed_" + uid)) return;
+
+    try {
+      const checkRes = await fetch(DB_URL + "/referrals/" + uid + ".json");
+      const existing = await checkRes.json();
+      if (existing && existing.inviter) {
+        localStorage.setItem("sb_ref_claimed_" + uid, "1");
+        return;
+      }
+
+      await fetch(DB_URL + "/referrals/" + uid + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inviter: inviter, time: Date.now() })
+      });
+      localStorage.setItem("sb_ref_claimed_" + uid, "1");
+
+      if (typeof g === "number") {
+        g = +(g + 15).toFixed(2);
+        const gEl = document.getElementById("g");
+        if (gEl) gEl.textContent = g.toFixed(2);
+        if (typeof sv === "function") sv();
+      }
+
+      const invAccRes = await fetch(DB_URL + "/accounts/" + inviter + ".json");
+      const invAcc = (await invAccRes.json()) || {};
+      const newInvG = +((Number(invAcc.g || 0) + 25).toFixed(2));
+      await fetch(DB_URL + "/accounts/" + inviter + "/g.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newInvG)
+      });
+
+      const stRes = await fetch(DB_URL + "/ref_stats/" + inviter + ".json");
+      const st = (await stRes.json()) || { count: 0, earned: 0 };
+      await fetch(DB_URL + "/ref_stats/" + inviter + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          count: Number(st.count || 0) + 1,
+          earned: +((Number(st.earned || 0) + 25).toFixed(2))
+        })
+      });
+
+      alert("🎁 Вы перешли по ссылке друга и получили +15 G!");
+    } catch (e) {}
+  }
+
+  window.copyMyRefLink = function() {
+    const uid = getMyUid();
+    const link = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(() => alert("✅ Реферальная ссылка скопирована!\n" + link));
+    } else {
+      prompt("Скопируйте вашу реферальную ссылку:", link);
+    }
+  };
+
+  window.shareMyRefLink = function() {
+    const uid = getMyUid();
+    const link = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+    const text = encodeURIComponent("🎁 Залетай в StandBuy — кейсы, сапёр и апгрейды в стиле Standoff 2! Забирай бонус +15 G по моей ссылке:");
+    const shareUrl = "https://t." + "me/share/url?url=" + encodeURIComponent(link) + "&text=" + text;
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, "_blank");
+    }
+  };
+
+  async function renderRefBlockInProfile() {
+    const uid = getMyUid();
+    const idEl = document.getElementById("idBox");
+    if (!idEl || !uid) return;
+    const container = idEl.closest(".card, div[style*='background']") || idEl.parentElement;
+    if (!container || document.getElementById("sbRefCard")) return;
+
+    const refLink = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+    const card = document.createElement("div");
+    card.id = "sbRefCard";
+    card.style.cssText = "margin-top:12px;background:linear-gradient(135deg,rgba(34,197,94,0.12),rgba(15,23,42,0.9));border:1px solid rgba(34,197,94,0.35);border-radius:14px;padding:12px;text-align:left";
+    card.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+        '<span style="font-size:12px;font-weight:900;color:#22c55e">🤝 ПАРТНЁРСКАЯ ПРОГРАММА</span>' +
+        '<span style="font-size:10px;background:rgba(34,197,94,0.2);color:#4ade80;padding:2px 7px;border-radius:6px;font-weight:800">+25 G + 15%</span>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#cbd5e1;line-height:1.35;margin-bottom:8px">Приглашай друзей: друг получит <b>+15 G</b>, а ты — <b>+25 G</b> сразу и <b>15%</b> с каждой его покупки!</div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:8px">' +
+        '<div style="flex:1;background:#0f172a;border:1px solid #1e293b;border-radius:9px;padding:6px 8px;text-align:center">' +
+          '<div style="font-size:9px;color:#94a3b8">ДРУЗЕЙ</div>' +
+          '<div id="sbRefCount" style="font-size:14px;font-weight:900;color:#fff">0</div>' +
+        '</div>' +
+        '<div style="flex:1;background:#0f172a;border:1px solid #1e293b;border-radius:9px;padding:6px 8px;text-align:center">' +
+          '<div style="font-size:9px;color:#94a3b8">ЗАРАБОТАНО</div>' +
+          '<div id="sbRefEarned" style="font-size:14px;font-weight:900;color:#fbbf24">0 G</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:6px 8px;font-size:10px;color:#38bdf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px">' + refLink + '</div>' +
+      '<div style="display:flex;gap:6px">' +
+        '<button onclick="copyMyRefLink()" style="flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer">📋 Копировать</button>' +
+        '<button onclick="shareMyRefLink()" style="flex:1;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;color:#052e16;padding:8px;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer">📤 Пригласить</button>' +
+      '</div>';
+
+    container.parentElement.insertBefore(card, container.nextSibling);
+
+    if (typeof DB_URL !== "undefined") {
+      try {
+        const res = await fetch(DB_URL + "/ref_stats/" + uid + ".json");
+        const st = await res.json();
+        if (st) {
+          const cEl = document.getElementById("sbRefCount");
+          const eEl = document.getElementById("sbRefEarned");
+          if (cEl) cEl.textContent = Number(st.count || 0);
+          if (eEl) eEl.textContent = Number(st.earned || 0) + " G";
+        }
+      } catch (e) {}
+    }
+  }
+
+  setTimeout(() => {
+    processReferralJoin();
+    renderRefBlockInProfile();
+  }, 1400);
+
+  document.addEventListener("click", () => {
+    setTimeout(renderRefBlockInProfile, 60);
+  }, true);
+})();
 
