@@ -2623,9 +2623,9 @@ openAdminPanel = function() {
     card.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
         '<span style="font-size:12px;font-weight:900;color:#22c55e">🤝 ПАРТНЁРСКАЯ ПРОГРАММА</span>' +
-        '<span style="font-size:10px;background:rgba(34,197,94,0.22);color:#4ade80;padding:2px 7px;border-radius:6px;font-weight:800">+25 G + 15%</span>' +
+        '<span style="font-size:10px;background:rgba(34,197,94,0.22);color:#4ade80;padding:2px 7px;border-radius:6px;font-weight:800">+25 G + 10%</span>' +
       '</div>' +
-      '<div style="font-size:11px;color:#cbd5e1;line-height:1.35;margin-bottom:8px">Приглашай друзей: друг получит <b>+15 G</b>, а ты — <b>+25 G</b> сразу и <b>15%</b> с каждой его покупки!</div>' +
+      '<div style="font-size:11px;color:#cbd5e1;line-height:1.35;margin-bottom:8px">Приглашай друзей: друг получит <b>+15 G</b>, а ты — <b>+25 G</b> сразу и <b>10%</b> с каждой его покупки!</div>' +
       '<div style="display:flex;gap:8px;margin-bottom:8px">' +
         '<div style="flex:1;background:#0f172a;border:1px solid #1e293b;border-radius:9px;padding:6px 8px;text-align:center">' +
           '<div style="font-size:9px;color:#94a3b8">ДРУЗЕЙ</div>' +
