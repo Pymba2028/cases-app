@@ -2660,7 +2660,6 @@ openAdminPanel = function() {
 
   setInterval(renderRefBlockInProfile, 800);
 
-  }
 
   setTimeout(() => {
     processReferralJoin();
