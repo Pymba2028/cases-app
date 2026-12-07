@@ -2067,8 +2067,8 @@ function buyGoldForStars(packIdx) {
 function buyCustomGoldStars() {
   const inp = document.getElementById("customGoldInp");
   const goldAmt = Math.floor(Number(inp && inp.value));
-  if (!goldAmt || goldAmt < 10) return alert("Минимальная покупка — 10 G (7 ⭐️)!");
-  const starsAmt = Math.ceil(goldAmt * 0.7);
+  if (!goldAmt || goldAmt < 10) return alert("Минимальная покупка — 10 G (8 ⭐️)!");
+  const starsAmt = Math.ceil(goldAmt * 1.0);
   processStarsPayment("custom_" + goldAmt, goldAmt, starsAmt);
 }
 
@@ -2080,7 +2080,7 @@ function updateCustomStarsPreview() {
   if (!val || val < 10) {
     btn.textContent = "КУПИТЬ (от 10 G)";
   } else {
-    btn.textContent = "КУПИТЬ ЗА " + Math.ceil(val * 0.7) + " ⭐️";
+    btn.textContent = "КУПИТЬ ЗА " + Math.ceil(val * 1.0) + " ⭐️";
   }
 }
 
