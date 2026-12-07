@@ -2008,10 +2008,10 @@ const STARS_API_URL = "https://white-lake-f833.aomg03537.workers.dev";
 
 
 const GOLD_PACKS = [
-  { id: "pack_100", gold: 100, stars: 70, label: "Стартовый" },
-  { id: "pack_500", gold: 500, stars: 330, label: "Выгодный" },
-  { id: "pack_1500", gold: 1500, stars: 950, label: "Популярный" },
-  { id: "pack_5000", gold: 5000, stars: 3000, label: "Максимум" }
+  { id: "pack_100", gold: 100, stars: 100, label: "Стартовый" },
+  { id: "pack_500", gold: 500, stars: 450, label: "Выгодный" },
+  { id: "pack_1500", gold: 1500, stars: 1400, label: "Популярный" },
+  { id: "pack_5000", gold: 5000, stars: 4500, label: "Максимум" }
 ];
 
 async function processStarsPayment(packId, goldAmt, starsAmt) {
