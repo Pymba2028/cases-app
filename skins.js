@@ -2603,15 +2603,13 @@ openAdminPanel = function() {
       window.open(shareUrl, "_blank");
     }
   };
-
-  async function renderRefBlockInProfile() {
+     async function renderRefBlockInProfile() {
     const uid = getMyUid();
-    const idEl = document.getElementById("idBox");
-    if (!idEl || !uid) return;
-    const container = idEl.closest(".card, div[style*='background']") || idEl.parentElement;
-    if (!container || document.getElementById("sbRefCard")) return;
+    const pInvEl = document.getElementById("pInv");
+    if (!pInvEl || !uid || document.getElementById("sbRefCard")) return;
+    const invTitle = pInvEl.previousElementSibling || pInvEl;
 
-    const refLink = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+      const refLink = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
     const card = document.createElement("div");
     card.id = "sbRefCard";
     card.style.cssText = "margin-top:12px;background:linear-gradient(135deg,rgba(34,197,94,0.12),rgba(15,23,42,0.9));border:1px solid rgba(34,197,94,0.35);border-radius:14px;padding:12px;text-align:left";
@@ -2637,7 +2635,8 @@ openAdminPanel = function() {
         '<button onclick="shareMyRefLink()" style="flex:1;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;color:#052e16;padding:8px;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer">📤 Пригласить</button>' +
       '</div>';
 
-    container.parentElement.insertBefore(card, container.nextSibling);
+        invTitle.parentElement.insertBefore(card, invTitle);
+
 
     if (typeof DB_URL !== "undefined") {
       try {
