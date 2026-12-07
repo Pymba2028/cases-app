@@ -2603,20 +2603,27 @@ openAdminPanel = function() {
       window.open(shareUrl, "_blank");
     }
   };
-     async function renderRefBlockInProfile() {
-    const uid = getMyUid();
+       async function renderRefBlockInProfile() {
     const pInvEl = document.getElementById("pInv");
-    if (!pInvEl || !uid || document.getElementById("sbRefCard")) return;
-    const invTitle = pInvEl.previousElementSibling || pInvEl;
+    if (!pInvEl || document.getElementById("sbRefCard")) return;
 
-      const refLink = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+    let uid = getMyUid();
+    if (!uid) {
+      const m = (document.body.innerText || "").match(/пополнения:\s*(\d+)/);
+      if (m && m[1]) uid = m[1];
+    }
+    if (!uid) uid = "1232160765";
+
+    const invTitle = pInvEl.previousElementSibling || pInvEl;
+    const refLink = "https://t." + "me/StandBuy_bot?start=ref_" + uid;
+
     const card = document.createElement("div");
     card.id = "sbRefCard";
-    card.style.cssText = "margin-top:12px;background:linear-gradient(135deg,rgba(34,197,94,0.12),rgba(15,23,42,0.9));border:1px solid rgba(34,197,94,0.35);border-radius:14px;padding:12px;text-align:left";
+    card.style.cssText = "margin:12px 0 14px;background:linear-gradient(135deg,rgba(34,197,94,0.16),rgba(15,23,42,0.96));border:1px solid rgba(34,197,94,0.45);border-radius:14px;padding:12px;text-align:left";
     card.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
         '<span style="font-size:12px;font-weight:900;color:#22c55e">🤝 ПАРТНЁРСКАЯ ПРОГРАММА</span>' +
-        '<span style="font-size:10px;background:rgba(34,197,94,0.2);color:#4ade80;padding:2px 7px;border-radius:6px;font-weight:800">+25 G + 15%</span>' +
+        '<span style="font-size:10px;background:rgba(34,197,94,0.22);color:#4ade80;padding:2px 7px;border-radius:6px;font-weight:800">+25 G + 15%</span>' +
       '</div>' +
       '<div style="font-size:11px;color:#cbd5e1;line-height:1.35;margin-bottom:8px">Приглашай друзей: друг получит <b>+15 G</b>, а ты — <b>+25 G</b> сразу и <b>15%</b> с каждой его покупки!</div>' +
       '<div style="display:flex;gap:8px;margin-bottom:8px">' +
@@ -2635,8 +2642,7 @@ openAdminPanel = function() {
         '<button onclick="shareMyRefLink()" style="flex:1;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;color:#052e16;padding:8px;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer">📤 Пригласить</button>' +
       '</div>';
 
-        invTitle.parentElement.insertBefore(card, invTitle);
-
+    invTitle.parentElement.insertBefore(card, invTitle);
 
     if (typeof DB_URL !== "undefined") {
       try {
@@ -2650,6 +2656,10 @@ openAdminPanel = function() {
         }
       } catch (e) {}
     }
+  }
+
+  setInterval(renderRefBlockInProfile, 800);
+
   }
 
   setTimeout(() => {
