@@ -2752,7 +2752,8 @@ openAdminPanel = function() {
     const pInvEl = document.getElementById("pInv");
     if (!pInvEl || !Array.isArray(iv) || !iv.length) return;
     const sorted = getSortedIndices();
-    pInvEl.innerHTML = sorted.map(({ item: x, idx: k }) =>
+        pInvEl.innerHTML = sorted.filter(({ item: x }) => x && x.n).map(({ item: x, idx: k }) =>
+
       '<div class="item ' + (x.r || "") + '">' +
         '<div style="font-size:12px;font-weight:800;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (x.c || "") + ' ' + x.n + '</div>' +
         '<button onclick="sell(' + k + ')" style="width:100%;padding:7px 6px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fbbf24;font-size:11px;font-weight:800;cursor:pointer">Продать ' + x.p + ' G</button>' +
