@@ -2849,26 +2849,42 @@ openAdminPanel = function() {
     { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 22 }
   ];
 
+    const sampleCase = Array.isArray(C) && C[0] ? C[0] : {};
+  const dropKey = Array.isArray(sampleCase.items) ? "items" : (Array.isArray(sampleCase.skins) ? "skins" : (Array.isArray(sampleCase.drops) ? "drops" : "d"));
+  const nameKey = "name" in sampleCase ? "name" : "n";
+  const priceKey = "price" in sampleCase ? "price" : "p";
+  const iconKey = "icon" in sampleCase ? "icon" : "c";
+
+  const namelessDrops = [
+    { n: "Nameless Fragment", name: "Nameless Fragment", r: "r6", p: 950, price: 950, c: "🔶", icon: "🔶", w: 72, chance: 72 },
+    { n: 'Charm "V2"', name: 'Charm "V2"', r: "r6", p: 11886, price: 11886, c: "💠", icon: "💠", w: 10, chance: 10 },
+    { n: 'Charm "Black Spot"', name: 'Charm "Black Spot"', r: "r6", p: 12990, price: 12990, c: "💀", icon: "💀", w: 8, chance: 8 },
+    { n: 'Charm "Ochpochmak"', name: 'Charm "Ochpochmak"', r: "r6", p: 16000, price: 16000, c: "🔺", icon: "🔺", w: 5, chance: 5 },
+    { n: 'G22 "Relic"', name: 'G22 "Relic"', r: "r6", p: 27777, price: 27777, c: "🔫", icon: "🔫", w: 3, chance: 3 },
+    { n: 'AWM "Sport V2"', name: 'AWM "Sport V2"', r: "r6", p: 69998, price: 69998, c: "🎯", icon: "🎯", w: 1.5, chance: 1.5 },
+    { n: 'Butterfly "Twilight"', name: 'Butterfly "Twilight"', r: "r6", p: 290000, price: 290000, c: "🦋", icon: "🦋", w: 0.5, chance: 0.5 }
+  ];
+
   if (Array.isArray(C) && !C.some(x => x.id === "nameless_case")) {
-    C.unshift({
+    const newCase = {
       id: "nameless_case",
       n: "NAMELESS CASE",
+      name: "NAMELESS CASE",
       p: 1000,
+      price: 1000,
       c: "🔶",
-      col: "#f59e0b",
-      cat: "nameless",
-      d: [
-        { n: "Nameless Fragment", r: "r6", p: 950, c: "🔶", w: 72 },
-        { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 10 },
-        { n: 'Charm "Black Spot"', r: "r6", p: 12990, c: "💀", w: 8 },
-        { n: 'Charm "Ochpochmak"', r: "r6", p: 16000, c: "🔺", w: 5 },
-        { n: 'G22 "Relic"', r: "r6", p: 27777, c: "🔫", w: 3 },
-        { n: 'AWM "Sport V2"', r: "r6", p: 69998, c: "🎯", w: 1.5 },
-        { n: 'Butterfly "Twilight"', r: "r6", p: 290000, c: "🦋", w: 0.5 }
-      ]
-    });
+      icon: "🔶",
+      col: "#f59e0b"
+    };
+    newCase[dropKey] = namelessDrops;
+    C.unshift(newCase);
+
+    if (typeof CASE_GROUPS !== "undefined" && Array.isArray(CASE_GROUPS) && CASE_GROUPS[0] && Array.isArray(CASE_GROUPS[0].ids)) {
+      if (!CASE_GROUPS[0].ids.includes("nameless_case")) CASE_GROUPS[0].ids.unshift("nameless_case");
+    }
     if (typeof renderCases === "function") renderCases();
   }
+
 
   if (Array.isArray(GOALS)) {
     NAMELESS_POOL.forEach(item => {
