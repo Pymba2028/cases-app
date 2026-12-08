@@ -2959,14 +2959,26 @@ openAdminPanel = function() {
           '</div>' +
           '<div style="background:linear-gradient(90deg,#facc15,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
 
-            banner.onclick = function() {
+                  banner.onclick = function() {
           const idx = C.findIndex(x => x && x.n === "NAMELESS CASE");
           if (idx < 0) return;
           sc = idx;
           if (typeof rnd === "function") rnd();
+          const sampleCard = Array.from(document.querySelectorAll('[onclick]')).find(
+            el => /Division Case|Valor Case|Dynasty Case|Chameleon Case/i.test(el.textContent || "")
+          );
+          if (sampleCard) {
+            const attr = sampleCard.getAttribute("onclick") || "";
+            const m = attr.match(/([a-zA-Z0-9_$]+)\s*\(\s*\d+\s*\)/);
+            if (m && typeof window[m[1]] === "function") {
+              window[m[1]](idx);
+              return;
+            }
+          }
           const csEl = document.getElementById("cs");
-          if (csEl) csEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (csEl) csEl.style.display = "block";
         };
+  
 
 
         targetHeading.parentElement.insertBefore(banner, targetHeading.nextSibling);
