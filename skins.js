@@ -2780,4 +2780,53 @@ openAdminPanel = function() {
 
   setInterval(ensureSortBars, 900);
 })();
+(function initSellAllInventory() {
+  window.sellAllSkinsNow = function() {
+    if (!Array.isArray(iv) || !iv.length) return;
+    const count = iv.length;
+    const total = +iv.reduce((sum, item) => sum + Number(item.p || 0), 0).toFixed(2);
+    if (!confirm("💰 Точно продать все скины (" + count + " шт.) на сумму " + total + " G?")) return;
+
+    iv.length = 0;
+    if (typeof g === "number") {
+      g = +(g + total).toFixed(2);
+      const gEl = document.getElementById("g");
+      if (gEl) gEl.textContent = g.toFixed(2);
+    }
+    if (window.sbSfx && window.sbSfx.cashout) window.sbSfx.cashout();
+    if (typeof sv === "function") sv();
+    if (typeof riv === "function") riv();
+    if (typeof openProf === "function") openProf();
+    if (typeof drawUpg === "function") drawUpg();
+    updateSellAllBtn();
+  };
+
+  function updateSellAllBtn() {
+    const pInvEl = document.getElementById("pInv");
+    if (!pInvEl) return;
+
+    let wrap = document.getElementById("sbSellAllWrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "sbSellAllWrap";
+      wrap.style.cssText = "margin:0 0 10px";
+      pInvEl.parentElement.insertBefore(wrap, pInvEl);
+    }
+
+    if (!Array.isArray(iv) || !iv.length) {
+      wrap.style.display = "none";
+      return;
+    }
+
+    const count = iv.length;
+    const total = +iv.reduce((sum, item) => sum + Number(item.p || 0), 0).toFixed(2);
+    wrap.style.display = "block";
+    wrap.innerHTML =
+      '<button onclick="sellAllSkinsNow()" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(239,68,68,0.45);background:linear-gradient(90deg,rgba(239,68,68,0.2),rgba(185,28,28,0.25));color:#fca5a5;font-size:11px;font-weight:900;cursor:pointer;letter-spacing:0.3px">' +
+        '💰 ПРОДАТЬ ВСЕ СКИНЫ (' + count + ' шт. — ' + total + ' G)' +
+      '</button>';
+  }
+
+  setInterval(updateSellAllBtn, 700);
+})();
 
