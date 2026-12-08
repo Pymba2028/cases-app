@@ -2959,16 +2959,15 @@ openAdminPanel = function() {
           '</div>' +
           '<div style="background:linear-gradient(90deg,#facc15,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
 
-                        banner.onclick = function() {
+            banner.onclick = function() {
           const idx = C.findIndex(x => x && x.n === "NAMELESS CASE");
           if (idx < 0) return;
-          const all = Array.from(document.querySelectorAll('[onclick*="(' + idx + ')"]'));
-          const inGroups = all.filter(el => !el.closest('#live, .live, .feed, #feed') && !/ID игрока|Время/i.test(el.textContent || ""));
-          const target = inGroups[inGroups.length - 1] || all[all.length - 1];
-          if (target) target.click();
+          sc = idx;
+          if (typeof rnd === "function") rnd();
+          const csEl = document.getElementById("cs");
+          if (csEl) csEl.scrollIntoView({ behavior: "smooth", block: "start" });
         };
-    
-    
+
 
         targetHeading.parentElement.insertBefore(banner, targetHeading.nextSibling);
       }
