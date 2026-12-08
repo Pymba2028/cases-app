@@ -2431,7 +2431,8 @@ openAdminPanel = function() {
     if (uInvEl) {
       uInvEl.innerHTML = iv.length
         ? iv.map((x, k) => {
-            const sel = uMyList.includes(k);
+            const sel = uMyList.includes(k);         if (!x || !x.n) return "";
+
             return '<div class="item ' + (x.r || "") + '" onclick="toggleUpgSkin(' + k + ')" style="position:relative;' + (sel ? 'border:2px solid #22c55e;box-shadow:0 0 10px rgba(34,197,94,0.35);background:#132a22;' : '') + '">' +
               (sel ? '<span style="position:absolute;top:4px;right:5px;background:#22c55e;color:#052e16;font-size:9px;font-weight:900;padding:1px 4px;border-radius:5px">✓</span>' : '') +
               '<div style="font-size:22px">' + (x.c || "🔫") + '</div>' +
@@ -2881,12 +2882,19 @@ openAdminPanel = function() {
     }));
   }
 
-  if (!document.getElementById("sbNamelessGoldCss")) {
+    if (!document.getElementById("sbNamelessGoldCss")) {
     const st = document.createElement("style");
     st.id = "sbNamelessGoldCss";
     st.textContent =
-      ".sb-nl-gold{border:1.5px solid #fbbf24 !important;background:linear-gradient(135deg,rgba(245,158,11,0.28),rgba(120,53,15,0.45)) !important;box-shadow:0 0 14px rgba(251,191,36,0.3) !important;}" +
-      ".sb-nl-gold-txt{color:#fde047 !important;text-shadow:0 0 8px rgba(250,204,21,0.5) !important;}";
+      ".item.sb-nl-gold, .loot-card.sb-nl-gold, .ri.sb-nl-gold, .sb-nl-gold {" +
+        "border: 1.5px solid #facc15 !important;" +
+        "background: linear-gradient(135deg, rgba(250,204,21,0.42) 0%, rgba(202,138,4,0.34) 55%, rgba(113,63,18,0.65) 100%) !important;" +
+        "box-shadow: 0 0 18px rgba(250,204,21,0.38), inset 0 0 12px rgba(254,240,138,0.18) !important;" +
+      "}" +
+      ".sb-nl-gold-txt {" +
+        "color: #fef08a !important;" +
+        "text-shadow: 0 0 10px rgba(250,204,21,0.75) !important;" +
+      "}";
     document.head.appendChild(st);
   }
 
@@ -2900,38 +2908,59 @@ openAdminPanel = function() {
   }
 
   function highlightNamelessAndShowCase() {
-    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div").forEach(el => {
-      if (el.dataset.nlChecked) return;
+    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(el => {
       if (isNamelessItemName(el.textContent)) {
+        el.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
         el.classList.add("sb-nl-gold");
-        const firstDiv = el.querySelector("div");
-        if (firstDiv) firstDiv.classList.add("sb-nl-gold-txt");
+        el.querySelectorAll("div, span").forEach(ch => {
+          if (isNamelessItemName(ch.textContent)) ch.classList.add("sb-nl-gold-txt");
+        });
       }
-      el.dataset.nlChecked = "1";
     });
 
-    const csEl = document.getElementById("cs");
-    if (csEl && !document.getElementById("sbNamelessMainBanner") && namelessCaseIdx >= 0) {
-      const banner = document.createElement("div");
-      banner.id = "sbNamelessMainBanner";
-      banner.style.cssText = "grid-column:1/-1;margin:0 0 10px;background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(15,23,42,0.96));border:1.5px solid #fbbf24;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 0 18px rgba(245,158,11,0.25)";
-      banner.innerHTML =
-        '<div style="display:flex;align-items:center;gap:12px">' +
-          '<div style="width:48px;height:48px;border-radius:12px;background:rgba(245,158,11,0.2);border:1.5px solid #fbbf24;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 12px rgba(251,191,36,0.4)">🔶</div>' +
-          '<div style="text-align:left">' +
-            '<div style="font-size:13px;font-weight:900;color:#fde047;letter-spacing:0.4px">NAMELESS CASE</div>' +
-            '<div style="font-size:11px;color:#cbd5e1;margin-top:2px">Выбей <b>Nameless Fragment</b> (7500 G) и скрафти нож!</div>' +
+    document.querySelectorAll("div, h1, h2, h3").forEach(el => {
+      if (el.children.length === 0 && /^NAMELESS CASE$/i.test((el.textContent || "").trim())) {
+        el.classList.add("sb-nl-gold-txt");
+        const box = el.parentElement;
+        if (box && !box.dataset.nlCaseBox) {
+          box.dataset.nlCaseBox = "1";
+          box.style.background = "linear-gradient(135deg, rgba(250,204,21,0.38), rgba(161,98,7,0.45), rgba(15,23,42,0.92))";
+          box.style.border = "1.5px solid #facc15";
+          box.style.boxShadow = "0 0 22px rgba(250,204,21,0.35)";
+          box.style.borderRadius = "16px";
+        }
+      }
+    });
+        if (!document.getElementById("sbNamelessMainBanner") && namelessCaseIdx >= 0) {
+      const headings = Array.from(document.querySelectorAll("div, h2, h3, span")).filter(
+        el => el.children.length === 0 && /ВЫБЕРИТЕ КЕЙС/i.test(el.textContent || "")
+      );
+      const targetHeading = headings[0];
+      if (targetHeading && targetHeading.parentElement) {
+        const banner = document.createElement("div");
+        banner.id = "sbNamelessMainBanner";
+        banner.style.cssText = "margin:10px 0 12px;background:linear-gradient(135deg,rgba(250,204,21,0.28),rgba(15,23,42,0.96));border:1.5px solid #facc15;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 0 18px rgba(250,204,21,0.35)";
+        banner.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px">' +
+            '<div style="width:48px;height:48px;border-radius:12px;background:rgba(250,204,21,0.22);border:1.5px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 12px rgba(250,204,21,0.45)">🟡</div>' +
+            '<div style="text-align:left">' +
+              '<div style="font-size:13px;font-weight:900;color:#fef08a;letter-spacing:0.4px">NAMELESS CASE</div>' +
+              '<div style="font-size:11px;color:#e2e8f0;margin-top:2px">Выбей золотой <b>Nameless Fragment</b> (7500 G) и скрафти нож!</div>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div style="background:linear-gradient(90deg,#f59e0b,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
+          '<div style="background:linear-gradient(90deg,#facc15,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
 
-      banner.onclick = function() {
-        if (typeof selCase === "function") selCase(namelessCaseIdx);
-        else if (typeof openCase === "function") openCase(namelessCaseIdx);
-      };
-      csEl.parentElement.insertBefore(banner, csEl);
+        banner.onclick = function() {
+          if (typeof selCase === "function") selCase(namelessCaseIdx);
+          else if (typeof openCase === "function") openCase(namelessCaseIdx);
+        };
+        targetHeading.parentElement.insertBefore(banner, targetHeading.nextSibling);
+      }
     }
+
   }
+
+      
 
   setInterval(highlightNamelessAndShowCase, 500);
 
