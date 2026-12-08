@@ -2959,10 +2959,18 @@ openAdminPanel = function() {
           '</div>' +
           '<div style="background:linear-gradient(90deg,#facc15,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
 
-        banner.onclick = function() {
-          if (typeof selCase === "function") selCase(namelessCaseIdx);
-          else if (typeof openCase === "function") openCase(namelessCaseIdx);
+                banner.onclick = function() {
+          const idx = C.findIndex(x => x && x.n === "NAMELESS CASE");
+          if (idx < 0) return;
+          if (typeof op === "function") return op(idx);
+          if (typeof openC === "function") return openC(idx);
+          if (typeof selCase === "function") return selCase(idx);
+          if (typeof openCase === "function") return openCase(idx);
+          if (typeof showCase === "function") return showCase(idx);
+          const card = document.querySelector('[onclick*="(' + idx + ')"]');
+          if (card) card.click();
         };
+
         targetHeading.parentElement.insertBefore(banner, targetHeading.nextSibling);
       }
     }
