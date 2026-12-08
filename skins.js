@@ -2555,7 +2555,7 @@ openAdminPanel = function() {
         g = +(g + 15).toFixed(2);
         const gEl = document.getElementById("g");
         if (gEl) gEl.textContent = g.toFixed(2);
-        if (typeof sv === "function") sv();
+                  if (typeof sv === "function") sv();
       }
 
       const invAccRes = await fetch(DB_URL + "/accounts/" + inviter + ".json");
@@ -2581,6 +2581,8 @@ openAdminPanel = function() {
       alert("🎁 Вы перешли по ссылке друга и получили +15 G!");
     } catch (e) {}
   }
+
+
 
   window.copyMyRefLink = function() {
     const uid = getMyUid();
@@ -2849,38 +2851,34 @@ openAdminPanel = function() {
     { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 22 }
   ];
 
-    const sampleCase = Array.isArray(C) && C[0] ? C[0] : {};
-  const dropKey = Array.isArray(sampleCase.items) ? "items" : (Array.isArray(sampleCase.skins) ? "skins" : (Array.isArray(sampleCase.drops) ? "drops" : "d"));
-  const nameKey = "name" in sampleCase ? "name" : "n";
-  const priceKey = "price" in sampleCase ? "price" : "p";
-  const iconKey = "icon" in sampleCase ? "icon" : "c";
-
   const namelessDrops = [
-    { n: "Nameless Fragment", name: "Nameless Fragment", r: "r6", p: 950, price: 950, c: "🔶", icon: "🔶", w: 72, chance: 72 },
-    { n: 'Charm "V2"', name: 'Charm "V2"', r: "r6", p: 11886, price: 11886, c: "💠", icon: "💠", w: 10, chance: 10 },
-    { n: 'Charm "Black Spot"', name: 'Charm "Black Spot"', r: "r6", p: 12990, price: 12990, c: "💀", icon: "💀", w: 8, chance: 8 },
-    { n: 'Charm "Ochpochmak"', name: 'Charm "Ochpochmak"', r: "r6", p: 16000, price: 16000, c: "🔺", icon: "🔺", w: 5, chance: 5 },
-    { n: 'G22 "Relic"', name: 'G22 "Relic"', r: "r6", p: 27777, price: 27777, c: "🔫", icon: "🔫", w: 3, chance: 3 },
-    { n: 'AWM "Sport V2"', name: 'AWM "Sport V2"', r: "r6", p: 69998, price: 69998, c: "🎯", icon: "🎯", w: 1.5, chance: 1.5 },
-    { n: 'Butterfly "Twilight"', name: 'Butterfly "Twilight"', r: "r6", p: 290000, price: 290000, c: "🦋", icon: "🦋", w: 0.5, chance: 0.5 }
+    { n: "Nameless Fragment", r: "rare", p: 950, c: "🔶" },
+    { n: 'Charm "V2"', r: "epic", p: 11886, c: "💠" },
+    { n: 'Charm "Black Spot"', r: "epic", p: 12990, c: "💀" },
+    { n: 'Charm "Ochpochmak"', r: "legendary", p: 16000, c: "🔺" },
+    { n: 'G22 "Relic"', r: "legendary", p: 27777, c: "🔫" },
+    { n: 'AWM "Sport V2"', r: "arcane", p: 69998, c: "🎯" },
+    { n: 'Butterfly "Twilight"', r: "arcane", p: 290000, c: "🦋" }
   ];
 
-    if (Array.isArray(C) && !C.some(x => x.id === "nameless_case")) {
-    const newCase = {
+  if (Array.isArray(C) && !C.some(x => x.n === "NAMELESS CASE")) {
+    const newIdx = C.length;
+    C.push({
       id: "nameless_case",
       n: "NAMELESS CASE",
       p: 1000,
       c: "🔶",
       col: "#f59e0b",
       i: namelessDrops
-    };
-    C.unshift(newCase);
-    if (typeof CASE_GROUPS !== "undefined" && Array.isArray(CASE_GROUPS) && CASE_GROUPS[0] && Array.isArray(CASE_GROUPS[0].ids)) {
-      if (!CASE_GROUPS[0].ids.includes("nameless_case")) CASE_GROUPS[0].ids.unshift("nameless_case");
+    });
+    if (typeof CASE_GROUPS !== "undefined" && Array.isArray(CASE_GROUPS) && CASE_GROUPS[0]) {
+      if (Array.isArray(CASE_GROUPS[0].idx)) CASE_GROUPS[0].idx.unshift(newIdx);
+      if (Array.isArray(CASE_GROUPS[0].ids)) CASE_GROUPS[0].ids.unshift("nameless_case");
+      if (Array.isArray(CASE_GROUPS[0].cases)) CASE_GROUPS[0].cases.unshift(newIdx);
     }
     if (typeof renderCases === "function") renderCases();
+    if (typeof drawCases === "function") drawCases();
   }
-
 
 
   if (Array.isArray(GOALS)) {
