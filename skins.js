@@ -2829,4 +2829,135 @@ openAdminPanel = function() {
 
   setInterval(updateSellAllBtn, 700);
 })();
+(function initNamelessCraftSystem() {
+  const NAMELESS_POOL = [
+    { n: 'Butterfly "Twilight"', r: "r6", p: 290000, c: "🦋", w: 1 },
+    { n: 'Karambit "Gold"', r: "r6", p: 145000, c: "🔪", w: 2 },
+    { n: 'AWM "Treasure Hunter"', r: "r6", p: 118990, c: "🎯", w: 3 },
+    { n: 'Sting "Mimicry"', r: "r6", p: 110000, c: "🗡️", w: 3 },
+    { n: 'Dual Daggers "Harmony"', r: "r6", p: 79960.99, c: "⚔️", w: 4 },
+    { n: 'AWM "Sport V2"', r: "r6", p: 69998, c: "🎯", w: 5 },
+    { n: 'Flash "Solar"', r: "r6", p: 69000, c: "🧨", w: 5 },
+    { n: 'Desert Eagle "Aureate"', r: "r6", p: 67999, c: "🔫", w: 6 },
+    { n: 'MAC10 "Ruby Shadow"', r: "r6", p: 66133.33, c: "🔫", w: 6 },
+    { n: 'USP "Genesis"', r: "r6", p: 51997, c: "🔫", w: 8 },
+    { n: 'Mallard "PRO Gold"', r: "r6", p: 44200, c: "🔫", w: 10 },
+    { n: 'FN FAL "Leather"', r: "r6", p: 34496, c: "🔫", w: 12 },
+    { n: 'G22 "Relic"', r: "r6", p: 27777, c: "🔫", w: 15 },
+    { n: 'Charm "Ochpochmak"', r: "r6", p: 16000, c: "🔺", w: 18 },
+    { n: 'Charm "Black Spot"', r: "r6", p: 12990, c: "💀", w: 20 },
+    { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 22 }
+  ];
+
+  if (Array.isArray(C) && !C.some(x => x.id === "nameless_case")) {
+    C.unshift({
+      id: "nameless_case",
+      n: "NAMELESS CASE",
+      p: 1000,
+      c: "🔶",
+      col: "#f59e0b",
+      cat: "nameless",
+      d: [
+        { n: "Nameless Fragment", r: "r6", p: 950, c: "🔶", w: 72 },
+        { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 10 },
+        { n: 'Charm "Black Spot"', r: "r6", p: 12990, c: "💀", w: 8 },
+        { n: 'Charm "Ochpochmak"', r: "r6", p: 16000, c: "🔺", w: 5 },
+        { n: 'G22 "Relic"', r: "r6", p: 27777, c: "🔫", w: 3 },
+        { n: 'AWM "Sport V2"', r: "r6", p: 69998, c: "🎯", w: 1.5 },
+        { n: 'Butterfly "Twilight"', r: "r6", p: 290000, c: "🦋", w: 0.5 }
+      ]
+    });
+    if (typeof renderCases === "function") renderCases();
+  }
+
+  if (Array.isArray(GOALS)) {
+    NAMELESS_POOL.forEach(item => {
+      if (!GOALS.some(g => g.n === item.n)) {
+        GOALS.unshift({ n: item.n, r: item.r, p: item.p, c: item.c });
+      }
+    });
+  }
+
+  function getFragmentIndices() {
+    if (!Array.isArray(iv)) return [];
+    const list = [];
+    iv.forEach((item, idx) => {
+      if (item && String(item.n).toLowerCase().includes("nameless fragment")) list.push(idx);
+    });
+    return list;
+  }
+
+  function pickWeightedNameless() {
+    const totalW = NAMELESS_POOL.reduce((s, x) => s + x.w, 0);
+    let rnd = Math.random() * totalW;
+    for (const item of NAMELESS_POOL) {
+      rnd -= item.w;
+      if (rnd <= 0) return item;
+    }
+    return NAMELESS_POOL[NAMELESS_POOL.length - 1];
+  }
+
+  window.craftNamelessSkin = function() {
+    const frags = getFragmentIndices();
+    if (frags.length < 10) {
+      alert("🔶 Нужно ровно 10 Nameless Fragment!\nСейчас у вас: " + frags.length + " / 10.\nВыбивайте фрагменты в NAMELESS CASE!");
+      return;
+    }
+
+    const toRemove = frags.slice(0, 10).sort((a, b) => b - a);
+    toRemove.forEach(idx => iv.splice(idx, 1));
+
+    const reward = pickWeightedNameless();
+    iv.unshift({ n: reward.n, r: reward.r, p: reward.p, c: reward.c });
+
+    if (window.sbSfx && window.sbSfx.upgWin) window.sbSfx.upgWin();
+    if (typeof sv === "function") sv();
+    if (typeof riv === "function") riv();
+    if (typeof openProf === "function") openProf();
+    if (typeof drawUpg === "function") drawUpg();
+    updateNamelessCraftCard();
+
+    alert("🔶 NAMELESS КРАФТ УСПЕШЕН!\nВы объединили 10 фрагментов и получили:\n" + reward.c + " " + reward.n + " (" + reward.p + " G)!");
+  };
+
+  function updateNamelessCraftCard() {
+    const pInvEl = document.getElementById("pInv");
+    if (!pInvEl) return;
+
+    let card = document.getElementById("sbNamelessCraftCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "sbNamelessCraftCard";
+      card.style.cssText = "margin:0 0 12px;background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(120,53,15,0.28));border:1px solid rgba(251,191,36,0.5);border-radius:14px;padding:12px;text-align:left";
+      const refCard = document.getElementById("sbRefCard");
+      if (refCard && refCard.nextSibling) {
+        pInvEl.parentElement.insertBefore(card, refCard.nextSibling);
+      } else {
+        pInvEl.parentElement.insertBefore(card, pInvEl);
+      }
+    }
+
+    const count = getFragmentIndices().length;
+    const pct = Math.min(100, Math.round((count / 10) * 100));
+    const ready = count >= 10;
+
+    card.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+        '<span style="font-size:12px;font-weight:900;color:#fbbf24">🔶 NAMELESS КРАФТ</span>' +
+        '<span style="font-size:11px;font-weight:900;color:' + (ready ? '#22c55e' : '#fcd34d') + '">' + count + ' / 10 фрагментов</span>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#e2e8f0;line-height:1.35;margin-bottom:8px">Собери <b>10 Nameless Fragment</b> из кейса и скрафти случайный предмет из <b>Nameless коллекции</b> (до 290 000 G)!</div>' +
+      '<div style="width:100%;height:7px;background:#0f172a;border-radius:99px;overflow:hidden;margin-bottom:9px;border:1px solid #334155">' +
+        '<div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width 0.3s"></div>' +
+      '</div>' +
+      '<button onclick="craftNamelessSkin()" style="width:100%;padding:9px;border-radius:10px;border:none;font-size:11px;font-weight:900;cursor:pointer;' +
+        (ready
+          ? 'background:linear-gradient(90deg,#f59e0b,#eab308);color:#1e1b4b;box-shadow:0 0 14px rgba(245,158,11,0.45);'
+          : 'background:#1e293b;color:#94a3b8;border:1px solid #334155;') + '">' +
+        (ready ? '⚡ СКРАФТИТЬ NAMELESS СКИН (10 ФРАГМЕНТОВ)' : '🔶 СОБЕРИ ЕЩЁ ' + (10 - count) + ' ФРАГМЕНТ(ОВ)') +
+      '</button>';
+  }
+
+  setInterval(updateNamelessCraftCard, 700);
+})();
 
