@@ -2825,7 +2825,8 @@ openAdminPanel = function() {
     }
 
     const count = iv.length;
-    const total = +iv.reduce((sum, item) => sum + Number(item.p || 0), 0).toFixed(2);
+        const total = +iv.reduce((sum, item) => sum + Number((item && item.p) || 0), 0).toFixed(2);
+
     wrap.style.display = "block";
     wrap.innerHTML =
       '<button onclick="sellAllSkinsNow()" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(239,68,68,0.45);background:linear-gradient(90deg,rgba(239,68,68,0.2),rgba(185,28,28,0.25));color:#fca5a5;font-size:11px;font-weight:900;cursor:pointer;letter-spacing:0.3px">' +
@@ -2837,22 +2838,23 @@ openAdminPanel = function() {
 })();
 (function initNamelessCraftSystem() {
   const NAMELESS_POOL = [
-    { n: 'Butterfly "Twilight"', r: "r6", p: 290000, c: "🦋", w: 1 },
-    { n: 'Karambit "Gold"', r: "r6", p: 145000, c: "🔪", w: 2 },
-    { n: 'AWM "Treasure Hunter"', r: "r6", p: 118990, c: "🎯", w: 3 },
-    { n: 'Sting "Mimicry"', r: "r6", p: 110000, c: "🗡️", w: 3 },
-    { n: 'Dual Daggers "Harmony"', r: "r6", p: 79960.99, c: "⚔️", w: 4 },
-    { n: 'AWM "Sport V2"', r: "r6", p: 69998, c: "🎯", w: 5 },
-    { n: 'Flash "Solar"', r: "r6", p: 69000, c: "🧨", w: 5 },
-    { n: 'Desert Eagle "Aureate"', r: "r6", p: 67999, c: "🔫", w: 6 },
-    { n: 'MAC10 "Ruby Shadow"', r: "r6", p: 66133.33, c: "🔫", w: 6 },
-    { n: 'USP "Genesis"', r: "r6", p: 51997, c: "🔫", w: 8 },
-    { n: 'Mallard "PRO Gold"', r: "r6", p: 44200, c: "🔫", w: 10 },
-    { n: 'FN FAL "Leather"', r: "r6", p: 34496, c: "🔫", w: 12 },
-    { n: 'G22 "Relic"', r: "r6", p: 27777, c: "🔫", w: 15 },
-    { n: 'Charm "Ochpochmak"', r: "r6", p: 16000, c: "🔺", w: 18 },
-    { n: 'Charm "Black Spot"', r: "r6", p: 12990, c: "💀", w: 20 },
-    { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 22 }
+      { n: 'Butterfly "Twilight"', r: "r5", p: 290000, c: "🦋", w: 1 },
+    { n: 'Karambit "Gold"', r: "r5", p: 145000, c: "🔪", w: 2 },
+    { n: 'AWM "Treasure Hunter"', r: "r5", p: 118990, c: "🎯", w: 3 },
+    { n: 'Sting "Mimicry"', r: "r5", p: 110000, c: "🗡️", w: 3 },
+    { n: 'Dual Daggers "Harmony"', r: "r5", p: 79960.99, c: "⚔️", w: 4 },
+    { n: 'AWM "Sport V2"', r: "r5", p: 69998, c: "🎯", w: 5 },
+    { n: 'Flash "Solar"', r: "r5", p: 69000, c: "🧨", w: 5 },
+    { n: 'Desert Eagle "Aureate"', r: "r5", p: 67999, c: "🔫", w: 6 },
+    { n: 'MAC10 "Ruby Shadow"', r: "r5", p: 66133.33, c: "🔫", w: 6 },
+    { n: 'USP "Genesis"', r: "r5", p: 51997, c: "🔫", w: 8 },
+    { n: 'Mallard "PRO Gold"', r: "r5", p: 44200, c: "🔫", w: 10 },
+    { n: 'FN FAL "Leather"', r: "r5", p: 34496, c: "🔫", w: 12 },
+    { n: 'G22 "Relic"', r: "r5", p: 27777, c: "🔫", w: 15 },
+    { n: 'Charm "Ochpochmak"', r: "r5", p: 16000, c: "🔺", w: 18 },
+    { n: 'Charm "Black Spot"', r: "r5", p: 12990, c: "💀", w: 20 },
+    { n: 'Charm "V2"', r: "r5", p: 11886, c: "💠", w: 22 }
+
   ];
 
       const namelessDrops = [
