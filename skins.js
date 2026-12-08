@@ -2959,15 +2959,15 @@ openAdminPanel = function() {
           '</div>' +
           '<div style="background:linear-gradient(90deg,#facc15,#eab308);color:#1e1b4b;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap">350 G</div>';
 
-                    banner.onclick = function() {
+                        banner.onclick = function() {
           const idx = C.findIndex(x => x && x.n === "NAMELESS CASE");
           if (idx < 0) return;
-          const fn = window.op || window.openC || window.selCase || window.openCase || window.showCase || window.viewCase;
-          if (typeof fn === "function") return fn(idx);
-          const cards = Array.from(document.querySelectorAll('[onclick*="(' + idx + ')"]'));
-          const caseCard = cards.find(el => /NAMELESS/i.test(el.textContent || "")) || cards[cards.length - 1];
-          if (caseCard) caseCard.click();
+          const all = Array.from(document.querySelectorAll('[onclick*="(' + idx + ')"]'));
+          const inGroups = all.filter(el => !el.closest('#live, .live, .feed, #feed') && !/ID игрока|Время/i.test(el.textContent || ""));
+          const target = inGroups[inGroups.length - 1] || all[all.length - 1];
+          if (target) target.click();
         };
+    
     
 
         targetHeading.parentElement.insertBefore(banner, targetHeading.nextSibling);
