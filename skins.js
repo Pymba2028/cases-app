@@ -3027,7 +3027,7 @@ openAdminPanel = function() {
     return NAMELESS_POOL[NAMELESS_POOL.length - 1];
   }
 
-  window.craftNamelessSkin = function() {
+    window.craftNamelessSkin = function() {
     const frags = getFragmentIndices();
     if (frags.length < 10) {
       alert("🔶 Нужно ровно 10 Nameless Fragment!\nСейчас у вас: " + frags.length + " / 10.\nВыбивайте фрагменты в NAMELESS CASE!");
@@ -3040,15 +3040,91 @@ openAdminPanel = function() {
     const reward = pickWeightedNameless();
     iv.unshift({ n: reward.n, r: reward.r, p: reward.p, c: reward.c });
 
-    if (window.sbSfx && window.sbSfx.upgWin) window.sbSfx.upgWin();
     if (typeof sv === "function") sv();
     if (typeof riv === "function") riv();
     if (typeof openProf === "function") openProf();
     if (typeof drawUpg === "function") drawUpg();
     updateNamelessCraftCard();
 
-    alert("🔶 NAMELESS КРАФТ УСПЕШЕН!\nВы объединили 10 фрагментов и получили:\n" + reward.c + " " + reward.n + " (" + reward.p + " G)!");
+    const oldModal = document.getElementById("sbNamelessRollModal");
+    if (oldModal) oldModal.remove();
+
+    const WIN_INDEX = 32;
+    const TOTAL_SLOTS = 42;
+    const SLOT_W = 116;
+    const GAP = 8;
+    const STEP = SLOT_W + GAP;
+
+    const slots = [];
+    for (let i = 0; i < TOTAL_SLOTS; i++) {
+      if (i === WIN_INDEX) {
+        slots.push(reward);
+      } else {
+        slots.push(NAMELESS_POOL[Math.floor(Math.random() * NAMELESS_POOL.length)]);
+      }
+    }
+
+    const modal = document.createElement("div");
+    modal.id = "sbNamelessRollModal";
+    modal.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)";
+
+    const slotsHtml = slots.map(it =>
+      '<div style="flex:0 0 ' + SLOT_W + 'px;height:122px;border-radius:14px;border:1.5px solid #facc15;background:linear-gradient(135deg,rgba(250,204,21,0.34),rgba(113,63,18,0.68));box-shadow:0 0 14px rgba(250,204,21,0.28);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center">' +
+        '<div style="font-size:30px;margin-bottom:6px">' + it.c + '</div>' +
+        '<div style="font-size:10px;font-weight:900;color:#fef08a;line-height:1.2;max-height:24px;overflow:hidden">' + it.n + '</div>' +
+        '<div style="font-size:10px;font-weight:800;color:#fde047;margin-top:4px">' + it.p + ' G</div>' +
+      '</div>'
+    ).join("");
+
+    modal.innerHTML =
+      '<div style="width:100%;max-width:420px;background:linear-gradient(180deg,#1e1b18,#0f172a);border:2px solid #facc15;border-radius:20px;padding:18px 14px;box-shadow:0 0 36px rgba(250,204,21,0.4);text-align:center">' +
+        '<div style="font-size:15px;font-weight:900;color:#fef08a;letter-spacing:0.6px;margin-bottom:4px">🔶 NAMELESS КРАФТ</div>' +
+        '<div id="sbNlRollSub" style="font-size:11px;color:#cbd5e1;margin-bottom:14px">Объединяем 10 фрагментов...</div>' +
+        '<div style="position:relative;width:100%;height:134px;overflow:hidden;border-radius:14px;background:#090d16;border:1px solid rgba(250,204,21,0.45);margin-bottom:14px">' +
+          '<div style="position:absolute;top:0;bottom:0;left:50%;width:3px;background:#facc15;transform:translateX(-50%);z-index:10;box-shadow:0 0 12px #facc15"></div>' +
+          '<div id="sbNlTrack" style="display:flex;gap:' + GAP + 'px;padding:6px 0;transform:translateX(0px);will-change:transform">' + slotsHtml + '</div>' +
+        '</div>' +
+        '<div id="sbNlWinBox" style="display:none;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(250,204,21,0.16);border:1px solid #facc15">' +
+          '<div style="font-size:11px;color:#fde047;font-weight:800">ВЫПАЛ ПРЕДМЕТ ИЗ NAMELESS КОЛЛЕКЦИИ:</div>' +
+          '<div style="font-size:15px;color:#fff;font-weight:900;margin-top:4px">' + reward.c + ' ' + reward.n + '</div>' +
+          '<div style="font-size:13px;color:#facc15;font-weight:900;margin-top:2px">' + reward.p + ' G</div>' +
+        '</div>' +
+        '<button id="sbNlCloseBtn" disabled style="width:100%;padding:11px;border-radius:12px;border:none;background:#334155;color:#94a3b8;font-size:12px;font-weight:900;cursor:not-allowed">⏳ ИДЁТ КРАФТ...</button>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    const track = document.getElementById("sbNlTrack");
+    const boxW = track.parentElement.offsetWidth || 340;
+    const jitter = Math.floor((Math.random() - 0.5) * 36);
+    const targetX = -(WIN_INDEX * STEP + SLOT_W / 2 - boxW / 2 + jitter);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        track.style.transition = "transform 4.4s cubic-bezier(0.12, 0.85, 0.18, 1)";
+        track.style.transform = "translateX(" + targetX + "px)";
+      });
+    });
+
+    setTimeout(() => {
+      if (window.sbSfx && window.sbSfx.upgWin) window.sbSfx.upgWin();
+      const sub = document.getElementById("sbNlRollSub");
+      const winBox = document.getElementById("sbNlWinBox");
+      const btn = document.getElementById("sbNlCloseBtn");
+      if (sub) sub.textContent = "✨ Крафт успешно завершён!";
+      if (winBox) winBox.style.display = "block";
+      if (btn) {
+        btn.disabled = false;
+        btn.style.background = "linear-gradient(90deg,#facc15,#eab308)";
+        btn.style.color = "#1e1b4b";
+        btn.style.cursor = "pointer";
+        btn.style.boxShadow = "0 0 16px rgba(250,204,21,0.45)";
+        btn.textContent = "🎉 ЗАБРАТЬ В ИНВЕНТАРЬ";
+        btn.onclick = () => modal.remove();
+      }
+    }, 4500);
   };
+
 
   function updateNamelessCraftCard() {
     const pInvEl = document.getElementById("pInv");
