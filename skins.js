@@ -147,7 +147,7 @@ const C = [
 ];
 
 
-let g = +(localStorage.getItem("sb_g") ?? 500);
+let g = +(localStorage.getItem("sb_g") ?? 0);
 let iv = JSON.parse(localStorage.getItem("sb_iv") || "[]");
 let oc = +(localStorage.getItem("sb_oc") || 0);
 let sc = 0, sp = 0, wi = null;
@@ -159,7 +159,7 @@ function sv() {
   document.getElementById("g").textContent = g;
 }
 
-function addG() { g += 500; sv(); }
+function addG() { g += 0; sv(); }
 
 function openProf() {
   document.getElementById("pGold").textContent = g + " G";
