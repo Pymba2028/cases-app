@@ -2670,4 +2670,114 @@ openAdminPanel = function() {
     setTimeout(renderRefBlockInProfile, 60);
   }, true);
 })();
+(function initInventorySort() {
+  let sortMode = "default"; // default | price_desc | price_asc | rarity
+  const RARITY_ORDER = { r6: 6, r5: 5, r4: 4, r3: 3, r2: 2, r1: 1, r0: 0 };
+
+  function getSortedIndices() {
+    if (!Array.isArray(iv)) return [];
+    const list = iv.map((item, idx) => ({ item, idx }));
+    if (sortMode === "price_desc") {
+      list.sort((a, b) => Number(b.item.p || 0) - Number(a.item.p || 0));
+    } else if (sortMode === "price_asc") {
+      list.sort((a, b) => Number(a.item.p || 0) - Number(b.item.p || 0));
+    } else if (sortMode === "rarity") {
+      list.sort((a, b) => {
+        const ra = RARITY_ORDER[a.item.r] ?? 0;
+        const rb = RARITY_ORDER[b.item.r] ?? 0;
+        return rb !== ra ? rb - ra : Number(b.item.p || 0) - Number(a.item.p || 0);
+      });
+    }
+    return list;
+  }
+
+  window.setInvSortMode = function(mode) {
+    sortMode = mode;
+    updateSortButtons();
+    if (typeof riv === "function") riv();
+    if (typeof drawUpg === "function") drawUpg();
+  };
+
+  function updateSortButtons() {
+    document.querySelectorAll(".sb-sort-btn").forEach(btn => {
+      const active = btn.getAttribute("data-sort") === sortMode;
+      btn.style.background = active ? "linear-gradient(90deg,#f59e0b,#eab308)" : "#1e293b";
+      btn.style.color = active ? "#1e1b4b" : "#cbd5e1";
+      btn.style.borderColor = active ? "#fbbf24" : "#334155";
+    });
+  }
+
+  function buildSortBarHtml() {
+    const btns = [
+      { id: "default", label: "🕒 Новые" },
+      { id: "price_desc", label: "💎 Дорогие" },
+      { id: "price_asc", label: "📉 Дешёвые" },
+      { id: "rarity", label: "✨ Редкость" }
+    ];
+    return '<div class="sb-sort-bar" style="display:flex;gap:5px;margin:8px 0 10px;flex-wrap:wrap">' +
+      btns.map(b =>
+        '<button class="sb-sort-btn" data-sort="' + b.id + '" onclick="setInvSortMode(\'' + b.id + '\')" style="flex:1;min-width:68px;padding:6px 4px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:10px;font-weight:800;cursor:pointer">' + b.label + '</button>'
+      ).join("") +
+    '</div>';
+  }
+
+  function ensureSortBars() {
+    const pInvEl = document.getElementById("pInv");
+    if (pInvEl && !document.getElementById("sbProfSortBar")) {
+      const wrap = document.createElement("div");
+      wrap.id = "sbProfSortBar";
+      wrap.innerHTML = buildSortBarHtml();
+      pInvEl.parentElement.insertBefore(wrap, pInvEl);
+      updateSortButtons();
+    }
+    const uInvEl = document.getElementById("uInv");
+    if (uInvEl && !document.getElementById("sbUpgSortBar")) {
+      const wrap = document.createElement("div");
+      wrap.id = "sbUpgSortBar";
+      wrap.innerHTML = buildSortBarHtml();
+      uInvEl.parentElement.insertBefore(wrap, uInvEl);
+      updateSortButtons();
+    }
+  }
+
+  const origRiv = typeof riv === "function" ? riv : null;
+  riv = function() {
+    if (origRiv) origRiv();
+    const pInvEl = document.getElementById("pInv");
+    if (!pInvEl || !Array.isArray(iv) || !iv.length) return;
+    const sorted = getSortedIndices();
+    pInvEl.innerHTML = sorted.map(({ item: x, idx: k }) =>
+      '<div class="item ' + (x.r || "") + '">' +
+        '<div style="font-size:12px;font-weight:800;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (x.c || "") + ' ' + x.n + '</div>' +
+        '<button onclick="sell(' + k + ')" style="width:100%;padding:7px 6px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fbbf24;font-size:11px;font-weight:800;cursor:pointer">Продать ' + x.p + ' G</button>' +
+      '</div>'
+    ).join("");
+  };
+
+  const origOpenProf = typeof openProf === "function" ? openProf : null;
+  openProf = function() {
+    if (origOpenProf) origOpenProf();
+    ensureSortBars();
+    riv();
+  };
+
+  const origDrawUpg = typeof drawUpg === "function" ? drawUpg : null;
+  drawUpg = function() {
+    if (origDrawUpg) origDrawUpg();
+    const uInvEl = document.getElementById("uInv");
+    if (!uInvEl || !Array.isArray(iv) || !iv.length) return;
+    const sorted = getSortedIndices();
+    const cards = Array.from(uInvEl.children);
+    if (cards.length === sorted.length && sortMode !== "default") {
+      const byOrigIdx = {};
+      cards.forEach((el, i) => { byOrigIdx[i] = el; });
+      uInvEl.innerHTML = "";
+      sorted.forEach(({ idx }) => {
+        if (byOrigIdx[idx]) uInvEl.appendChild(byOrigIdx[idx]);
+      });
+    }
+  };
+
+  setInterval(ensureSortBars, 900);
+})();
 
