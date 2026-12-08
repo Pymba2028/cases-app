@@ -669,19 +669,22 @@ function spin() {
 function riv() {
   document.getElementById("cnt").textContent = iv.length;
   document.getElementById("iv").innerHTML = iv.length
-    ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + fmtName(x) + '<button class="sbtn" onclick="sell(' + k + ')">Продать ' + x.p + ' G</button></div>').join("")
+        ? iv.filter(Boolean).map((x, k) => '<div class="item ' + x.r + '"><div class="ic">' + x.c + '</div><div class="nm">' + fmtName(x) + '</div><div class="pr">' + x.p + ' G</div><button class="sb" onclick="sell(' + k + ')">Продать</button></div>').join("")
+
     : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:15px">Пусто</div>';
 }
 
 function openProf() {
   swTab(3);
-  let worth = +iv.reduce((s, x) => s + x.p, 0).toFixed(2);
+    let worth = +iv.filter(Boolean).reduce((s, x) => s + x.p, 0).toFixed(2);
+
   document.getElementById("pGold").textContent = g + " G";
   document.getElementById("pCases").textContent = oc;
   document.getElementById("pSkins").textContent = iv.length;
   document.getElementById("pWorth").textContent = worth + " G";
   document.getElementById("pInv").innerHTML = iv.length
-    ? iv.map((x, k) => '<div class="item ' + x.r + '">' + x.c + ' ' + fmtName(x) + '<button class="sbtn" onclick="sell(' + k + ');openProf()">Продать ' + x.p + ' G</button></div>').join("")
+        ? iv.filter(Boolean).map((x, k) => '<div class="item ' + x.r + '"><div class="ic">' + x.c + '</div><div class="nm">' + fmtName(x) + '</div><div class="pr">' + x.p + ' G</div><button class="sb" onclick="sell(' + k + ')">Продать</button></div>').join("")
+
     : '<div style="grid-column:span 2;text-align:center;color:#64748b;padding:20px">Инвентарь пуст</div>';
 }
 
@@ -2929,6 +2932,12 @@ openAdminPanel = function() {
 
   setInterval(highlightNamelessAndShowCase, 500);
 
+  if (Array.isArray(iv)) {
+    for (let k = iv.length - 1; k >= 0; k--) {
+      if (!iv[k] || !iv[k].n) iv.splice(k, 1);
+    }
+    if (typeof sv === "function") sv();
+  }
 
 
 
