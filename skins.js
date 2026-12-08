@@ -626,7 +626,8 @@ function pk(a) {
 }
 
 function fmtName(x) {
-  if (x.st || x.n.startsWith("ST ")) {
+    if (!x || !x.n) return ""; if (x.st || String(x.n).startsWith("ST ")) {
+
     let clean = x.n.replace(/^ST\s+/, "");
     return '<span style="background:#f59e0b;color:#000;font-size:9px;font-weight:900;padding:1px 4px;border-radius:3px;margin-right:3px">ST</span>' + clean;
   }
@@ -2851,26 +2852,26 @@ openAdminPanel = function() {
     { n: 'Charm "V2"', r: "r6", p: 11886, c: "💠", w: 22 }
   ];
 
-  const namelessDrops = [
-    { n: "Nameless Fragment", r: "rare", p: 950, c: "🔶" },
-    { n: 'Charm "V2"', r: "epic", p: 11886, c: "💠" },
-    { n: 'Charm "Black Spot"', r: "epic", p: 12990, c: "💀" },
-    { n: 'Charm "Ochpochmak"', r: "legendary", p: 16000, c: "🔺" },
-    { n: 'G22 "Relic"', r: "legendary", p: 27777, c: "🔫" },
-    { n: 'AWM "Sport V2"', r: "arcane", p: 69998, c: "🎯" },
-    { n: 'Butterfly "Twilight"', r: "arcane", p: 290000, c: "🦋" }
+    const namelessDrops = [
+    { n: 'P350 "Savannah"', r: "r0", p: 45, c: "🔫" },
+    { n: 'G22 "Scale"', r: "r0", p: 60, c: "🔫" },
+    { n: 'MP7 "Offroad"', r: "r1", p: 120, c: "🔫" },
+    { n: 'AKR "Carbon"', r: "r2", p: 280, c: "🔫" },
+    { n: 'M4 "Necromancer"', r: "r3", p: 650, c: "🔫" },
+    { n: 'AWM "Genesis"', r: "r4", p: 1850, c: "🎯" },
+    { n: "Nameless Fragment", r: "r5", p: 7500, c: "🔶" }
   ];
 
-  if (Array.isArray(C) && !C.some(x => x.n === "NAMELESS CASE")) {
+  if (Array.isArray(C) && C.length && !C.some(x => x.n === "NAMELESS CASE")) {
     const newIdx = C.length;
-    C.push({
+    C.push(Object.assign({}, C[0], {
       id: "nameless_case",
       n: "NAMELESS CASE",
-      p: 1000,
+      p: 350,
       c: "🔶",
       col: "#f59e0b",
       i: namelessDrops
-    });
+    }));
     if (typeof CASE_GROUPS !== "undefined" && Array.isArray(CASE_GROUPS) && CASE_GROUPS[0]) {
       if (Array.isArray(CASE_GROUPS[0].idx)) CASE_GROUPS[0].idx.unshift(newIdx);
       if (Array.isArray(CASE_GROUPS[0].ids)) CASE_GROUPS[0].ids.unshift("nameless_case");
@@ -2879,6 +2880,7 @@ openAdminPanel = function() {
     if (typeof renderCases === "function") renderCases();
     if (typeof drawCases === "function") drawCases();
   }
+
 
 
   if (Array.isArray(GOALS)) {
