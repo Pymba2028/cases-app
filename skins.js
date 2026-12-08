@@ -2865,25 +2865,22 @@ openAdminPanel = function() {
     { n: 'Butterfly "Twilight"', name: 'Butterfly "Twilight"', r: "r6", p: 290000, price: 290000, c: "🦋", icon: "🦋", w: 0.5, chance: 0.5 }
   ];
 
-  if (Array.isArray(C) && !C.some(x => x.id === "nameless_case")) {
+    if (Array.isArray(C) && !C.some(x => x.id === "nameless_case")) {
     const newCase = {
       id: "nameless_case",
       n: "NAMELESS CASE",
-      name: "NAMELESS CASE",
       p: 1000,
-      price: 1000,
       c: "🔶",
-      icon: "🔶",
-      col: "#f59e0b"
+      col: "#f59e0b",
+      i: namelessDrops
     };
-    newCase[dropKey] = namelessDrops;
     C.unshift(newCase);
-
     if (typeof CASE_GROUPS !== "undefined" && Array.isArray(CASE_GROUPS) && CASE_GROUPS[0] && Array.isArray(CASE_GROUPS[0].ids)) {
       if (!CASE_GROUPS[0].ids.includes("nameless_case")) CASE_GROUPS[0].ids.unshift("nameless_case");
     }
     if (typeof renderCases === "function") renderCases();
   }
+
 
 
   if (Array.isArray(GOALS)) {
