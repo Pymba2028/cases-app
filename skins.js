@@ -2681,9 +2681,9 @@ openAdminPanel = function() {
   let sortMode = "default"; // default | price_desc | price_asc | rarity
   const RARITY_ORDER = { r6: 6, r5: 5, r4: 4, r3: 3, r2: 2, r1: 1, r0: 0 };
 
-  function getSortedIndices() {
+    function getSortedIndices() {
     if (!Array.isArray(iv)) return [];
-    const list = iv.map((item, idx) => ({ item, idx }));
+    const list = iv.map((item, idx) => ({ item, idx })).filter(x => x.item && x.item.n);
     if (sortMode === "price_desc") {
       list.sort((a, b) => Number(b.item.p || 0) - Number(a.item.p || 0));
     } else if (sortMode === "price_asc") {
@@ -2697,6 +2697,7 @@ openAdminPanel = function() {
     }
     return list;
   }
+
 
   window.setInvSortMode = function(mode) {
     sortMode = mode;
@@ -2792,7 +2793,8 @@ openAdminPanel = function() {
   window.sellAllSkinsNow = function() {
     if (!Array.isArray(iv) || !iv.length) return;
     const count = iv.length;
-    const total = +iv.reduce((sum, item) => sum + Number(item.p || 0), 0).toFixed(2);
+        const total = +iv.reduce((sum, item) => sum + Number((item && item.p) || 0), 0).toFixed(2);
+
     if (!confirm("💰 Точно продать все скины (" + count + " шт.) на сумму " + total + " G?")) return;
 
     iv.length = 0;
@@ -2807,6 +2809,8 @@ openAdminPanel = function() {
     if (typeof openProf === "function") openProf();
     if (typeof drawUpg === "function") drawUpg();
     updateSellAllBtn();
+        
+
   };
 
   function updateSellAllBtn() {
@@ -2908,6 +2912,11 @@ openAdminPanel = function() {
   }
 
   function highlightNamelessAndShowCase() {
+        if (Array.isArray(iv) && iv.some(x => !x || !x.n)) {
+      for (let k = iv.length - 1; k >= 0; k--) if (!iv[k] || !iv[k].n) iv.splice(k, 1);
+      if (typeof sv === "function") sv();
+    }
+
     document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(el => {
       if (isNamelessItemName(el.textContent)) {
         el.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
