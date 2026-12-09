@@ -3166,4 +3166,46 @@ openAdminPanel = function() {
 
   setInterval(updateNamelessCraftCard, 700);
 })();
+(function initAutoSkinImages() {
+  const customMap = window.SKIN_IMAGES || {};
+  const missingCache = new Set();
+
+  function toSlug(name) {
+    return String(name || "")
+      .replace(/^ST\s+/i, "")
+      .replace(/["'«»]/g, "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "");
+  }
+
+  function applyImages() {
+    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(card => {
+      const icEl = card.querySelector(".ic") || card.firstElementChild;
+      if (!icEl || icEl.dataset.imgTried) return;
+      const nmEl = card.querySelector(".nm");
+      const rawName = nmEl ? nmEl.textContent : card.textContent;
+      const cleanName = String(rawName || "").split("\n")[0].trim();
+      const slug = toSlug(cleanName);
+      if (!slug || missingCache.has(slug)) return;
+
+      const src = customMap[cleanName] || ("img/" + slug + ".png");
+      icEl.dataset.imgTried = "1";
+
+      const img = new Image();
+      img.onload = function() {
+        icEl.innerHTML = "";
+        img.style.cssText = "width:54px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))";
+        icEl.appendChild(img);
+      };
+      img.onerror = function() {
+        missingCache.add(slug);
+      };
+      img.src = src;
+    });
+  }
+
+  setInterval(applyImages, 500);
+})();
 
