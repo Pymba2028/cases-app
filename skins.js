@@ -3202,8 +3202,8 @@ openAdminPanel = function() {
     return emojiDiv || card.firstElementChild;
   }
 
-  function applyImages() {
-    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(card => {
+      document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div").forEach(card => {
+      if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button[onclick*='op']")) return;
       const icEl = findIconBox(card);
       if (!icEl || icEl.dataset.imgDone) return;
       const src = findImgSrc(card);
