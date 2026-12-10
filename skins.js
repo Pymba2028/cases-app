@@ -3202,12 +3202,14 @@ openAdminPanel = function() {
       icEl.dataset.imgSrc = src;
 
       const img = new Image();
-      img.onload = function() {
+            img.onload = function() {
         icEl.dataset.imgDone = "1";
         icEl.innerHTML = "";
-        img.style.cssText = "width:58px;height:42px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.65))";
+        icEl.style.cssText = "width:100%;height:78px;background:transparent !important;display:flex;align-items:center;justify-content:center;overflow:visible;margin-bottom:4px";
+        img.style.cssText = "width:96%;height:76px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.75))";
         icEl.appendChild(img);
       };
+
       img.onerror = function() {
         const slug = src.replace(/^img\/|\.png$/g, "");
         missingCache.add(slug);
