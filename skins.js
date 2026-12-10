@@ -3180,44 +3180,52 @@ openAdminPanel = function() {
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_|_$/g, "");
   }
-
   function findImgSrc(card) {
     const fullTxt = String(card.textContent || "");
     for (let i = 0; i < mapEntries.length; i++) {
       if (fullTxt.includes(mapEntries[i][0])) return mapEntries[i][1];
     }
-    const nmEl = card.querySelector(".nm");
-    if (!nmEl) return null;
-    const slug = toSlug(nmEl.textContent);
+    const lines = fullTxt
+      .split("\n")
+      .map(s => s.trim())
+      .filter(s => s && !/^ШАНС|\d+(\.\d+)?\s*(%|G)$/i.test(s) && s.length > 2);
+    const title = (card.querySelector(".nm") ? card.querySelector(".nm").textContent : lines[0]) || "";
+    const slug = toSlug(title);
     if (!slug || missingCache.has(slug)) return null;
     return "img/" + slug + ".png";
   }
 
+  function findIconBox(card) {
+    if (card.querySelector(".ic")) return card.querySelector(".ic");
+    const divs = Array.from(card.querySelectorAll("div"));
+    const emojiDiv = divs.find(d => d.children.length === 0 && (d.textContent || "").trim().length <= 4 && !/^\d/.test((d.textContent || "").trim()));
+    return emojiDiv || card.firstElementChild;
+  }
+
   function applyImages() {
     document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(card => {
-      const icEl = card.querySelector(".ic") || card.firstElementChild;
+      const icEl = findIconBox(card);
       if (!icEl || icEl.dataset.imgDone) return;
       const src = findImgSrc(card);
       if (!src || icEl.dataset.imgSrc === src) return;
       icEl.dataset.imgSrc = src;
 
       const img = new Image();
-                   img.onload = function() {
+      img.onload = function() {
         icEl.dataset.imgDone = "1";
-        const savedTitle = (!card.querySelector(".nm") && icEl.textContent) ? icEl.textContent.trim() : "";
+        const savedTitle = (!card.querySelector(".nm") && icEl.textContent && icEl.textContent.trim().length > 4) ? icEl.textContent.trim() : "";
         icEl.innerHTML = "";
         icEl.style.cssText = "width:100%;height:84px;background:none !important;border:none !important;box-shadow:none !important;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 6px 0";
         img.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.85))";
         icEl.appendChild(img);
 
-        if (savedTitle && savedTitle.length > 2) {
+        if (savedTitle) {
           const titleDiv = document.createElement("div");
           titleDiv.className = "nm";
           titleDiv.style.cssText = "font-size:11px;font-weight:900;color:#fef08a;text-align:center;line-height:1.2;margin:2px 0 6px 0;text-shadow:0 0 8px rgba(250,204,21,0.45)";
           titleDiv.textContent = savedTitle;
           icEl.parentNode.insertBefore(titleDiv, icEl.nextSibling);
         }
-
 
         if (src.includes("nameless") || /butterfly_twilight|karambit_gold|awm_treasure_hunter|sting_mimicry|dual_daggers_harmony|awm_sport_v2|flash_solar|desert_eagle_aureate|mac10_ruby_shadow|usp_genesis|mallard_pro_gold|fn_fal_leather|g22_relic|charm_ochpochmak|charm_black_spot|charm_v2/.test(src)) {
           card.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
@@ -3227,8 +3235,6 @@ openAdminPanel = function() {
           card.style.boxShadow = "0 0 16px rgba(250,204,21,0.32)";
         }
       };
-     
-
       img.onerror = function() {
         const slug = src.replace(/^img\/|\.png$/g, "");
         missingCache.add(slug);
@@ -3236,6 +3242,7 @@ openAdminPanel = function() {
       img.src = src + "?v=1";
     });
   }
+
 
   setInterval(applyImages, 400);
 })();
