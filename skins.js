@@ -3201,6 +3201,7 @@ openAdminPanel = function() {
     const emojiDiv = divs.find(d => d.children.length === 0 && (d.textContent || "").trim().length <= 4 && !/^\d/.test((d.textContent || "").trim()));
     return emojiDiv || card.firstElementChild;
   }
+  function applyImages() {
 
       document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div").forEach(card => {
       if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button[onclick*='op']")) return;
