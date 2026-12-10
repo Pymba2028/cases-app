@@ -3168,6 +3168,7 @@ openAdminPanel = function() {
 })();
 (function initAutoSkinImages() {
   const customMap = window.SKIN_IMAGES || {};
+  const mapEntries = Object.entries(customMap);
   const missingCache = new Set();
 
   function toSlug(name) {
@@ -3180,32 +3181,42 @@ openAdminPanel = function() {
       .replace(/^_|_$/g, "");
   }
 
+  function findImgSrc(card) {
+    const fullTxt = String(card.textContent || "");
+    for (let i = 0; i < mapEntries.length; i++) {
+      if (fullTxt.includes(mapEntries[i][0])) return mapEntries[i][1];
+    }
+    const nmEl = card.querySelector(".nm");
+    if (!nmEl) return null;
+    const slug = toSlug(nmEl.textContent);
+    if (!slug || missingCache.has(slug)) return null;
+    return "img/" + slug + ".png";
+  }
+
   function applyImages() {
     document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div").forEach(card => {
       const icEl = card.querySelector(".ic") || card.firstElementChild;
-      if (!icEl || icEl.dataset.imgTried) return;
-      const nmEl = card.querySelector(".nm");
-      const rawName = nmEl ? nmEl.textContent : card.textContent;
-      const cleanName = String(rawName || "").split("\n")[0].trim();
-      const slug = toSlug(cleanName);
-      if (!slug || missingCache.has(slug)) return;
-
-      const src = customMap[cleanName] || ("img/" + slug + ".png");
-      icEl.dataset.imgTried = "1";
+      if (!icEl || icEl.dataset.imgDone) return;
+      const src = findImgSrc(card);
+      if (!src || icEl.dataset.imgSrc === src) return;
+      icEl.dataset.imgSrc = src;
 
       const img = new Image();
       img.onload = function() {
+        icEl.dataset.imgDone = "1";
         icEl.innerHTML = "";
-        img.style.cssText = "width:54px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))";
+        img.style.cssText = "width:58px;height:42px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.65))";
         icEl.appendChild(img);
       };
       img.onerror = function() {
+        const slug = src.replace(/^img\/|\.png$/g, "");
         missingCache.add(slug);
       };
-      img.src = src;
+      img.src = src + "?v=1";
     });
   }
 
-  setInterval(applyImages, 500);
+  setInterval(applyImages, 400);
 })();
+
 
