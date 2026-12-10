@@ -3202,12 +3202,22 @@ openAdminPanel = function() {
       icEl.dataset.imgSrc = src;
 
       const img = new Image();
-             img.onload = function() {
+                   img.onload = function() {
         icEl.dataset.imgDone = "1";
+        const savedTitle = (!card.querySelector(".nm") && icEl.textContent) ? icEl.textContent.trim() : "";
         icEl.innerHTML = "";
         icEl.style.cssText = "width:100%;height:84px;background:none !important;border:none !important;box-shadow:none !important;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 6px 0";
         img.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.85))";
         icEl.appendChild(img);
+
+        if (savedTitle && savedTitle.length > 2) {
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "nm";
+          titleDiv.style.cssText = "font-size:11px;font-weight:900;color:#fef08a;text-align:center;line-height:1.2;margin:2px 0 6px 0;text-shadow:0 0 8px rgba(250,204,21,0.45)";
+          titleDiv.textContent = savedTitle;
+          icEl.parentNode.insertBefore(titleDiv, icEl.nextSibling);
+        }
+
 
         if (src.includes("nameless") || /butterfly_twilight|karambit_gold|awm_treasure_hunter|sting_mimicry|dual_daggers_harmony|awm_sport_v2|flash_solar|desert_eagle_aureate|mac10_ruby_shadow|usp_genesis|mallard_pro_gold|fn_fal_leather|g22_relic|charm_ochpochmak|charm_black_spot|charm_v2/.test(src)) {
           card.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
