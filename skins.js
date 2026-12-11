@@ -3311,12 +3311,13 @@ openAdminPanel = function() {
 
     });
   }
-  const noTintStyle = document.createElement("style");
+    const noTintStyle = document.createElement("style");
   noTintStyle.textContent =
-    "[data-card-has-img]::before, [data-card-has-img]::after, [data-card-has-img] *::before, [data-card-has-img] *::after { display: none !important; content: none !important; }" +
-    "[data-card-has-img] div, [data-card-has-img] img, .ic { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }" +
-    "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #713f12) !important; border: 1.5px solid #facc15 !important; }";
+    "#uInv > div, #uTgt > div, .u-item { opacity: 1 !important; filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transition: none !important; }" +
+    "[data-card-has-img] div, [data-card-has-img] img, .ic { background: none !important; background-color: transparent !important; opacity: 1 !important; mix-blend-mode: normal !important; border: none !important; box-shadow: none !important; }" +
+    "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #854d0e) !important; border: 1.5px solid #facc15 !important; opacity: 1 !important; }";
   document.head.appendChild(noTintStyle);
+
 
   document.addEventListener("pointerdown", (e) => {
     if (e.target && e.target.closest("#uInv, #uTgt, .u-item")) {
