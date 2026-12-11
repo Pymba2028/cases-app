@@ -49,6 +49,13 @@ window.SKIN_IMAGES = {
   'Gloves "Punk"': 'img/gloves_punk.png',
   'Gloves "Retro Wave"': 'img/gloves_retro_wave.png',
   'Gloves "Champion"': 'img/gloves_champion.png',
-  'Gloves "Royal Rose"': 'img/gloves_royal_rose.png'
+  'Gloves "Royal Rose"': 'img/gloves_royal_rose.png',
+    'M16 Winged': 'img/m16_Winged.png',
+  'M16 "Winged"': 'img/m16_Winged.png',
+  'M9 Dragon Glass': 'img/m9_bayonet_Dragon_Glass.png',
+  'M9 Ancient': 'img/m9_bayonet_ancient.png',
+  'M9 Scratch': 'img/m9_bayonet_scratch.png',
+  'M9 Universe': 'img/m9_bayonet_universe.png',
 };
+
 
