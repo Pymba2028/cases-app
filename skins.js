@@ -3274,12 +3274,26 @@ openAdminPanel = function() {
         missingCache.add(slug);
       };
 
-      img.src = src + "?v=1";
+      
+      img.src = src;
     });
   }
 
+  const obs = new MutationObserver(() => applyImages());
+  if (document.body) {
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  applyImages();
 
-  setInterval(applyImages, 400);
+  setTimeout(() => {
+    const urls = new Set(Object.values(customMap));
+    ALL_SKIN_NAMES.forEach(nm => {
+      const s = toSlug(nm);
+      if (s) urls.add("img/" + s + ".png");
+    });
+    urls.forEach(u => {
+      const pre = new Image();
+      pre.src = u;
+    });
+  }, 600);
 })();
-
-
