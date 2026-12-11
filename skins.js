@@ -3315,7 +3315,8 @@ openAdminPanel = function() {
     const noTintStyle = document.createElement("style");
   noTintStyle.textContent =
     "#uInv > div:not([data-nameless='1']), #uTgt > div:not([data-nameless='1']), .u-item:not([data-nameless='1']) { background: rgba(30,41,59,0.75) !important; }" +
-    "#uInv > div > div:first-child, #uTgt > div > div:first-child, .u-item > div:first-child, .u-item .ic { background: transparent !important; border: none !important; box-shadow: none !important; }";
+        "#uInv div:has(> img), #uTgt div:has(> img), .u-item div:has(> img), .ic { background: transparent !important; border: none !important; box-shadow: none !important; }";
+
   document.head.appendChild(noTintStyle);
 
   document.addEventListener("click", (e) => {
@@ -3326,6 +3327,10 @@ openAdminPanel = function() {
   }, true);
 
   const obs = new MutationObserver(() => applyImages());
+  if (document.body) {
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  applyImages();
 
 
   window.sbApplyAllSkinImages = applyImages;
