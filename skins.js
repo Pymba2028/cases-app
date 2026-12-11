@@ -3320,20 +3320,7 @@ openAdminPanel = function() {
     obs.observe(document.body, { childList: true, subtree: true });
   }
   applyImages();
-  setTimeout(() => {
-    const urls = new Set(Object.values(customMap));
-    ALL_SKIN_NAMES.forEach(nm => {
-      const s = toSlug(nm);
-      const t = toTitleSlug(nm);
-      if (s) urls.add("img/" + s + ".png");
-      if (t) urls.add("img/" + t + ".png");
-    });
-    urls.forEach(u => {
-      const pre = new Image();
-      pre.onload = () => loadedUrls.add(u);
-      pre.src = u;
-    });
-  }, 400);
+  
 
   
 })();
