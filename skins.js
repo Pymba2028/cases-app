@@ -3319,13 +3319,23 @@ openAdminPanel = function() {
     "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #854d0e) !important; border: 1.5px solid #facc15 !important; }";
   document.head.appendChild(noTintStyle);
 
-  document.addEventListener("click", (e) => {
-    if (e.target && e.target.closest("#uInv, #uGoals, #uMy, #uTar")) {
-      applyImages();
-      setTimeout(applyImages, 0);
-      requestAnimationFrame(applyImages);
+    ["uInv", "uGoals"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+    if (desc && desc.set) {
+      Object.defineProperty(el, "innerHTML", {
+        set(val) {
+          desc.set.call(this, val);
+          applyImages();
+        },
+        get() {
+          return desc.get.call(this);
+        }
+      });
     }
-  }, true);
+  });
+
 
 
           const obs = new MutationObserver(() => applyImages());
