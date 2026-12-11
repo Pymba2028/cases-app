@@ -3312,12 +3312,11 @@ openAdminPanel = function() {
     });
   }
 
-      const noTintStyle = document.createElement("style");
+        const noTintStyle = document.createElement("style");
   noTintStyle.textContent =
-    "#uInv > div:not([data-nameless='1']), #uTgt > div:not([data-nameless='1']), .u-item:not([data-nameless='1']) { background: #1e293b !important; }" +
-    "#uInv img, #uTgt img, .u-item img, #uInv > div *, #uTgt > div *, .u-item * { background: transparent !important; background-color: transparent !important; box-shadow: none !important; }";
+    "[data-card-has-img] div, [data-card-has-img] img, .ic { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }" +
+    "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #713f12) !important; border: 1.5px solid #facc15 !important; }";
   document.head.appendChild(noTintStyle);
-
 
   document.addEventListener("click", (e) => {
     if (e.target && e.target.closest("#uInv, #uTgt, .u-item")) {
