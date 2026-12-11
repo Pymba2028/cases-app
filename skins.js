@@ -3311,20 +3311,22 @@ openAdminPanel = function() {
 
     });
   }
-    const noTintStyle = document.createElement("style");
+      const noTintStyle = document.createElement("style");
   noTintStyle.textContent =
-    "#uInv > div, #uTgt > div, .u-item { opacity: 1 !important; filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transition: none !important; }" +
-    "[data-card-has-img] div, [data-card-has-img] img, .ic { background: none !important; background-color: transparent !important; opacity: 1 !important; mix-blend-mode: normal !important; border: none !important; box-shadow: none !important; }" +
-    "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #854d0e) !important; border: 1.5px solid #facc15 !important; opacity: 1 !important; }";
+    "#uInv > div, #uGoals > div, .item { opacity: 1 !important; filter: none !important; backdrop-filter: none !important; transition: none !important; }" +
+    "#uInv > div:not([data-nameless='1']), #uGoals > div:not([data-nameless='1']) { background: #1a1f2b !important; }" +
+    "[data-card-has-img] div, [data-card-has-img] img, .ic { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; opacity: 1 !important; }" +
+    "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #854d0e) !important; border: 1.5px solid #facc15 !important; }";
   document.head.appendChild(noTintStyle);
 
-
-  document.addEventListener("pointerdown", (e) => {
-    if (e.target && e.target.closest("#uInv, #uTgt, .u-item")) {
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest("#uInv, #uGoals, #uMy, #uTar")) {
+      applyImages();
       setTimeout(applyImages, 0);
       requestAnimationFrame(applyImages);
     }
   }, true);
+
 
           const obs = new MutationObserver(() => applyImages());
   if (document.body) {
