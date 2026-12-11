@@ -3232,23 +3232,26 @@ openAdminPanel = function() {
     return emojiDiv || card.firstElementChild;
   }
 
-  const loadedUrls = new Set();
+    const loadedUrls = new Set();
+  const resolvedSrcMap = new Map();
 
   function applyImages() {
     document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
       if (card.dataset.cardHasImg || card.querySelector("img") || card.closest("[data-card-has-img]")) return;
       if (card.children.length < 2 || card.children.length > 7 || card.querySelector("button")) return;
       const icEl = findIconBox(card);
-
       if (!icEl || icEl.dataset.imgDone) return;
-      const src = findImgSrc(card);
+      const rawName = findRawSkinName(card);
+      const cachedExact = rawName ? resolvedSrcMap.get(rawName) : null;
+      const src = cachedExact || findImgSrc(card);
       if (!src || icEl.dataset.imgSrc === src) return;
       icEl.dataset.imgSrc = src;
 
       const renderReady = (finalSrc) => {
+        if (rawName) resolvedSrcMap.set(rawName, finalSrc);
+        loadedUrls.add(finalSrc);
         icEl.dataset.imgDone = "1";
-                card.dataset.cardHasImg = "1";
-
+        card.dataset.cardHasImg = "1";
         const savedTitle = (!card.querySelector(".nm") && icEl.textContent && icEl.textContent.trim().length > 4) ? icEl.textContent.trim() : "";
         icEl.innerHTML = "";
         icEl.style.cssText = "width:100%;height:84px;background:none !important;border:none !important;box-shadow:none !important;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 6px 0";
@@ -3257,7 +3260,7 @@ openAdminPanel = function() {
         imgEl.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.85))";
         icEl.appendChild(imgEl);
 
-        if (savedTitle) {
+                if (savedTitle) {
           const titleDiv = document.createElement("div");
           titleDiv.className = "nm";
           titleDiv.style.cssText = "font-size:11px;font-weight:900;color:#fef08a;text-align:center;line-height:1.2;margin:2px 0 6px 0;text-shadow:0 0 8px rgba(250,204,21,0.45)";
