@@ -3231,9 +3231,11 @@ openAdminPanel = function() {
     const loadedUrls = new Set();
 
   function applyImages() {
-    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
+        document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
+      if (card.dataset.cardHasImg || card.querySelector("img") || card.closest("[data-card-has-img]")) return;
       if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button")) return;
-      const icEl = findIconBox(card);
+
+         const icEl = findIconBox(card);
       if (!icEl || icEl.dataset.imgDone) return;
       const src = findImgSrc(card);
       if (!src || icEl.dataset.imgSrc === src) return;
@@ -3241,6 +3243,8 @@ openAdminPanel = function() {
 
       const renderReady = (finalSrc) => {
         icEl.dataset.imgDone = "1";
+                card.dataset.cardHasImg = "1";
+
         const savedTitle = (!card.querySelector(".nm") && icEl.textContent && icEl.textContent.trim().length > 4) ? icEl.textContent.trim() : "";
         icEl.innerHTML = "";
         icEl.style.cssText = "width:100%;height:84px;background:none !important;border:none !important;box-shadow:none !important;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 6px 0";
