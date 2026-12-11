@@ -3222,20 +3222,24 @@ openAdminPanel = function() {
   }
 
 
-  function findIconBox(card) {
+    function findIconBox(card) {
     if (card.querySelector(".ic")) return card.querySelector(".ic");
     const divs = Array.from(card.querySelectorAll("div"));
-    const emojiDiv = divs.find(d => d.children.length === 0 && (d.textContent || "").trim().length <= 4 && !/^\d/.test((d.textContent || "").trim()));
+    const emojiDiv = divs.find(d => {
+      const t = (d.textContent || "").trim();
+      return d.children.length === 0 && t.length > 0 && t.length <= 4 && !/^\d|✓|✔/.test(t);
+    });
     return emojiDiv || card.firstElementChild;
   }
-    const loadedUrls = new Set();
+
+  const loadedUrls = new Set();
 
   function applyImages() {
-        document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
+    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
       if (card.dataset.cardHasImg || card.querySelector("img") || card.closest("[data-card-has-img]")) return;
-      if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button")) return;
+      if (card.children.length < 2 || card.children.length > 7 || card.querySelector("button")) return;
+      const icEl = findIconBox(card);
 
-         const icEl = findIconBox(card);
       if (!icEl || icEl.dataset.imgDone) return;
       const src = findImgSrc(card);
       if (!src || icEl.dataset.imgSrc === src) return;
