@@ -3228,24 +3228,26 @@ openAdminPanel = function() {
     const emojiDiv = divs.find(d => d.children.length === 0 && (d.textContent || "").trim().length <= 4 && !/^\d/.test((d.textContent || "").trim()));
     return emojiDiv || card.firstElementChild;
   }
-  function applyImages() {
+    const loadedUrls = new Set();
 
-      document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div").forEach(card => {
-      if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button[onclick*='op']")) return;
+  function applyImages() {
+    document.querySelectorAll(".item, .loot-card, .ri, #pInv > div, #uInv > div, #caseLoot > div, #cs div > div, #md .mbox div > div").forEach(card => {
+      if (card.children.length < 2 || card.children.length > 5 || card.querySelector("button")) return;
       const icEl = findIconBox(card);
       if (!icEl || icEl.dataset.imgDone) return;
       const src = findImgSrc(card);
       if (!src || icEl.dataset.imgSrc === src) return;
       icEl.dataset.imgSrc = src;
 
-      const img = new Image();
-      img.onload = function() {
+      const renderReady = (finalSrc) => {
         icEl.dataset.imgDone = "1";
         const savedTitle = (!card.querySelector(".nm") && icEl.textContent && icEl.textContent.trim().length > 4) ? icEl.textContent.trim() : "";
         icEl.innerHTML = "";
         icEl.style.cssText = "width:100%;height:84px;background:none !important;border:none !important;box-shadow:none !important;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 6px 0";
-        img.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.85))";
-        icEl.appendChild(img);
+        const imgEl = document.createElement("img");
+        imgEl.src = finalSrc;
+        imgEl.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.85))";
+        icEl.appendChild(imgEl);
 
         if (savedTitle) {
           const titleDiv = document.createElement("div");
@@ -3255,7 +3257,7 @@ openAdminPanel = function() {
           icEl.parentNode.insertBefore(titleDiv, icEl.nextSibling);
         }
 
-        if (src.includes("nameless") || /butterfly_twilight|karambit_gold|awm_treasure_hunter|sting_mimicry|dual_daggers_harmony|awm_sport_v2|flash_solar|desert_eagle_aureate|mac10_ruby_shadow|usp_genesis|mallard_pro_gold|fn_fal_leather|g22_relic|charm_ochpochmak|charm_black_spot|charm_v2/.test(src)) {
+        if (finalSrc.includes("nameless") || /butterfly_twilight|karambit_gold|awm_treasure_hunter|sting_mimicry|dual_daggers_harmony|awm_sport_v2|flash_solar|desert_eagle_aureate|mac10_ruby_shadow|usp_genesis|mallard_pro_gold|fn_fal_leather|g22_relic|charm_ochpochmak|charm_black_spot|charm_v2/.test(finalSrc)) {
           card.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
           card.style.border = "1.5px solid #facc15";
           card.style.borderRadius = "14px";
@@ -3263,21 +3265,32 @@ openAdminPanel = function() {
           card.style.boxShadow = "0 0 16px rgba(250,204,21,0.32)";
         }
       };
-            img.onerror = function() {
+
+      if (loadedUrls.has(src)) {
+        renderReady(src);
+        return;
+      }
+
+      const probe = new Image();
+      probe.onload = function() {
+        loadedUrls.add(src);
+        renderReady(src);
+      };
+      probe.onerror = function() {
         const titleVariant = "img/" + toTitleSlug(findRawSkinName(card)) + ".png";
-        if (!img.dataset.triedCap && titleVariant !== src) {
-          img.dataset.triedCap = "1";
-          img.src = titleVariant + "?v=1";
+        if (!probe.dataset.triedCap && titleVariant !== src) {
+          probe.dataset.triedCap = "1";
+          probe.src = titleVariant;
           return;
         }
         const slug = src.replace(/^img\/|\.png$/g, "");
         missingCache.add(slug);
       };
-
-      
-      img.src = src;
+      probe.src = src;
     });
   }
+
+
 
   const obs = new MutationObserver(() => applyImages());
   if (document.body) {
