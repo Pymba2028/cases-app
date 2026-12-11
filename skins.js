@@ -3180,20 +3180,30 @@ openAdminPanel = function() {
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_|_$/g, "");
   }
-  function findImgSrc(card) {
-    const fullTxt = String(card.textContent || "");
-    for (let i = 0; i < mapEntries.length; i++) {
-      if (fullTxt.includes(mapEntries[i][0])) return mapEntries[i][1];
+  
+      const ALL_SKIN_NAMES = (() => {
+    const set = new Set(Object.keys(customMap));
+    if (Array.isArray(C)) {
+      C.forEach(cs => (cs && cs.i || []).forEach(it => it && it.n && set.add(it.n)));
     }
-    const lines = fullTxt
-      .split("\n")
-      .map(s => s.trim())
-      .filter(s => s && !/^ШАНС|\d+(\.\d+)?\s*(%|G)$/i.test(s) && s.length > 2);
-    const title = (card.querySelector(".nm") ? card.querySelector(".nm").textContent : lines[0]) || "";
-    const slug = toSlug(title);
-    if (!slug || missingCache.has(slug)) return null;
-    return "img/" + slug + ".png";
+    return Array.from(set).sort((a, b) => b.length - a.length);
+  })();
+
+  function findImgSrc(card) {
+    const fullTxt = String(card.textContent || "").replace(/["'«»]/g, "");
+    for (let i = 0; i < ALL_SKIN_NAMES.length; i++) {
+      const origName = ALL_SKIN_NAMES[i];
+      const cleanName = origName.replace(/["'«»]/g, "");
+      if (fullTxt.includes(cleanName)) {
+        if (customMap[origName]) return customMap[origName];
+        const slug = toSlug(cleanName);
+        if (!slug || missingCache.has(slug)) return null;
+        return "img/" + slug + ".png";
+      }
+    }
+    return null;
   }
+
 
   function findIconBox(card) {
     if (card.querySelector(".ic")) return card.querySelector(".ic");
