@@ -3180,7 +3180,24 @@ openAdminPanel = function() {
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_|_$/g, "");
   }
-  
+    function toTitleSlug(name) {
+    return String(name || "")
+      .replace(/^ST\s+/i, "")
+      .replace(/["'«»]/g, "")
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_|_$/g, "");
+  }
+
+  function findRawSkinName(card) {
+    const fullTxt = String(card.textContent || "").replace(/["'«»]/g, "");
+    for (let i = 0; i < ALL_SKIN_NAMES.length; i++) {
+      const cleanName = ALL_SKIN_NAMES[i].replace(/["'«»]/g, "");
+      if (fullTxt.includes(cleanName)) return ALL_SKIN_NAMES[i];
+    }
+    return "";
+  }
+
       const ALL_SKIN_NAMES = (() => {
     const set = new Set(Object.keys(customMap));
     if (Array.isArray(C)) {
@@ -3246,10 +3263,17 @@ openAdminPanel = function() {
           card.style.boxShadow = "0 0 16px rgba(250,204,21,0.32)";
         }
       };
-      img.onerror = function() {
+            img.onerror = function() {
+        const titleVariant = "img/" + toTitleSlug(findRawSkinName(card)) + ".png";
+        if (!img.dataset.triedCap && titleVariant !== src) {
+          img.dataset.triedCap = "1";
+          img.src = titleVariant + "?v=1";
+          return;
+        }
         const slug = src.replace(/^img\/|\.png$/g, "");
         missingCache.add(slug);
       };
+
       img.src = src + "?v=1";
     });
   }
