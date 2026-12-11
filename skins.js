@@ -2784,9 +2784,11 @@ openAdminPanel = function() {
       sorted.forEach(({ idx }) => {
         if (byOrigIdx[idx]) uInvEl.appendChild(byOrigIdx[idx]);
       });
+        
     }
-  };
+    if (typeof window.sbApplyAllSkinImages === "function") window.sbApplyAllSkinImages();
 
+};
   setInterval(ensureSortBars, 900);
 })();
 (function initSellAllInventory() {
@@ -3322,5 +3324,6 @@ openAdminPanel = function() {
   applyImages();
   
 
-  
+  window.sbApplyAllSkinImages = applyImages;
+
 })();
