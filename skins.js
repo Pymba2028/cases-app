@@ -3267,14 +3267,17 @@ openAdminPanel = function() {
           titleDiv.textContent = savedTitle;
           icEl.parentNode.insertBefore(titleDiv, icEl.nextSibling);
         }
-
         if (finalSrc.includes("nameless") || /butterfly_twilight|karambit_gold|awm_treasure_hunter|sting_mimicry|dual_daggers_harmony|awm_sport_v2|flash_solar|desert_eagle_aureate|mac10_ruby_shadow|usp_genesis|mallard_pro_gold|fn_fal_leather|g22_relic|charm_ochpochmak|charm_black_spot|charm_v2/.test(finalSrc)) {
           card.classList.remove("r5", "r4", "r3", "r2", "r1", "r0");
-          card.style.border = "1.5px solid #facc15";
-          card.style.borderRadius = "14px";
-          card.style.background = "radial-gradient(circle at center, rgba(250,204,21,0.14) 0%, rgba(15,23,42,0.96) 85%)";
-          card.style.boxShadow = "0 0 16px rgba(250,204,21,0.32)";
+          card.style.setProperty("border", "1.5px solid #facc15", "important");
+          card.style.setProperty("border-radius", "14px", "important");
+          card.style.setProperty("background", "radial-gradient(circle at center, rgba(250,204,21,0.12) 0%, rgba(15,23,42,0.97) 85%)", "important");
+          card.style.setProperty("box-shadow", "0 0 14px rgba(250,204,21,0.28)", "important");
+        } else if (card.closest("#uInv")) {
+          card.style.setProperty("background", "linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.98))", "important");
         }
+
+        
       };
 
       if (loadedUrls.has(src)) {
