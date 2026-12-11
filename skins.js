@@ -3271,22 +3271,29 @@ openAdminPanel = function() {
         return;
       }
 
-      const probe = new Image();
+            const probe = new Image();
       probe.onload = function() {
         loadedUrls.add(src);
         renderReady(src);
       };
       probe.onerror = function() {
         const titleVariant = "img/" + toTitleSlug(findRawSkinName(card)) + ".png";
-        if (!probe.dataset.triedCap && titleVariant !== src) {
-          probe.dataset.triedCap = "1";
-          probe.src = titleVariant;
+        if (titleVariant === src) {
+          missingCache.add(src.replace(/^img\/|\.png$/g, ""));
           return;
         }
-        const slug = src.replace(/^img\/|\.png$/g, "");
-        missingCache.add(slug);
+        const capProbe = new Image();
+        capProbe.onload = function() {
+          loadedUrls.add(titleVariant);
+          renderReady(titleVariant);
+        };
+        capProbe.onerror = function() {
+          missingCache.add(src.replace(/^img\/|\.png$/g, ""));
+        };
+        capProbe.src = titleVariant;
       };
       probe.src = src;
+
     });
   }
 
@@ -3297,16 +3304,20 @@ openAdminPanel = function() {
     obs.observe(document.body, { childList: true, subtree: true });
   }
   applyImages();
-
   setTimeout(() => {
     const urls = new Set(Object.values(customMap));
     ALL_SKIN_NAMES.forEach(nm => {
       const s = toSlug(nm);
+      const t = toTitleSlug(nm);
       if (s) urls.add("img/" + s + ".png");
+      if (t) urls.add("img/" + t + ".png");
     });
     urls.forEach(u => {
       const pre = new Image();
+      pre.onload = () => loadedUrls.add(u);
       pre.src = u;
     });
-  }, 600);
+  }, 400);
+
+  
 })();
