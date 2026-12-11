@@ -3311,21 +3311,21 @@ openAdminPanel = function() {
 
     });
   }
-
-        const noTintStyle = document.createElement("style");
+  const noTintStyle = document.createElement("style");
   noTintStyle.textContent =
+    "[data-card-has-img]::before, [data-card-has-img]::after, [data-card-has-img] *::before, [data-card-has-img] *::after { display: none !important; content: none !important; }" +
     "[data-card-has-img] div, [data-card-has-img] img, .ic { background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }" +
     "[data-nameless='1'] { background: linear-gradient(135deg, #422006, #713f12) !important; border: 1.5px solid #facc15 !important; }";
   document.head.appendChild(noTintStyle);
 
-  document.addEventListener("click", (e) => {
+  document.addEventListener("pointerdown", (e) => {
     if (e.target && e.target.closest("#uInv, #uTgt, .u-item")) {
-      applyImages();
-      requestAnimationFrame(() => applyImages());
+      setTimeout(applyImages, 0);
+      requestAnimationFrame(applyImages);
     }
   }, true);
 
-  const obs = new MutationObserver(() => applyImages());
+          const obs = new MutationObserver(() => applyImages());
   if (document.body) {
     obs.observe(document.body, { childList: true, subtree: true });
   }
